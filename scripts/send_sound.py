@@ -75,7 +75,9 @@ def play_random(started: float, message_id: str) -> None:
         stem = gong["strikes"][strike]["file"]
         audio = audio_directory(BANK)
         path = audio / (stem + ".wav")
-        if path.resolve().parent != audio or not path.is_file():
+        # macOS can expose the same folder as /var and /private/var. Resolve
+        # both sides while still rejecting files outside the sound bank.
+        if path.resolve().parent != audio.resolve() or not path.is_file():
             raise ValueError("Invalid send sound")
         command = ["/usr/bin/afplay", "-v", str(volume), "-q", "1",
                    "-r", f"{2**(cents / 1200):.8f}", str(path)]

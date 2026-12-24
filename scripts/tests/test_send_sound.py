@@ -115,6 +115,21 @@ class SendSoundTests(unittest.TestCase):
             previous = key
             last[key] = strike, cents
 
+    def test_alias_of_bank_works_but_strikes_must_stay_inside(self):
+        alias = self.bank.parent / "alias"
+        alias.symlink_to(self.bank, target_is_directory=True)
+        outside = self.bank.parent / "outside.wav"
+        outside.touch()
+        with patch.object(sound, "BANK", alias):
+            sound.play_random(time.monotonic(), "inside")
+            self.player.assert_called_once()
+            for strike in self.bank.glob("*.wav"):
+                strike.unlink()
+                strike.symlink_to(outside)
+            with self.assertRaisesRegex(ValueError, "Invalid send sound"):
+                sound.play_random(time.monotonic(), "outside")
+            self.player.assert_called_once()
+
     def test_missing_or_invalid_library_stays_silent(self):
         bad = dict(id='bad', cents=12, strikes=[dict(file='../outside')]*2)
         (self.bank.parent / 'outside.wav').touch()
