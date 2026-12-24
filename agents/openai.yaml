@@ -1,0 +1,3 @@
+interface:
+  display_name: "Gong Room"
+  short_description: "Play starred gongs on Codex sends and in Agent Flow"

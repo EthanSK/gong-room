@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#200e12">
+<title>The Gong Room · Codex send sounds</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e8ac56'/%3E%3Ccircle cx='16' cy='16' r='12' stroke='%2366341a' stroke-width='3' fill='none'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237f451e'/%3E%3C/svg%3E">
+<style>/*OPUS*/
+/*ROOM*/</style>
+</head>
+<body>
+<main class="wrap">
+<header class="mast">
+  <div class="intro">
+    <p class="kicker"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Codex &nbsp; / &nbsp; Send sound</p>
+    <h1>The Gong Room</h1>
+    <p id="hint">Star the sounds you want to hear when you send a message. Codex picks one at random.</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg class="ridges" viewBox="0 0 700 160" preserveAspectRatio="none">
+      <defs><linearGradient id="fog"><stop stop-color="#edb958" stop-opacity="0"/><stop offset=".65" stop-color="#edb958" stop-opacity=".8"/><stop offset="1" stop-color="#edb958" stop-opacity="0"/></linearGradient></defs>
+      <!--RIDGES-->
+    </svg>
+    <div class="hero-gong">
+      <div class="rays"></div><div class="aura"></div><div class="aura outer"></div>
+      <div class="metal"><span class="face"></span><span class="boss"></span>
+       <svg class="grain" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+      </div>
+      <i class="rope left"></i><i class="rope right"></i>
+    </div>
+  </div>
+</header>
+<section class="transport" aria-label="Playback controls">
+  <button id="shuffle" title="Play a random sound from the list">Random</button>
+  <button disabled id="stop" title="Stop the sound (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/></svg>Stop</button>
+  <label class="switch" title="Alternate between two strikes with a small pitch change each time. Turn off to repeat the first strike at its original pitch."><input id="vary" type="checkbox" role="switch" checked>Vary strikes</label>
+  <label class="volume" title="Preview volume. Double-click to reset to DEFAULT_VOLUME%.">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q3.5 4 0 8M19 5q6 7 0 14"/></svg>
+    <input id="volume" aria-label="Preview volume" type="range" min="0" max="100" value="DEFAULT_VOLUME"><output for="volume" id="percent">DEFAULT_VOLUME%</output>
+  </label>
+  <button id="filter" aria-pressed="false" title="Show only starred sounds"><span class="star-icon"></span>Starred <span id="count">0</span></button>
+</section>
+<div class="list-heading">
+  <h2 id="heading">All sounds</h2>
+  <span id="save-state" role="status">Loading stars…</span>
+  <button id="retry" hidden>Retry</button>
+</div>
+<section id="sounds" aria-labelledby="heading"></section>
+<p id="empty" hidden>No starred sounds yet. <button id="all">Show all sounds</button></p>
+<p id="status" role="status" class="sr"></p>
+<footer>
+  <p><kbd>↑</kbd> <kbd>↓</kbd> Browse &nbsp; <kbd>S</kbd> Star or unstar &nbsp; <kbd>R</kbd> Play again &nbsp; <kbd>Esc</kbd> Stop</p>
+  <p>Volume and Vary strikes only affect previews.</p>
+  <p>Codex and Opus designed the originals. Codex made the new set. All the sounds were generated with OpenAI Sound, then trimmed, tuned and balanced.</p>
+</footer>
+</main>
+<script type="application/json" id="audio-data">/*MP3*/</script>
+<script>
+const tracks=/*TRACKS*/;
+/*PLAYER*/
+</script>
+</body></html>

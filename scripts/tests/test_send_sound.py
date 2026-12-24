@@ -1,0 +1,234 @@
+"""Exercise the user-level send hook with synthetic desktop events and no actual sound.
+Run python3 -m unittest discover -s ~/.codex/hooks/tests -p test_send_sound.py.
+— GPT-6.3 Astra
+"""
+from contextlib import ExitStack
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import json
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+import uuid
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import send_sound as sound
+
+
+class SendSoundTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.path = Path(directory.name) / "mock.jsonl"
+        self.history = self.path.with_name("history")
+        patches = ExitStack()
+        self.addCleanup(patches.close)
+        patches.enter_context(patch.object(sound, "HISTORY", self.history))
+        self.bank = self.path.parent / 'bank'
+        self.bank.mkdir()
+        tracks = [dict(id=k, cents=13, strikes=[dict(file=k+s) for s in 'AB']) for k in 'xyz']
+        for track in tracks:
+            for hit in track['strikes']:
+                (self.bank / (hit['file']+'.wav')).touch()
+        self.manifest = self.bank / 'rotation.json'
+        self.manifest.write_text(json.dumps(dict(volume=.35, tracks=tracks)))
+        patches.enter_context(patch.object(sound, "BANK", self.bank))
+        self.player = patches.enter_context(patch.object(sound.subprocess, "Popen"))
+        self.schedule = patches.enter_context(patch.object(sound, "quiet_hours", create=True))
+        self.schedule.current_state.return_value.silences_completion_sound.return_value = False
+        self.prompt = "private example\nwith multiple lines"
+        self.hook = dict(hook_event_name="UserPromptSubmit", session_id="s",
+                         turn_id="t", transcript_path=str(self.path), prompt=self.prompt)
+        self.start()
+
+    def test_warm_player_falls_back_only_on_a_definite_miss(self):
+        with (patch.object(sound, "AUDIO", self.bank),
+              patch.object(Path, "is_socket", return_value=True),
+              patch("fast_player.request", side_effect=["started","unknown","unavailable"]) as request):
+            for index, expected in enumerate([0, 0, 1]):
+                sound.play_random(time.monotonic(), str(index))
+                self.assertEqual(self.player.call_count, expected)
+            self.assertEqual(request.call_count, 3)
+            self.assertEqual([json.loads(x)["status"] for x in self.history.read_text().splitlines()],
+                             ["started","unknown","started"])
+
+    def test_accepted_desktop_message_and_followup(self):
+        self.message()
+        sound.play_for_submission(self.hook)
+        self.message()
+        sound.play_for_submission(self.hook)
+        self.assertEqual(self.player.call_count, 2)
+        args = self.player.call_args.args[0]
+        self.assertEqual(args[:6], ["/usr/bin/afplay", "-v", "0.35", "-q", "1", "-r"])
+        self.assertTrue(Path(args[-1]).is_file())
+        self.assertTrue(self.player.call_args.kwargs["start_new_session"])
+        self.assertNotIn("private example", self.history.read_text())
+
+    def test_sends_ring_without_the_optional_quiet_hours_skill(self):
+        # A new user has no quiet hours to respect. — Claude Opus 5.6
+        with patch.object(sound, "quiet_hours", None):
+            self.message()
+            sound.play_for_submission(self.hook)
+        self.player.assert_called_once()
+
+    def test_live_stars_override_the_default_and_empty_means_silence(self):
+        data = json.loads(self.manifest.read_bytes())
+        data["defaults"] = ["x"]
+        self.manifest.write_text(json.dumps(data))
+        for stars, expected in [(None,"x"), (["z"],"z"), (["x","y"],"xy"), (["y"],"y")]:
+            if stars is not None:
+                (self.bank/"stars.json").write_text(json.dumps(stars))
+            self.message()
+            sound.play_for_submission(self.hook)
+            self.assertIn(Path(self.player.call_args.args[0][-1]).name[0],expected)
+        self.assertEqual(self.player.call_count, 4)
+        for stars in ([], ["invalid-id"], "bad-data"):
+            (self.bank/"stars.json").write_text(json.dumps(stars))
+            self.message()
+            sound.play_for_submission(self.hook)
+        self.assertEqual(self.player.call_count, 4)
+        self.assertIn("no-stars", self.history.read_text())
+
+    def test_varies_gong_hit_and_pitch_even_with_concurrent_sends(self):
+        def launch(_):
+            sound.play_random(time.monotonic(), str(uuid.uuid4()))
+        with ThreadPoolExecutor(5) as workers:
+            list(workers.map(launch, range(80)))
+        self.assertEqual(self.player.call_count, 80)
+        previous = None
+        last = {}
+        history = [json.loads(line) for line in self.history.read_text().splitlines()]
+        self.assertEqual(len(history), 80)
+        for item, call in zip(history, self.player.call_args_list):
+            key, strike, cents = item["gong"], item["strike"], item["cents"]
+            self.assertNotEqual(key, previous)
+            self.assertTrue(2 <= abs(cents) <= 13)
+            if key in last:
+                self.assertNotEqual(strike, last[key][0])
+                self.assertGreaterEqual(abs(cents - last[key][1]), 6)
+            args = call.args[0]
+            self.assertAlmostEqual(float(args[-2]), 2**(cents/1200), places=7)
+            self.assertEqual(Path(args[-1]).name, key+"AB"[strike]+".wav")
+            previous = key
+            last[key] = strike, cents
+
+    def test_missing_or_invalid_library_stays_silent(self):
+        bad = dict(id='bad', cents=12, strikes=[dict(file='../outside')]*2)
+        (self.bank.parent / 'outside.wav').touch()
+        for data in (None, '{', '{"tracks":[],"volume":0.3}', json.dumps(dict(volume=.3, tracks=[bad]))):
+            if data is None:
+                self.manifest.unlink()
+            else:
+                self.manifest.write_text(data)
+            self.message()
+            sound.play_for_submission(self.hook)
+        self.player.assert_not_called()
+
+    def test_only_one_claim_across_concurrent_hooks(self):
+        key = str(uuid.uuid4())
+        with ThreadPoolExecutor(5) as workers:
+            outcomes = list(workers.map(lambda _: sound.record("accepted", time.monotonic(), key), range(20)))
+        self.assertEqual(sum(outcomes), 1)
+
+    def test_no_feedback_for_unrecorded_blocked_replayed_or_unrelated_message(self):
+        self.message()
+        sound.play_for_submission(self.hook)
+        self.message(prompt="wrong content")
+        self.message(turn="different")
+        self.message(session="different")
+        self.message(kind="item_started")
+        self.message(client="")
+        with patch.object(sound.select, "kqueue") as watch:
+            watch.return_value.control.return_value = []
+            sound.play_for_submission(self.hook)
+            sound.play_for_submission(dict(self.hook, prompt="blocked"))
+        self.assertEqual(self.player.call_count, 1)
+
+    def test_submit_before_write_and_split_text(self):
+        with sound.closing(sound.select.kqueue()) as kernel, patch.object(sound.select, "kqueue") as watch:
+            def publish(change, count, timeout):
+                if count:
+                    self.message()
+                return kernel.control(change, count, timeout)
+            watch.return_value.control.side_effect = publish
+            sound.play_for_submission(self.hook)
+        self.player.assert_called_once()
+
+    def test_background_quiet_hours_and_completion_stay_silent(self):
+        for trigger in ("automation_cron_scheduled", "app_tool_create_thread",
+                        "app_tool_send_message", "realtime", "goal", None):
+            self.start(trigger)
+            self.message()
+            sound.play_for_submission(self.hook)
+        self.start(origin="codex_cli_rs")
+        self.message()
+        sound.play_for_submission(self.hook)
+        self.start()
+        self.message()
+        sound.play_for_submission(dict(self.hook, hook_event_name="Stop"))
+        self.schedule.current_state.return_value.silences_completion_sound.return_value = True
+        sound.play_for_submission(self.hook)
+        self.player.assert_not_called()
+        self.assertIn('"quiet"', self.history.read_text())
+
+    def test_stale_or_incomplete_records_stay_silent(self):
+        self.message(age=30)
+        with self.path.open("a") as stream:
+            stream.write('{"type":"event_msg","payload":{"item":{"type":"UserMessage"')
+        with patch.object(sound.select, "kqueue") as watch:
+            watch.return_value.control.return_value = []
+            sound.play_for_submission(self.hook)
+        self.path.unlink()
+        sound.play_for_submission(self.hook)
+        sound.play_for_submission(dict(self.hook, transcript_path=None))
+        self.player.assert_not_called()
+
+    def test_player_errors_do_not_break_submission(self):
+        self.message()
+        self.player.side_effect = OSError("no device")
+        sound.play_for_submission(self.hook)
+        self.assertIn('"OSError"', self.history.read_text())
+
+    def test_history_is_private_and_bounded(self):
+        for _ in range(249):
+            sound.record("test", time.monotonic())
+        self.assertLessEqual(len(self.history.read_text().splitlines()), 128)
+        self.assertEqual(self.history.stat().st_mode & 0o077, 0)
+
+    def start(self, trigger="composer", origin="Codex Desktop"):
+        self.path.write_text(json.dumps(dict(type="session_meta", payload=dict(id="s", originator=origin)))+"\n")
+        self.append(dict(type="task_started", turn_id="t", turn_attribution=dict(turn_trigger=trigger)))
+
+    def message(self, prompt=None, client=None, turn="t", session="s", kind="item_completed", age=0):
+        text = prompt or self.prompt
+        content = [dict(type="text", text=text[:3]), dict(type="text", text=text[3:])]
+        item = dict(type="UserMessage", client_id=str(uuid.uuid4()) if client is None else client, content=content)
+        self.append(dict(type=kind, turn_id=turn, thread_id=session, item=item,
+                         completed_at_ms=int((time.time()-age)*1000)))
+
+    def append(self, payload):
+        with self.path.open("a") as stream:
+            stream.write(json.dumps(dict(type="event_msg", payload=payload))+"\n")
+
+
+class HookEntryTests(unittest.TestCase):
+    """Run the real hook in a throwaway home, stopping before a send. — Claude Opus 5.6"""
+    def test_quiet_hours_are_optional_but_a_broken_copy_stays_silent(self):
+        for quiet_hours, expected in [(None, ""), ("", ""), ("import missing_module", "quiet-hours-unavailable")]:
+            with self.subTest(quiet_hours=quiet_hours), tempfile.TemporaryDirectory() as home:
+                hooks = Path(home) / ".codex/hooks"
+                hooks.mkdir(parents=True)
+                if quiet_hours is not None:
+                    folder = Path(home) / ".codex/skills/speak-action-reminder/scripts"
+                    folder.mkdir(parents=True)
+                    (folder / "quiet_hours.py").write_text(quiet_hours)
+                result = subprocess.run([sys.executable, "-I", "-B", sound.__file__], input="{}", text=True,
+                                        capture_output=True, env={"HOME": home}, timeout=20)
+                self.assertEqual((result.returncode, result.stderr), (0, ""))
+                history = hooks / "send-sound-history.jsonl"
+                self.assertEqual(history.exists(), bool(expected))
+                if expected:
+                    self.assertIn(expected, history.read_text())

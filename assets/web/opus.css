@@ -1,0 +1,624 @@
+/*
+  Gong audition: oxblood lacquer, struck brass, aged verdigris.
+  Brass marks Codex sounds and verdigris marks Opus sounds.
+
+  Optional hooks (all safe when unset):
+    .track  --tail      playback length, e.g. 9s; the row glow decays over it
+    .track  --progress  0 to 1; draws the playhead line along the row's base
+    range   --fill      0% to 100%; fills the volume groove
+  Gong drawing colours: --metal-hi, --metal, --metal-lo, --lacquer, --cord
+*/
+
+:root {
+  color-scheme: dark;
+
+  --paper: #2a1016;
+  --ink: #f8ebe0;
+  --muted: #d3b3aa;
+  --line: rgb(248 235 224 / 0.17);
+
+  --brass: #edb958;
+  --verdigris: #7fcfb8;
+  --accent: var(--brass);
+
+  --metal-hi: #ffe2a0;
+  --metal: #c98a37;
+  --metal-lo: #6b3a18;
+  --lacquer: #7d1f26;
+  --cord: #e0523a;
+
+  --display: Optima, "Gill Sans", "Avenir Next", sans-serif;
+  --text: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+
+  --edge: clamp(14px, 3vw, 40px);
+  --gutter: clamp(16px, 3.2vw, 48px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 400 15px/1.45 var(--text);
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(54rem 30rem at 84% -4rem, #64222a 0%, rgb(100 34 42 / 0) 72%),
+    var(--paper);
+  background-repeat: no-repeat;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--edge) 56px;
+}
+
+
+/* Masthead */
+
+.mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--gutter);
+  padding: 20px 0 18px;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.mast h1 {
+  margin: 0;
+  max-width: 17ch;
+  font: 400 clamp(2rem, 4.7vw, 3.75rem) / 1.03 var(--display);
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.intro p:not(.kicker) {
+  margin: 12px 0 0;
+  max-width: 54ch;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.hero-gong {
+  display: block;
+  width: clamp(132px, 18vw, 216px);
+  height: auto;
+  overflow: visible;
+  color: var(--metal);
+}
+
+
+/* Transport */
+
+.transport {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px clamp(14px, 2.4vw, 32px);
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.transport button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #43202a;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 3px 0 #16070b;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms, transform 70ms, box-shadow 70ms;
+}
+
+.transport button:hover {
+  background: #542a35;
+}
+
+.transport button:active,
+#filter[aria-pressed="true"] {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.35),
+    0 1px 0 #16070b;
+}
+
+.transport button:disabled {
+  color: var(--muted);
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+.transport button svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+#filter {
+  margin-left: auto;
+}
+
+#filter[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.switch,
+.volume {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.switch input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  border: 1px solid rgb(248 235 224 / 0.45);
+  border-radius: 12px;
+  background: #1a090d;
+  cursor: pointer;
+  transition: background-color 160ms, border-color 160ms;
+}
+
+.switch input::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 180ms cubic-bezier(0.3, 1.3, 0.6, 1), background-color 160ms;
+}
+
+.switch input:checked {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.switch input:checked::before {
+  background: var(--paper);
+  transform: translateX(18px);
+}
+
+.volume input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: clamp(92px, 13vw, 168px);
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.volume input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--ink) var(--fill, 0%),
+    rgb(248 235 224 / 0.32) var(--fill, 0%)
+  );
+}
+
+.volume input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(248 235 224 / 0.32);
+}
+
+.volume input::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+/* Fader cap */
+.volume input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 22px;
+  margin-top: -9px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--ink) 5px, var(--paper) 5px 7px, var(--ink) 7px);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.45);
+}
+
+.volume input::-moz-range-thumb {
+  width: 12px;
+  height: 22px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--ink) 5px, var(--paper) 5px 7px, var(--ink) 7px);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.45);
+}
+
+
+/* Tracks */
+
+.track {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Struck glow: bright at contact, then dims with the tail */
+.track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent) 36%, transparent),
+    color-mix(in srgb, var(--accent) 12%, transparent)
+  );
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+  pointer-events: none;
+}
+
+.track:hover::before {
+  opacity: 0.3;
+  transition-duration: 120ms;
+}
+
+/* Playhead */
+.track::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: 0 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.strike,
+.star {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  scroll-margin-block: 76px 16px;
+}
+
+.strike:focus-visible,
+.star:focus-visible {
+  outline-offset: -3px;
+}
+
+.strike {
+  display: grid;
+  grid-template-columns: 1.375rem 40px minmax(0, 1fr) minmax(76px, 27%) auto;
+  grid-template-areas: "num disc meta wave length";
+  align-items: center;
+  column-gap: 12px;
+  min-height: 62px;
+  padding: 9px 4px 9px 10px;
+  text-align: left;
+}
+
+.num,
+.length {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  grid-area: num;
+}
+
+.length {
+  grid-area: length;
+  min-width: 2.6em;
+  text-align: right;
+}
+
+/* A small bossed gong, seen face on */
+.disc {
+  grid-area: disc;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 24%, var(--paper)) 0 47%,
+    color-mix(in srgb, var(--accent) 9%, var(--paper)) 50% 100%
+  );
+  box-shadow:
+    inset 0 0 0 1.5px var(--accent),
+    0 2px 0 #16070b;
+  transition: transform 80ms, box-shadow 80ms, background-color 160ms, color 160ms;
+}
+
+.disc svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.disc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.strike:active .disc {
+  transform: translateY(2px) scale(0.95);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.meta {
+  grid-area: meta;
+  min-width: 0;
+}
+
+.meta strong {
+  display: block;
+  font: 400 1.125rem / 1.2 var(--display);
+  overflow-wrap: break-word;
+}
+
+.meta small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.wave {
+  grid-area: wave;
+  display: block;
+  width: 100%;
+  height: 30px;
+  color: color-mix(in srgb, var(--accent) 62%, var(--paper));
+  transition: color 160ms;
+}
+
+.track:hover .wave {
+  color: var(--accent);
+}
+
+.star {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--muted);
+  transition: color 140ms;
+}
+
+.star svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition: transform 200ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.star:hover {
+  color: var(--ink);
+}
+
+.star:active svg {
+  transform: scale(0.82);
+}
+
+.star[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+.star[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+
+/* Playing */
+
+.track.playing::before {
+  opacity: 0.42;
+  animation: decay var(--tail, 9s) cubic-bezier(0.12, 0.6, 0.3, 1) both;
+}
+
+.track.playing::after {
+  opacity: 1;
+}
+
+.track.playing .disc {
+  color: var(--paper);
+  background: var(--accent);
+}
+
+.track.playing .disc::after {
+  animation: ripple 2.4s cubic-bezier(0.15, 0.6, 0.4, 1) infinite;
+}
+
+.track.playing .wave {
+  color: var(--accent);
+}
+
+.track.playing :is(.num, .length, small) {
+  color: var(--ink);
+}
+
+@keyframes decay {
+  from { opacity: 1; }
+  to { opacity: 0.42; }
+}
+
+@keyframes ripple {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(1.8); opacity: 0; }
+}
+
+
+/* Narrow tracks: the waveform moves under the name */
+
+@container (max-width: 479px) {
+  .strike {
+    grid-template-columns: 1.125rem 36px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "num disc meta meta"
+      "num disc wave length";
+    gap: 5px 9px;
+    padding: 10px 0 9px 6px;
+  }
+
+  .num,
+  .disc {
+    align-self: start;
+  }
+
+  .num {
+    line-height: 36px;
+  }
+
+  .disc {
+    width: 36px;
+    height: 36px;
+  }
+
+  .meta strong {
+    font-size: 1.0625rem;
+  }
+
+  .wave {
+    height: 18px;
+  }
+}
+
+
+/* Short windows: give the height to the tracks */
+
+@media (max-height: 760px) {
+  .mast {
+    padding-block: 14px 12px;
+  }
+
+  .mast h1 {
+    font-size: clamp(1.875rem, 3.8vw, 2.75rem);
+  }
+
+  .hero-gong {
+    width: clamp(112px, 14vw, 164px);
+  }
+}
+
+
+/* Narrow panel */
+
+@media (max-width: 579px) {
+  .mast {
+    column-gap: 14px;
+  }
+
+  .hero-gong {
+    width: clamp(88px, 28vw, 132px);
+  }
+
+  .transport {
+    gap: 6px 14px;
+    padding: 8px 0;
+  }
+
+  .strike {
+    scroll-margin-top: 116px;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .track.playing::before {
+    opacity: 0.7;
+  }
+}

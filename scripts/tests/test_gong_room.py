@@ -1,0 +1,85 @@
+"""Test the Gong Room HTTP controls against the real hook using isolated preferences. — GPT-6.3 Astra"""
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+from unittest.mock import patch
+from urllib.request import Request,urlopen
+from urllib.error import HTTPError
+import json
+import sys
+import time
+import unittest
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from serve import make_server
+import send_sound
+
+
+class RoomTests(unittest.TestCase):
+    def setUp(self):
+        temp=TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.bank=Path(temp.name)
+        self.rotation=json.loads((Path(__file__).resolve().parents[2]/'assets/rotation.json').read_bytes())
+        (self.bank/'rotation.json').write_text(json.dumps(self.rotation))
+        for track in self.rotation['tracks']:
+            for strike in track['strikes']:
+                (self.bank/(strike['file']+'.wav')).touch()
+        self.server=make_server(self.bank,0)
+        self.url='http://'+self.server.host
+        self.thread=Thread(target=self.server.serve_forever,kwargs={'poll_interval':.02})
+        self.thread.start()
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+
+    def test_star_to_hook(self):
+        self.assertIsNone(self.select()['stars'])
+        self.assertEqual(len(send_sound.selected_tracks(self.rotation,self.bank)),12)
+        with (patch.object(send_sound,'BANK',self.bank),
+              patch.object(send_sound,'HISTORY',self.bank/'history'),
+              patch.object(send_sound.subprocess,'Popen') as play):
+            for key,value,expected in [('O03',True,['O03']),('N11',True,['O03','N11']),
+                                       ('O03',False,['N11']),('N11',False,[])]:
+                self.assertEqual(self.select(key,value)['stars'],expected)
+                self.assertEqual(self.select()['stars'],expected)
+                self.assertEqual((self.bank/'stars.json').stat().st_mode & 0o077,0)
+                play.reset_mock()
+                send_sound.play_random(time.monotonic(),'test')
+                if expected:
+                    play.assert_called_once()
+                    filename=Path(play.call_args.args[0][-1]).stem
+                    self.assertIn(filename,[s['file'] for t in self.rotation['tracks']
+                                             if t['id'] in expected for s in t['strikes']])
+                else:
+                    play.assert_not_called()
+        self.assertEqual(send_sound.selected_tracks(self.rotation,self.bank),[])
+
+    def test_parallel_edits_keep_all_ids(self):
+        keys=[t['id'] for t in self.rotation['tracks']]
+        with ThreadPoolExecutor(4) as pool:
+            list(pool.map(self.select,keys))
+        self.assertEqual(self.select()['stars'],keys)
+        self.assertEqual(len(keys),len(set(keys)))
+        self.assertEqual(sum(t['new'] for t in self.rotation['tracks']),12)
+        self.assertEqual({t['maker'] for t in self.rotation['tracks']},{'Codex','Opus'})
+        self.assertTrue(all(t['cents'] in range(2,31) for t in self.rotation['tracks']))
+
+    def test_rejects_other_sites_unknown_sounds_and_bad_types(self):
+        for change,code in [({'key':'BOGUS'},400),({'starred':1},400),
+                            ({'origin':'https://example.com'},403),({'host':'example.com'},404)]:
+            with self.assertRaises(HTTPError) as error:
+                self.select(**dict({'key':'C01'},**change))
+            self.assertEqual(error.exception.code,code)
+            error.exception.close()
+        self.assertIsNone(self.select()['stars'])
+
+    def select(self,key=None,starred=True,origin=None,host=None):
+        body=json.dumps(dict(id=key,starred=starred)).encode() if key else None
+        headers={'Origin':origin or self.url,'Content-Type':'application/json','Host':host or self.server.host}
+        with urlopen(Request(self.url+'/api/stars',body,headers),timeout=5) as r:
+            return json.load(r)
+
+
+if __name__=='__main__':
+    unittest.main()

@@ -1,0 +1,11 @@
+# Your own choices stay on your Mac.
+/assets/stars.json
+/assets/stars.json.new
+/assets/.stars.lock
+/user-preferences.md
+
+# Rebuilt when needed.
+/_site/
+__pycache__/
+*.pyc
+.DS_Store

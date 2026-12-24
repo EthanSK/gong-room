@@ -1,0 +1,125 @@
+"""Keep the Gong Room and its live star controls on this Mac at port 49968. — GPT-6.3 Astra"""
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Lock
+from urllib.parse import urlparse
+import fcntl
+import json
+import os
+import sys
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from send_sound import BANK, read_stars, audio_directory
+
+out=audio_directory(BANK)
+
+
+def make_server(bank=BANK,port=49968):
+    """Read the installed catalogue so only playable sounds are offered. — GPT-6.3 Astra"""
+    rotation=json.loads((bank/'rotation.json').read_bytes())
+    page=(out/'Gong-Room.html','text/html; charset=utf-8')
+    files={'/':page,'/Gong-Room.html':page}
+    for track in rotation['tracks']:
+        for hit in track['strikes']:
+            stem=hit['file']
+            if Path(stem).name!=stem:
+                raise ValueError('Invalid audio filename')
+            files['/Strikes/'+stem+'.wav']=(audio_directory(bank)/(stem+'.wav'),'audio/wav')
+            files['/Strikes/'+stem+'.mp3']=(audio_directory(bank)/(stem+'.mp3'),'audio/mpeg')
+    server=ThreadingHTTPServer(('127.0.0.1',port),Audition)
+    server.host='%s:%d'%server.server_address
+    server.files=files
+    server.keys=[t['id'] for t in rotation['tracks']]
+    server.defaults=rotation['defaults']
+    server.bank=bank
+    server.lock=Lock()
+    return server
+
+
+class Audition(BaseHTTPRequestHandler):
+    timeout=8
+
+    def do_GET(self,head=False):
+        url=urlparse(self.path).path
+        if self.headers.get('Host')!=self.server.host:
+            self.send_error(404)
+            return
+        if url=='/api/stars':
+            try:
+                self.selection(read_stars(self.server.bank),head)
+            except (OSError,ValueError):
+                self.send_error(503)
+            return
+        if url not in self.server.files:
+            self.send_error(404)
+            return
+        file,typ=self.server.files[url]
+        self.respond(file.read_bytes(),typ,head)
+
+    def do_POST(self):
+        # Only this page can change one known sound at a time. — GPT-6.3 Astra
+        if self.path!='/api/stars' or self.headers.get('Host')!=self.server.host:
+            self.send_error(404)
+            return
+        if self.headers.get('Origin')!='http://'+self.server.host or self.headers.get_content_type()!='application/json':
+            self.send_error(403)
+            return
+        try:
+            size=int(self.headers.get('Content-Length','0'))
+            if not 0<size<=256 or self.headers.get('Transfer-Encoding'):
+                raise ValueError
+            data=json.loads(self.rfile.read(size))
+            if (not isinstance(data,dict) or set(data)!={'id','starred'} or
+                    data['id'] not in self.server.keys or type(data['starred']) is not bool):
+                raise ValueError
+        except (TypeError,ValueError):
+            self.send_error(400)
+            return
+        try:
+            with self.server.lock, open(self.server.bank/'.stars.lock', 'a',
+                    opener=lambda path,flags:os.open(path,flags|os.O_NOFOLLOW,0o600)) as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                ids=set(read_stars(self.server.bank) or [])
+                (ids.add if data['starred'] else ids.discard)(data['id'])
+                chosen=[key for key in self.server.keys if key in ids]
+                save_stars(self.server.bank,chosen)
+            self.selection(chosen)
+        except (OSError,ValueError):
+            self.send_error(503)
+
+    def selection(self,stars,head=False):
+        data={'stars':stars,'defaults':self.server.defaults}
+        self.respond(json.dumps(data).encode(),'application/json',head)
+
+    def respond(self,raw,typ,head):
+        self.send_response(200)
+        self.send_header('Content-Type',typ)
+        self.send_header('Content-Length',str(len(raw)))
+        self.send_header('Cross-Origin-Resource-Policy','same-origin')
+        self.send_header('X-Content-Type-Options','nosniff')
+        self.send_header('X-Frame-Options','DENY')
+        self.send_header('Cache-Control','no-store')
+        self.end_headers()
+        if not head:
+            self.wfile.write(raw)
+
+    def do_HEAD(self):self.do_GET(True)
+    def log_message(self,*args):pass
+
+
+def save_stars(bank,ids):
+    """Replace the selection atomically so a simultaneous send always reads a complete list. — GPT-6.3 Astra"""
+    dest=bank/'stars.json'
+    temp=dest.with_suffix('.json.new')
+    with open(temp,'w',opener=lambda path,flags:os.open(path,flags|os.O_NOFOLLOW,0o600)) as output:
+        json.dump(ids,output)
+        output.flush()
+        os.fsync(output.fileno())
+    temp.replace(dest)
+
+
+if __name__=='__main__':
+    with make_server() as server:
+        from fast_player import start
+        start(out, json.loads((BANK/'rotation.json').read_bytes()))
+        server.serve_forever()

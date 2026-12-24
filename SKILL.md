@@ -1,0 +1,99 @@
+---
+name: gong-room
+description: Set up and manage the Gong Room on a Mac. It plays starred gongs, bowls and bells when a Codex message is sent, and Agent Flow plays the same ones when recording starts and stops. Use to install, choose, add, fix or recover gongs, the local Gong Room page and the UserPromptSubmit sound, or to change its public website. Completion alerts, speech reminders and Hey Mac are separate.
+---
+
+# Gong Room
+
+Look after the gongs, the page for choosing them and the sound that confirms a Codex send.
+
+## Start here
+
+- Tell the user before you act on this skill. Name it and say why it applies, unless they asked for silence.
+- If `user-preferences.md` exists beside this file, read it when a choice is open or was settled before. It's private and Git ignores it.
+- If `../skill-factory/references/continuous-improvement.md` is installed, follow it when a verified lesson should improve this skill.
+
+## Weekly public updates
+
+On the first use of this skill in a task, or the next use after a week in a long one, follow [public updates](references/public-updates.md). It checks for a newer version at most once a week.
+
+- Respect an opt-out, offline mode and permission limits.
+- Ask before installing an update, then say what changed. Checking isn't permission to install.
+- Keep local edits. Never force, reset or discard them, and never write to a plugin cache.
+- An update never allows this skill's own actions, such as adding a hook or playing a sound.
+
+## Install
+
+Gong Room needs a Mac with Apple's command line tools, which include Git and Python 3. Keep it at `~/.codex/skills/gong-room`. Agent Flow also finds it in `~/.agents/skills` and `~/.claude/skills`.
+
+```sh
+git clone https://github.com/EthanSK/gong-room.git ~/.codex/skills/gong-room
+python3 -I -B ~/.codex/skills/gong-room/scripts/room.py --install --serve
+```
+
+`--install` links the send sound into `~/.codex/hooks`. It stops if another file is already there. `--serve` unpacks the sounds and opens the page's local address. Run it again after the Mac restarts to use the page. Sends and Agent Flow don't need the page open.
+
+To play a gong on Codex sends, add this to `~/.codex/config.toml` with the user's agreement. Use the full path to their home folder, and keep every other hook and trust setting. Codex asks them to review a new hook before it runs.
+
+```toml
+[[hooks.UserPromptSubmit]]
+
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = "/usr/bin/python3 -I -B /Users/you/.codex/hooks/send_sound.py"
+async = true
+timeout = 7
+```
+
+An existing install may use a different Python 3. Leave a working command alone.
+
+`enable_fast.py` is optional. It builds a small local player that starts each gong sooner while the page is running. Sends use the Mac's own `afplay` without it.
+
+## Choose gongs
+
+Open the [Gong Room page](http://127.0.0.1:49968/Gong-Room.html). Leave other tabs and any playing sound alone. Check the page and the star count before handing it over.
+
+The page, the [send hook](scripts/send_sound.py) and Agent Flow share `assets/stars.json`. Each click adds or removes one ID. An empty list means silence. A missing file means the starting set in the [catalogue](assets/rotation.json). The hook works with the browser closed.
+
+The star file belongs to the user. Never commit, replace or tidy it. Compare it with the catalogue and `GET /api/stars` after any library change. A new sound is only for listening until they star it.
+
+## Gongs in Agent Flow
+
+[Agent Flow](https://ethansk.github.io/AgentFlow/) includes an offline Gong Room starter set from build 644. It is on by default and works without this skill. When the skill is installed, Agent Flow uses its catalogue, stars and unpacked sounds. Turn it on or off, and choose gongs, in **Extensions**.
+
+It reads these paths, so keep them and their formats stable:
+
+- `assets/rotation.json` and `assets/stars.json` in this folder. Agent Flow changes one star at a time and takes the `assets/.stars.lock` file lock first, like the page does.
+- `~/.codex/hooks/send-gongs/<file>.wav`, unpacked by `room.py`.
+
+## How a send plays
+
+Codex starts UserPromptSubmit before it sends. The hook waits up to two seconds for a matching new message in the local chat, then plays once for that message ID. It can't confirm that a server received the message. It ignores automated turns, background agents and Voice. If quiet hours are set up on the Mac, it respects them. Without them, every send rings.
+
+Check the last few statuses in `~/.codex/hooks/send-sound-history.jsonl` for accepted, started, quiet or no-stars. A started player doesn't prove the speaker made a sound. Never log prompts, and never send a test message.
+
+## Add sounds
+
+Generate isolated effects with a sound tool. Use the gongs the user starred, and the actual audio, as references. Keep the unstarred ones. Add one new ZIP per batch to `assets/packs`, with a WAV and an MP3 for every strike and no folders inside. WAVs are 48 kHz, 16-bit stereo.
+
+Each catalogue record has a permanent unique ID, maker, name, description in `subtitle`, pack name, `cents` limit, `new` flag, row number and two strikes. Each strike has a file name without its ending, a duration and 48 waveform heights from 0 to 15. Update `new` and the row numbers without changing old IDs. Keep raw takes, generation state and private notes out of this folder.
+
+The page's source is in `assets/web`. [room.py](scripts/room.py) builds it and the sounds into `~/.codex/hooks/send-gongs`, and [serve.py](scripts/serve.py) serves them to this Mac only. Use `--restart` after changing the catalogue, page or server. Then check both formats, the full list, saving and reloading stars with test settings, and keyboard playback. Look at the finished page and fix what your change caused.
+
+```sh
+python3 -B -m unittest discover -s ~/.codex/skills/gong-room/scripts/tests
+```
+
+The tests need Python 3.11 or later. They play nothing and use their own settings.
+
+## Public website
+
+The [website](https://ethansk.github.io/gong-room/) lets anyone play the gongs. Its source is in `site`. [build_site.py](scripts/build_site.py) adds the catalogue and MP3s from the packs, so never keep a second copy of either. Only the files it names are published. A star list, a private path or an unexpected file stops the build.
+
+`.github/workflows/site.yml` tests, builds and publishes it from `main`. The site never contacts the local page. Keep it working as plain links when its script fails.
+
+## Recover
+
+The unpacked sounds and the hook links can be rebuilt. The star file and `user-preferences.md` can't, and they aren't in the public repository, so restore them from the user's own backup. Then run `room.py --install --serve` with the Python 3 from their hook command. Look at any different file already in `~/.codex/hooks` before replacing it, and check that the UserPromptSubmit command still points to `~/.codex/hooks/send_sound.py`.
+
+Copying private choices to another Mac is a separate decision for the user.

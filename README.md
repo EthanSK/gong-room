@@ -1,0 +1,125 @@
+<p align="center"><img src="site/icon.svg" width="112" height="112" alt="A hanging brass gong"></p>
+
+# The Gong Room
+
+A collection of gongs, bowls and bells for your Mac. One rings when you send a message in Codex, or when you start and stop recording in Agent Flow.
+
+**[Play them all](https://ethansk.github.io/gong-room/)**
+
+Each gong has two strikes, and the pitch shifts a little every time. Star the ones you like and one of them plays at random.
+
+## Gongs in Agent Flow
+
+From build 644, [Agent Flow](https://ethansk.github.io/AgentFlow/) for Mac sets up a starter library offline. Gong Room is on by default. Install this skill for the latest sounds and shared stars.
+
+Open **Extensions** to turn it on or off and star your gongs. If you also use Gong Room with Codex, they share the same stars.
+
+## Gongs in Codex
+
+Paste this into the Codex app:
+
+```text
+Install the Gong Room skill from https://github.com/EthanSK/gong-room and set it up to play a gong when I send you a message.
+```
+
+Or set it up yourself. You need Apple’s command line tools. Run `xcode-select --install` if you don’t have them.
+
+1. Install Gong Room and open your page.
+
+   ```sh
+   git clone https://github.com/EthanSK/gong-room.git ~/.codex/skills/gong-room
+   python3 ~/.codex/skills/gong-room/scripts/room.py --install --serve
+   ```
+
+2. Add this to `~/.codex/config.toml`. Change `you` to the name of your home folder.
+
+   ```toml
+   [[hooks.UserPromptSubmit]]
+
+   [[hooks.UserPromptSubmit.hooks]]
+   type = "command"
+   command = "/usr/bin/python3 -I -B /Users/you/.codex/hooks/send_sound.py"
+   async = true
+   timeout = 7
+   ```
+
+3. Start a new chat. Codex asks you to review the hook before it runs.
+
+A gong plays once your message appears in the chat. It works in the Codex desktop app and stays quiet for automated messages, background agents and Voice.
+
+## Choose your gongs
+
+Open [your Gong Room](http://127.0.0.1:49968/Gong-Room.html) and star the ones you want. Changes apply straight away.
+
+- With no stars yet, you hear a starting set of 12.
+- If you clear every star, sends are silent.
+
+The page runs on your Mac and only your Mac can open it. After a restart, run this to use it again. Your gongs play without it.
+
+```sh
+python3 ~/.codex/skills/gong-room/scripts/room.py --serve
+```
+
+### Hear it sooner
+
+This builds a small player that starts each gong faster while your page is running.
+
+```sh
+python3 ~/.codex/skills/gong-room/scripts/enable_fast.py
+```
+
+## Update
+
+```sh
+git -C ~/.codex/skills/gong-room pull --ff-only
+python3 ~/.codex/skills/gong-room/scripts/room.py --restart
+```
+
+Your stars stay as they are. When Codex uses the skill, it checks for a new version at most once a week and asks before installing it.
+
+## If a gong doesn’t play
+
+- Check that you have at least one star.
+- Run `room.py --serve` again to unpack any missing sounds.
+- Look at the last few lines of `~/.codex/hooks/send-sound-history.jsonl`. They say what happened and never include your messages.
+
+## Remove
+
+1. Delete the hook you added to `~/.codex/config.toml`.
+2. Stop the page with `launchctl remove com.ethansk.codex.gong-room.49968`.
+3. Delete `~/.codex/skills/gong-room`, `~/.codex/hooks/send-gongs`, `~/.codex/hooks/send_sound.py`, `~/.codex/hooks/tests/test_send_sound.py` and `~/.codex/hooks/send-sound-history.jsonl`.
+
+Agent Flow goes back to its own copy.
+
+## Privacy
+
+The installed sounds play locally. Gong Room reads your chat on your Mac to see that a message was sent, and never saves or sends its text. Your stars stay in `assets/stars.json`, which Git ignores.
+
+## Work on it
+
+[SKILL.md](SKILL.md) explains how it fits together and how to add sounds. The tests use Python 3.11 or later and the Mac’s Swift compiler for the sharing card. They make no noise.
+
+```sh
+python3 -B -m unittest discover -s scripts/tests
+```
+
+To see the website on your Mac:
+
+```sh
+python3 scripts/build_site.py _site
+python3 -m http.server --bind 127.0.0.1 --directory _site
+```
+
+GitHub Actions publishes it from `main`.
+
+## Inspirations
+
+Across Asia includes Snow Gate (a Japanese temple bell), Twin Shadows (a Chinese bronze bell), Pine Courtyard (a Korean temple bell) and Cloud Forest (a gong inspired by Vietnam’s Central Highlands). These are original sound effects. The two strikes may come from separate generated hits or two edits of one hit with different contact and resonance. Playback changes speed slightly each time.
+
+Explore [a Japanese dōtaku](https://www.kyohaku.go.jp/eng/collection/meihin/kouko/item07/), [a Chinese zhong](https://www.metmuseum.org/art/collection/search/44518), [Korean bronze bells](https://contents.history.go.kr/front/tz/view.do?levelId=tz_b19) and [the gong traditions of Vietnam’s Central Highlands](https://ich.unesco.org/en/RL/space-of-gong-culture-00120).
+
+## Credits
+
+Codex and Opus designed the collection. The regional sounds are interpretations of instruments, not field recordings. All the sounds were generated with OpenAI Sound, then trimmed, tuned and balanced.
+
+Made by [Ethan S-K](https://github.com/EthanSK).

@@ -1,0 +1,174 @@
+<!doctype html>
+<!-- scripts/build_site.py fills in the gongs from the same catalogue and packs the skill uses. — Claude Opus 5.6 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>The Gong Room · Gongs for your Mac</title>
+  <meta name="description" content="Play {{COUNT}} gongs, bowls and bells. Then have one ring when you send a message in Codex or record in Agent Flow.">
+  <meta name="author" content="Ethan S-K">
+  <meta name="theme-color" content="#210e13">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://ethansk.github.io/gong-room/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Gong Room">
+  <meta property="og:title" content="The Gong Room">
+  <meta property="og:description" content="Play {{COUNT}} gongs, bowls and bells. Then have one ring when you send a message in Codex or record in Agent Flow.">
+  <meta property="og:url" content="https://ethansk.github.io/gong-room/">
+  <meta property="og:image" content="https://ethansk.github.io/gong-room/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A hanging bronze gong above the hills of The Gong Room">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Gong Room">
+  <meta name="twitter:description" content="Play {{COUNT}} gongs, bowls and bells for Codex and Agent Flow.">
+  <meta name="twitter:image" content="https://ethansk.github.io/gong-room/preview.png">
+  <meta name="twitter:image:alt" content="A hanging bronze gong above the hills of The Gong Room">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{CSS}}">
+  <script type="module" src="{{JS}}"></script>
+</head>
+<body>
+  <a class="skip" href="#gongs">Skip to the gongs</a>
+
+  <svg class="shapes" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="polish" x1=".15" y1="0" x2=".85" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".62"/>
+        <stop offset=".34" stop-color="#fff" stop-opacity=".08"/>
+        <stop offset=".62" stop-color="#1b0705" stop-opacity=".3"/>
+        <stop offset=".8" stop-color="#fff" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#1b0705" stop-opacity=".62"/>
+      </linearGradient>
+      <linearGradient id="curve">
+        <stop offset="0" stop-color="#1b0705" stop-opacity=".66"/>
+        <stop offset=".24" stop-color="#fff" stop-opacity=".5"/>
+        <stop offset=".45" stop-color="#1b0705" stop-opacity=".04"/>
+        <stop offset=".8" stop-color="#1b0705" stop-opacity=".5"/>
+        <stop offset=".93" stop-color="#fff" stop-opacity=".16"/>
+        <stop offset="1" stop-color="#1b0705" stop-opacity=".7"/>
+      </linearGradient>
+      <radialGradient id="hollow">
+        <stop offset=".2" stop-color="#1b0705" stop-opacity=".72"/>
+        <stop offset=".78" stop-color="#1b0705" stop-opacity=".14"/>
+        <stop offset="1" stop-color="#1b0705" stop-opacity=".48"/>
+      </radialGradient>
+      <radialGradient id="knob" cx=".36" cy=".28" r=".8">
+        <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
+        <stop offset=".4" stop-color="#fff" stop-opacity=".05"/>
+        <stop offset="1" stop-color="#1b0705" stop-opacity=".72"/>
+      </radialGradient>
+    </defs>
+    <symbol id="gong" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="currentColor"/><circle cx="50" cy="50" r="48" fill="url(#polish)"/>
+      <circle cx="50" cy="50" r="38" fill="url(#hollow)"/>
+      <g fill="none" stroke="#1b0705" stroke-opacity=".42"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="32" stroke-width=".7"/><circle cx="50" cy="50" r="26" stroke-width=".7"/></g>
+      <circle cx="50" cy="50" r="15" fill="currentColor"/><circle cx="50" cy="50" r="15" fill="url(#knob)"/>
+    </symbol>
+    <symbol id="bell" viewBox="0 0 100 100">
+      <circle cx="50" cy="88" r="7" fill="currentColor"/><circle cx="50" cy="88" r="7" fill="#1b0705" fill-opacity=".45"/>
+      <path d="M50 3c-6 0-9 4-9 9-14 5-20 18-21 36-1 17-5 27-11 36 11 5 26 7 41 7s30-2 41-7c-6-9-10-19-11-36-1-18-7-31-21-36 0-5-3-9-9-9z" fill="currentColor"/>
+      <path d="M50 3c-6 0-9 4-9 9-14 5-20 18-21 36-1 17-5 27-11 36 11 5 26 7 41 7s30-2 41-7c-6-9-10-19-11-36-1-18-7-31-21-36 0-5-3-9-9-9z" fill="url(#curve)"/>
+      <g fill="none" stroke="#1b0705" stroke-opacity=".5"><path d="M23 38c17 6 37 6 54 0M20 53c19 6 41 6 60 0M14 74c22 7 50 7 72 0"/></g>
+    </symbol>
+    <symbol id="bowl" viewBox="0 0 100 100">
+      <rect y="88" width="100" height="7" rx="3" fill="#6b2025"/><rect y="88" width="100" height="2" rx="1" fill="#fff" fill-opacity=".18"/>
+      <path d="M30 80h40l-4 8H34z" fill="#8d3528"/>
+      <path d="M5 38c0 27 15 44 45 44s45-17 45-44z" fill="currentColor"/><path d="M5 38c0 27 15 44 45 44s45-17 45-44z" fill="url(#curve)"/>
+      <ellipse cx="50" cy="38" rx="45" ry="9" fill="currentColor"/><ellipse cx="50" cy="38.5" rx="41" ry="7" fill="#1b0705" fill-opacity=".74"/>
+    </symbol>
+    <symbol id="drum" viewBox="0 0 100 100">
+      <rect y="88" width="100" height="7" rx="3" fill="#6b2025"/><rect y="88" width="100" height="2" rx="1" fill="#fff" fill-opacity=".18"/>
+      <path d="M10 28c-3 18-3 32 0 48 4 7 20 12 40 12s36-5 40-12c3-16 3-30 0-48z" fill="currentColor"/><path d="M10 28c-3 18-3 32 0 48 4 7 20 12 40 12s36-5 40-12c3-16 3-30 0-48z" fill="url(#curve)"/>
+      <path d="m10 34 14 48 14-42 12 47 12-47 14 42 14-48" fill="none" stroke="#1b0705" stroke-opacity=".5" stroke-width="1.5"/>
+      <ellipse cx="50" cy="28" rx="40" ry="13" fill="#e9cfae"/><ellipse cx="50" cy="28" rx="40" ry="13" fill="none" stroke="#1b0705" stroke-opacity=".5" stroke-width="2"/>
+    </symbol>
+    <symbol id="handpan" viewBox="0 0 100 100">
+      <path d="M3 52c4-17 23-28 47-28s43 11 47 28c-4 17-23 26-47 26S7 69 3 52z" fill="currentColor"/><path d="M3 52c4-17 23-28 47-28s43 11 47 28c-4 17-23 26-47 26S7 69 3 52z" fill="url(#polish)"/>
+      <path d="M3 52c14 9 80 9 94 0" fill="none" stroke="#1b0705" stroke-opacity=".55" stroke-width="2"/>
+      <g fill="#1b0705" fill-opacity=".3"><ellipse cx="50" cy="33" rx="10" ry="4.4"/><ellipse cx="26" cy="42" rx="7" ry="3.4"/><ellipse cx="74" cy="42" rx="7" ry="3.4"/><ellipse cx="50" cy="48" rx="7" ry="3"/></g>
+    </symbol>
+    <symbol id="chime" viewBox="0 0 100 100">
+      <path d="M4 52 46 12q4-3 8 0l42 40-13 21-33-30-33 30z" fill="currentColor"/><path d="M4 52 46 12q4-3 8 0l42 40-13 21-33-30-33 30z" fill="url(#polish)"/>
+      <circle cx="50" cy="21" r="3.4" fill="#1b0705" fill-opacity=".8"/>
+    </symbol>
+  </svg>
+
+  <main>
+    <header class="hall" id="hall">
+      <canvas id="ridges" aria-hidden="true"></canvas>
+      <div class="welcome">
+        <h1>The Gong Room</h1>
+        <p>{{COUNT}} gongs, bowls and bells for your Mac. One rings when you send a message in Codex, or when you start and stop recording in Agent Flow.</p>
+        <p class="actions"><a class="button" href="#install">Get Gong Room</a> <a href="https://github.com/EthanSK/gong-room">See it on GitHub</a></p>
+        <noscript><p>Every gong below links straight to its sound.</p></noscript>
+      </div>
+      <div class="stage" id="stage">
+        <div class="frame" aria-hidden="true"><i></i><i></i><i></i></div>
+        <a class="great" id="strike" href="gongs/{{FIRST}}.mp3">
+          <span class="swing" aria-hidden="true">
+            <span class="ropes"><i></i><i></i></span>
+            <span class="rings"><i></i><i></i><i></i></span>
+            <span class="metal">
+              <svg class="hammered" focusable="false"><filter id="dimples" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".034" numOctaves="3" seed="7"/><feDiffuseLighting lighting-color="#fff" surfaceScale="7"><feDistantLight azimuth="235" elevation="50"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#dimples)"/></svg>
+              <span class="grooves"></span><span class="patina"></span><span class="boss"></span><span class="shine"></span>
+            </span>
+          </span>
+          <span class="caption">Strike the gong</span>
+        </a>
+        <svg class="mallet" id="mallet" viewBox="0 0 60 240" aria-hidden="true" focusable="false">
+          <rect x="26" y="52" width="8" height="186" rx="4" fill="#9a5b31"/><rect x="27" y="52" width="2.5" height="186" rx="1" fill="#e0a56c"/>
+          <rect x="6" y="4" width="48" height="58" rx="21" fill="#efdcc0"/><path d="M8 24q22 8 44 0M7 34q23 8 46 0M8 44q22 8 44 0" fill="none" stroke="#a5794f" stroke-width="2"/>
+        </svg>
+      </div>
+    </header>
+
+    <section class="gongs" id="gongs" aria-labelledby="gongs-title">
+      <div class="heading">
+        <h2 id="gongs-title">Try them all</h2>
+        <p>Each one has two strikes, and the pitch shifts a little every time.</p>
+        <p class="keys"><kbd>←</kbd> <kbd>→</kbd> Next gong &nbsp; <kbd>R</kbd> Again &nbsp; <kbd>Esc</kbd> Stop</p>
+      </div>
+<!--RACKS-->
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <h2 id="install-title">Get Gong Room</h2>
+      <div class="ways">
+        <article>
+          <h3>In Agent Flow</h3>
+          <p>Agent Flow for Mac includes Gong Room from build 644. A gong rings when you start recording, and a different one when you stop.</p>
+          <p>Star your favourites in <strong>Extensions</strong>.</p>
+          <p><a class="button" href="https://ethansk.github.io/AgentFlow/">See Agent Flow</a></p>
+        </article>
+        <article>
+          <h3>In Codex</h3>
+          <p>Paste this into the Codex app on your Mac.</p>
+          <div class="copy"><p id="ask">Install the Gong Room skill from https://github.com/EthanSK/gong-room and set it up to play a gong when I send you a message.</p><button type="button" data-copy="ask" hidden>Copy</button></div>
+          <p>Your own Gong Room opens in the browser. Star the gongs you want to hear.</p>
+          <p><a href="https://github.com/EthanSK/gong-room#gongs-in-codex">Set it up yourself</a></p>
+        </article>
+      </div>
+      <p class="both">Use both, and they share your stars.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Codex and Opus designed the collection. The regional sounds are interpretations of instruments, not field recordings. All the sounds were generated with OpenAI Sound, then trimmed, tuned and balanced.</p>
+    <p>Made by <a href="https://github.com/EthanSK">Ethan S-K</a></p>
+  </footer>
+
+  <section class="player" id="player" aria-label="Player" hidden>
+    <button type="button" id="random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4.5 0 6.5 10 11 10H21M3 17h3.5c1.7 0 3-1.4 4.1-3.2M21 7h-3.5c-1.7 0-3 1.4-4.1 3.2M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Random</button>
+    <button type="button" id="stop" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>Stop</button>
+    <div class="now">
+      <p><strong id="now-name">Strike a gong</strong> <span id="now-about">Any of them will do</span></p>
+      <svg class="wave" id="wave" viewBox="0 0 192 32" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div>
+    <label class="volume" title="Double-click to go back to {{VOLUME}}%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q3.5 4 0 8M19 5q6 7 0 14"/></svg><input id="volume" type="range" min="0" max="100" value="{{VOLUME}}" aria-label="Volume"><output id="percent" for="volume" aria-live="off">{{VOLUME}}%</output></label>
+  </section>
+  <p id="status" class="hidden-text" role="status"></p>
+  <script type="application/json" id="catalogue"><!--CATALOGUE--></script>
+</body>
+</html>
