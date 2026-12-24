@@ -189,6 +189,37 @@ class SendSoundTests(unittest.TestCase):
         self.player.assert_not_called()
         self.assertIn('"quiet"', self.history.read_text())
 
+    def test_real_followup_can_outlive_the_message_search_window(self):
+        for trigger in ("app_tool_send_message", "composer"):
+            self.start(trigger)
+            with self.path.open("ab") as log:
+                log.write(b'{"type":"response_item","payload":"' + b'x' * (16 * 1024 * 1024) + b'"}\n')
+            other = "composer" if trigger != "composer" else "app_tool_send_message"
+            self.append(dict(type="task_started", turn_id="unrelated",
+                             turn_attribution=dict(turn_trigger=other)))
+            self.message()
+            sound.play_for_submission(self.hook)
+            self.assertEqual(self.player.call_count, int(trigger == "composer"))
+
+    def test_reuse_verifies_the_real_turn_start_and_recovers_after_a_rewrite(self):
+        self.message()
+        sound.play_for_submission(self.hook)
+        self.message()
+        with patch.object(sound, "matching_events", wraps=sound.matching_events) as scan:
+            sound.play_for_submission(self.hook)
+            self.assertEqual([call.args[1] for call in scan.call_args_list], [b'"UserMessage"'])
+        self.assertEqual(self.player.call_count, 2)
+        self.start("app_tool_send_message")
+        self.message()
+        sound.play_for_submission(self.hook)
+        self.assertEqual(self.player.call_count, 2)
+        self.start()
+        data = self.path.read_bytes().replace(b'\n', b'\n{"type":"other"}\n', 1)
+        self.path.write_bytes(data)
+        self.message()
+        sound.play_for_submission(self.hook)
+        self.assertEqual(self.player.call_count, 3)
+
     def test_stale_or_incomplete_records_stay_silent(self):
         self.message(age=30)
         with self.path.open("a") as stream:

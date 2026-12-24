@@ -152,7 +152,8 @@ def claim_recorded_message(transcript, event: dict) -> str | None:
         changes.control([watch], 0, 0)
         while True:
             with mmap.mmap(transcript.fileno(), 0, access=mmap.ACCESS_READ) as data:
-                for entry in recent_events(data, b'"UserMessage"'):
+                lower = max(0, len(data) - 16 * 1024 * 1024)
+                for _, entry in matching_events(data, b'"UserMessage"', lower):
                     if entry.get("thread_id") != event["session_id"] or entry.get("turn_id") != event["turn_id"]:
                         continue
                     item = entry.get("item", {})
@@ -163,11 +164,12 @@ def claim_recorded_message(transcript, event: dict) -> str | None:
                         break
                     if not item.get("client_id") or not matches_prompt(item, event["prompt"]):
                         continue
-                    if not is_desktop_send(data, event["turn_id"]):
+                    offset = desktop_start(data, event["turn_id"])
+                    if offset is None:
                         record("other-trigger", started)
                         return None
                     message_id = str(UUID(item["client_id"]))
-                    if record("accepted", started, message_id):
+                    if record("accepted", started, message_id, turn_start=offset):
                         return message_id
             remaining = 2 - (time.monotonic() - started)
             if remaining <= 0 or not changes.control(None, 1, remaining):
@@ -181,18 +183,41 @@ def matches_prompt(item: dict, prompt: str) -> bool:
     return prompt == "".join(texts)
 
 
-def is_desktop_send(data: mmap.mmap, turn_id: str) -> bool:
+def desktop_start(data: mmap.mmap, turn_id: str) -> int | None:
     """Exclude automated turns, background agent handoffs and Voice transcriptions. — GPT-6.3 Astra"""
-    for entry in recent_events(data, b'"task_started"'):
+    # Recheck the actual event at a previous send's byte offset. A stale
+    # hint (including one from a different chat) can't authorize a sound.
+    with locked_history() as (_, lines):
+        hints = lines[-32:]
+    for line in reversed(hints):
+        if '"turn_start"' not in line:
+            continue
+        try:
+            offset = json.loads(line)["turn_start"]
+            if type(offset) is not int or not 0 < offset < len(data) or data[offset - 1] != 10:
+                continue
+            end = data.find(b"\n", offset, offset + 65536)
+            if end < 0 or data.find(b'"task_started"', offset, end) < 0:
+                continue
+            row = json.loads(data[offset:end])
+            entry = row["payload"]
+            if (row["type"] == "event_msg" and entry["type"] == "task_started"
+                    and entry["turn_id"] == turn_id):
+                return offset if entry["turn_attribution"]["turn_trigger"] in DESKTOP_SENDS else None
+        except (ValueError, KeyError, TypeError):
+            continue
+    # A fresh follow-up can share a turn that started many megabytes ago.
+    # Search backwards to its exact start, even across other tasks. Only
+    # the new message itself has to be near the end. — GPT-6.3 Astra
+    for offset, entry in matching_events(data, b'"task_started"', 0):
         if entry.get("type") == "task_started" and entry.get("turn_id") == turn_id:
-            return entry.get("turn_attribution", {}).get("turn_trigger") in DESKTOP_SENDS
-    return False
+            return offset if entry.get("turn_attribution", {}).get("turn_trigger") in DESKTOP_SENDS else None
+    return None
 
 
-def recent_events(data: mmap.mmap, marker: bytes):
-    """Read only matching, complete records from the bounded tail of the hook transcript. — GPT-6.3 Astra"""
+def matching_events(data: mmap.mmap, marker: bytes, lower: int):
+    """Decode only matching, complete records, newest first. — GPT-6.3 Astra"""
     end = len(data)
-    lower = max(0, end - 16 * 1024 * 1024)
     while (pos := data.rfind(marker, lower, end)) >= 0:
         start = data.rfind(b"\n", lower, pos) + 1
         finish = data.find(b"\n", pos, end)
@@ -202,15 +227,15 @@ def recent_events(data: mmap.mmap, marker: bytes):
         if finish >= 0:
             row = json.loads(data[start:finish])
             if row.get("type") == "event_msg":
-                yield row["payload"]
+                yield start, row["payload"]
 
 
-def record(status: str, started: float, message_id: str = "") -> bool:
+def record(status: str, started: float, message_id: str = "", **details) -> bool:
     """Keep a small local history and claim each desktop message once across concurrent hooks. — GPT-6.3 Astra"""
     with locked_history() as (log, lines):
         if status == "accepted" and any(message_id in line for line in lines):
             return False
-        append_record(log, status, started, message_id)
+        append_record(log, status, started, message_id, **details)
         return True
 
 
