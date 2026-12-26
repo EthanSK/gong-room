@@ -41,6 +41,13 @@
   </label>
   <button id="filter" aria-pressed="false" title="Show only starred sounds"><span class="star-icon"></span>Starred <span id="count">0</span></button>
 </section>
+<div class="match-control">
+  <label for="match">Match loudness</label>
+  <input id="match" type="range" min="0" max="100" value="100" aria-describedby="match-help">
+  <output id="matched" for="match">100%</output>
+  <span id="match-state" role="status"></span>
+  <small id="match-help">0% keeps the original levels. 100% evens them out.</small>
+</div>
 <div class="list-heading">
   <h2 id="heading">All sounds</h2>
   <span id="save-state" role="status">Loading stars…</span>

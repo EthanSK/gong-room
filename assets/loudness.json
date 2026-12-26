@@ -1,0 +1,686 @@
+{
+ "method": 1,
+ "target": -25.39,
+ "strikes": {
+  "Codex-Gong-I01-Plum-Wood-A": {
+   "crc": "db70d989",
+   "loudness": -13.16,
+   "peakDb": -10.31
+  },
+  "Codex-Gong-I01-Plum-Wood-B": {
+   "crc": "c18086c5",
+   "loudness": -13.88,
+   "peakDb": -10.31
+  },
+  "Codex-Gong-I02-Rain-Courtyard-A": {
+   "crc": "247f38c3",
+   "loudness": -16.87,
+   "peakDb": -11.99
+  },
+  "Codex-Gong-I02-Rain-Courtyard-B": {
+   "crc": "6e63b032",
+   "loudness": -16.72,
+   "peakDb": -12.74
+  },
+  "Codex-Gong-I03-Silver-Reed-A": {
+   "crc": "c8920aea",
+   "loudness": -13.91,
+   "peakDb": -12.08
+  },
+  "Codex-Gong-I03-Silver-Reed-B": {
+   "crc": "29d3094c",
+   "loudness": -13.19,
+   "peakDb": -11.5
+  },
+  "Codex-Gong-I04-Tea-Garden-A": {
+   "crc": "f5972444",
+   "loudness": -12.93,
+   "peakDb": -10.49
+  },
+  "Codex-Gong-I04-Tea-Garden-B": {
+   "crc": "70f7bb06",
+   "loudness": -12.33,
+   "peakDb": -10.31
+  },
+  "Codex-Gong-I05-Clay-Moon-A": {
+   "crc": "30cfa03a",
+   "loudness": -18.52,
+   "peakDb": -12.11
+  },
+  "Codex-Gong-I05-Clay-Moon-B": {
+   "crc": "ae7d1a32",
+   "loudness": -17.21,
+   "peakDb": -11.56
+  },
+  "Codex-Gong-I06-Lotus-Pool-A": {
+   "crc": "353f7f07",
+   "loudness": -15.24,
+   "peakDb": -12.83
+  },
+  "Codex-Gong-I06-Lotus-Pool-B": {
+   "crc": "fb8134ba",
+   "loudness": -15.17,
+   "peakDb": -12.03
+  },
+  "Codex-Gong-I07-Indigo-Steps-A": {
+   "crc": "4018d50e",
+   "loudness": -15.11,
+   "peakDb": -12.65
+  },
+  "Codex-Gong-I07-Indigo-Steps-B": {
+   "crc": "237045d8",
+   "loudness": -15.63,
+   "peakDb": -12.24
+  },
+  "Codex-Gong-I08-Distant-Eaves-A": {
+   "crc": "4acdbdef",
+   "loudness": -18.74,
+   "peakDb": -13.21
+  },
+  "Codex-Gong-I08-Distant-Eaves-B": {
+   "crc": "f83aa36a",
+   "loudness": -18.32,
+   "peakDb": -13.04
+  },
+  "Codex-Gong-I09-Rosewood-Canoe-A": {
+   "crc": "f6fd6bd0",
+   "loudness": -13.82,
+   "peakDb": -10.31
+  },
+  "Codex-Gong-I09-Rosewood-Canoe-B": {
+   "crc": "b01e3d65",
+   "loudness": -13.56,
+   "peakDb": -10.31
+  },
+  "Codex-Gong-I10-Amber-Skin-A": {
+   "crc": "2b466499",
+   "loudness": -17.03,
+   "peakDb": -10.7
+  },
+  "Codex-Gong-I10-Amber-Skin-B": {
+   "crc": "d4f0ba8c",
+   "loudness": -18.31,
+   "peakDb": -11.83
+  },
+  "Codex-Gong-I11-Cloud-Stairs-A": {
+   "crc": "308f26cf",
+   "loudness": -13.71,
+   "peakDb": -12.6
+  },
+  "Codex-Gong-I11-Cloud-Stairs-B": {
+   "crc": "3973810f",
+   "loudness": -13.2,
+   "peakDb": -12.49
+  },
+  "Codex-Gong-I12-Under-the-Banyan-A": {
+   "crc": "881d62ea",
+   "loudness": -21.19,
+   "peakDb": -11.62
+  },
+  "Codex-Gong-I12-Under-the-Banyan-B": {
+   "crc": "dd02fe16",
+   "loudness": -22.74,
+   "peakDb": -13.92
+  },
+  "Codex-Gong-R01-Snow-Gate-A": {
+   "crc": "581bca28",
+   "loudness": -22.19,
+   "peakDb": -15.9
+  },
+  "Codex-Gong-R01-Snow-Gate-B": {
+   "crc": "e0305140",
+   "loudness": -22.8,
+   "peakDb": -15.78
+  },
+  "Codex-Gong-R02-Twin-Shadows-A": {
+   "crc": "b56f30b0",
+   "loudness": -17.8,
+   "peakDb": -13.09
+  },
+  "Codex-Gong-R02-Twin-Shadows-B": {
+   "crc": "ed7a460a",
+   "loudness": -19.47,
+   "peakDb": -13.07
+  },
+  "Codex-Gong-R03-Pine-Courtyard-A": {
+   "crc": "6d8d13ac",
+   "loudness": -13.81,
+   "peakDb": -14.36
+  },
+  "Codex-Gong-R03-Pine-Courtyard-B": {
+   "crc": "4f25d32f",
+   "loudness": -14.02,
+   "peakDb": -13.43
+  },
+  "Codex-Gong-R04-Cloud-Forest-A": {
+   "crc": "08a7865b",
+   "loudness": -20.19,
+   "peakDb": -12.95
+  },
+  "Codex-Gong-R04-Cloud-Forest-B": {
+   "crc": "b708d524",
+   "loudness": -19.92,
+   "peakDb": -12.99
+  },
+  "Codex-Gong-R05-Tamarind-A": {
+   "crc": "3c16db2a",
+   "loudness": -22.17,
+   "peakDb": -13.92
+  },
+  "Codex-Gong-R05-Tamarind-B": {
+   "crc": "4ed8b1d9",
+   "loudness": -23.19,
+   "peakDb": -13.58
+  },
+  "Codex-Gong-R06-Red-Earth-A": {
+   "crc": "f72a7c8d",
+   "loudness": -20.07,
+   "peakDb": -14.21
+  },
+  "Codex-Gong-R06-Red-Earth-B": {
+   "crc": "4ae6419a",
+   "loudness": -20.4,
+   "peakDb": -13.11
+  },
+  "Codex-Gong-R07-Small-Hours-A": {
+   "crc": "a86582c3",
+   "loudness": -18.77,
+   "peakDb": -13.06
+  },
+  "Codex-Gong-R07-Small-Hours-B": {
+   "crc": "f8785899",
+   "loudness": -19.82,
+   "peakDb": -13.06
+  },
+  "Codex-Gong-R08-Tea-Smoke-A": {
+   "crc": "f595c710",
+   "loudness": -21.73,
+   "peakDb": -13.09
+  },
+  "Codex-Gong-R08-Tea-Smoke-B": {
+   "crc": "eb63d636",
+   "loudness": -21.38,
+   "peakDb": -13.46
+  },
+  "Codex-Gong-R09-Canopy-A": {
+   "crc": "23818f95",
+   "loudness": -20.88,
+   "peakDb": -13.0
+  },
+  "Codex-Gong-R09-Canopy-B": {
+   "crc": "9f3b6b59",
+   "loudness": -20.95,
+   "peakDb": -13.09
+  },
+  "Codex-Gong-R10-Marigold-A": {
+   "crc": "6e1a48b0",
+   "loudness": -16.55,
+   "peakDb": -12.97
+  },
+  "Codex-Gong-R10-Marigold-B": {
+   "crc": "030b8235",
+   "loudness": -15.51,
+   "peakDb": -13.06
+  },
+  "Codex-Gong-R11-Rain-Chain-A": {
+   "crc": "9ca92211",
+   "loudness": -20.75,
+   "peakDb": -13.84
+  },
+  "Codex-Gong-R11-Rain-Chain-B": {
+   "crc": "80a5f921",
+   "loudness": -20.38,
+   "peakDb": -13.94
+  },
+  "Codex-Gong-R12-River-Stone-A": {
+   "crc": "49834edb",
+   "loudness": -22.21,
+   "peakDb": -13.08
+  },
+  "Codex-Gong-R12-River-Stone-B": {
+   "crc": "c9a7cf3e",
+   "loudness": -21.98,
+   "peakDb": -13.35
+  },
+  "Codex-Gong-T01-River-Bronze-A": {
+   "crc": "5b592bfa",
+   "loudness": -21.22,
+   "peakDb": -13.09
+  },
+  "Codex-Gong-T01-River-Bronze-B": {
+   "crc": "23c2662e",
+   "loudness": -21.89,
+   "peakDb": -13.1
+  },
+  "Opus-Gong-V01-Paired-Bamboo-A": {
+   "crc": "232fc0f7",
+   "loudness": -20.39,
+   "peakDb": -15.79
+  },
+  "Opus-Gong-V01-Paired-Bamboo-B": {
+   "crc": "82412389",
+   "loudness": -21.41,
+   "peakDb": -16.88
+  },
+  "Codex-Gong-T02-Palm-Print-A": {
+   "crc": "e123caba",
+   "loudness": -23.53,
+   "peakDb": -13.1
+  },
+  "Codex-Gong-T02-Palm-Print-B": {
+   "crc": "692b2887",
+   "loudness": -22.91,
+   "peakDb": -13.11
+  },
+  "Opus-Gong-V02-Persimmon-A": {
+   "crc": "294c4ade",
+   "loudness": -21.45,
+   "peakDb": -13.09
+  },
+  "Opus-Gong-V02-Persimmon-B": {
+   "crc": "08d57d2e",
+   "loudness": -21.78,
+   "peakDb": -13.1
+  },
+  "Codex-Gong-T03-Honeycomb-A": {
+   "crc": "06ba0f8e",
+   "loudness": -21.99,
+   "peakDb": -15.37
+  },
+  "Codex-Gong-T03-Honeycomb-B": {
+   "crc": "6167964e",
+   "loudness": -21.66,
+   "peakDb": -14.5
+  },
+  "Opus-Gong-V03-Monsoon-A": {
+   "crc": "3a4698d4",
+   "loudness": -19.74,
+   "peakDb": -12.76
+  },
+  "Opus-Gong-V03-Monsoon-B": {
+   "crc": "556a0af5",
+   "loudness": -19.75,
+   "peakDb": -12.97
+  },
+  "Codex-Gong-T04-Camphor-A": {
+   "crc": "5adeb23a",
+   "loudness": -19.95,
+   "peakDb": -12.95
+  },
+  "Codex-Gong-T04-Camphor-B": {
+   "crc": "7e491cba",
+   "loudness": -20.58,
+   "peakDb": -13.01
+  },
+  "Opus-Gong-V04-Skin-and-Bronze-A": {
+   "crc": "41a8f59f",
+   "loudness": -21.15,
+   "peakDb": -14.67
+  },
+  "Opus-Gong-V04-Skin-and-Bronze-B": {
+   "crc": "1aeb7ac1",
+   "loudness": -21.75,
+   "peakDb": -15.21
+  },
+  "Codex-Gong-T05-Kiln-Smoke-A": {
+   "crc": "7559d3b7",
+   "loudness": -21.43,
+   "peakDb": -12.99
+  },
+  "Codex-Gong-T05-Kiln-Smoke-B": {
+   "crc": "48d2513d",
+   "loudness": -21.33,
+   "peakDb": -13.89
+  },
+  "Opus-Gong-V05-Mangrove-A": {
+   "crc": "ca4e2d42",
+   "loudness": -23.36,
+   "peakDb": -12.63
+  },
+  "Opus-Gong-V05-Mangrove-B": {
+   "crc": "5492e528",
+   "loudness": -23.08,
+   "peakDb": -12.84
+  },
+  "Codex-Gong-T06-Night-Ferry-A": {
+   "crc": "9c7d1bf2",
+   "loudness": -18.3,
+   "peakDb": -14.82
+  },
+  "Codex-Gong-T06-Night-Ferry-B": {
+   "crc": "c084edb9",
+   "loudness": -18.49,
+   "peakDb": -14.68
+  },
+  "Opus-Gong-V06-Open-Palm-A": {
+   "crc": "db029094",
+   "loudness": -23.1,
+   "peakDb": -13.06
+  },
+  "Opus-Gong-V06-Open-Palm-B": {
+   "crc": "b0e95c65",
+   "loudness": -22.88,
+   "peakDb": -13.09
+  },
+  "Codex-01-Under-the-Bell-A": {
+   "crc": "b0e2153b",
+   "loudness": -27.36,
+   "peakDb": -12.1
+  },
+  "Codex-01-Under-the-Bell-B": {
+   "crc": "4ea4a4f4",
+   "loudness": -29.33,
+   "peakDb": -13.59
+  },
+  "Opus-01-Bell-Across-the-Valley-A": {
+   "crc": "b112e11d",
+   "loudness": -21.63,
+   "peakDb": -15.99
+  },
+  "Opus-01-Bell-Across-the-Valley-B": {
+   "crc": "341aa4c3",
+   "loudness": -22.13,
+   "peakDb": -15.2
+  },
+  "Codex-02-Ember-A": {
+   "crc": "703909b3",
+   "loudness": -28.39,
+   "peakDb": -11.92
+  },
+  "Codex-02-Ember-B": {
+   "crc": "0117b3bf",
+   "loudness": -30.0,
+   "peakDb": -12.63
+  },
+  "Opus-02-Hearth-of-Bronze-A": {
+   "crc": "1637179c",
+   "loudness": -29.79,
+   "peakDb": -10.33
+  },
+  "Opus-02-Hearth-of-Bronze-B": {
+   "crc": "a89c6e70",
+   "loudness": -32.36,
+   "peakDb": -10.71
+  },
+  "Codex-03-Granite-A": {
+   "crc": "aa500427",
+   "loudness": -22.55,
+   "peakDb": -14.54
+  },
+  "Codex-03-Granite-B": {
+   "crc": "90ca78be",
+   "loudness": -25.58,
+   "peakDb": -15.11
+  },
+  "Opus-03-Black-Lacquer-Bowl-A": {
+   "crc": "737c25a7",
+   "loudness": -25.28,
+   "peakDb": -14.82
+  },
+  "Opus-03-Black-Lacquer-Bowl-B": {
+   "crc": "fb6115b8",
+   "loudness": -25.03,
+   "peakDb": -14.26
+  },
+  "Codex-04-Black-Sun-A": {
+   "crc": "e6a2cf75",
+   "loudness": -31.67,
+   "peakDb": -6.87
+  },
+  "Codex-04-Black-Sun-B": {
+   "crc": "87ca283b",
+   "loudness": -34.86,
+   "peakDb": -7.3
+  },
+  "Opus-04-Slow-Eclipse-A": {
+   "crc": "2429dcaf",
+   "loudness": -30.22,
+   "peakDb": -7.55
+  },
+  "Opus-04-Slow-Eclipse-B": {
+   "crc": "01b6f92c",
+   "loudness": -33.18,
+   "peakDb": -6.41
+  },
+  "Codex-05-Still-Water-A": {
+   "crc": "87bfebf5",
+   "loudness": -28.62,
+   "peakDb": -17.67
+  },
+  "Codex-05-Still-Water-B": {
+   "crc": "c5dfa082",
+   "loudness": -28.13,
+   "peakDb": -17.4
+  },
+  "Opus-05-Sinking-Moon-A": {
+   "crc": "4572a834",
+   "loudness": -23.38,
+   "peakDb": -13.86
+  },
+  "Opus-05-Sinking-Moon-B": {
+   "crc": "8278e5f2",
+   "loudness": -25.69,
+   "peakDb": -12.97
+  },
+  "Codex-06-Mulberry-A": {
+   "crc": "a199ebc4",
+   "loudness": -22.04,
+   "peakDb": -7.22
+  },
+  "Codex-06-Mulberry-B": {
+   "crc": "3501b1e3",
+   "loudness": -24.6,
+   "peakDb": -7.09
+  },
+  "Opus-06-Butter-Lamp-A": {
+   "crc": "2c6417a2",
+   "loudness": -26.23,
+   "peakDb": -17.45
+  },
+  "Opus-06-Butter-Lamp-B": {
+   "crc": "054c76f2",
+   "loudness": -25.6,
+   "peakDb": -14.55
+  },
+  "Codex-07-Orbit-A": {
+   "crc": "25b6db22",
+   "loudness": -24.87,
+   "peakDb": -12.37
+  },
+  "Codex-07-Orbit-B": {
+   "crc": "75b12037",
+   "loudness": -26.1,
+   "peakDb": -13.46
+  },
+  "Opus-07-Thumb-on-Steel-A": {
+   "crc": "a9b29dd1",
+   "loudness": -25.0,
+   "peakDb": -13.45
+  },
+  "Opus-07-Thumb-on-Steel-B": {
+   "crc": "0af15283",
+   "loudness": -25.91,
+   "peakDb": -10.11
+  },
+  "Codex-08-Night-Tide-A": {
+   "crc": "bdada976",
+   "loudness": -25.95,
+   "peakDb": -8.81
+  },
+  "Codex-08-Night-Tide-B": {
+   "crc": "3aa9bb1a",
+   "loudness": -33.67,
+   "peakDb": -10.88
+  },
+  "Opus-08-Breath-on-Brass-A": {
+   "crc": "39923c69",
+   "loudness": -21.92,
+   "peakDb": -10.74
+  },
+  "Opus-08-Breath-on-Brass-B": {
+   "crc": "40dd786b",
+   "loudness": -22.88,
+   "peakDb": -11.78
+  },
+  "Codex-09-Vesper-A": {
+   "crc": "8484798e",
+   "loudness": -18.34,
+   "peakDb": -13.9
+  },
+  "Codex-09-Vesper-B": {
+   "crc": "fda55909",
+   "loudness": -18.6,
+   "peakDb": -14.83
+  },
+  "Opus-09-Turning-Prayer-A": {
+   "crc": "4ba32238",
+   "loudness": -23.03,
+   "peakDb": -18.78
+  },
+  "Opus-09-Turning-Prayer-B": {
+   "crc": "ae05ee1f",
+   "loudness": -22.19,
+   "peakDb": -11.86
+  },
+  "Codex-10-Blue-Hour-A": {
+   "crc": "e23187e1",
+   "loudness": -28.86,
+   "peakDb": -16.81
+  },
+  "Codex-10-Blue-Hour-B": {
+   "crc": "5b86aeff",
+   "loudness": -29.34,
+   "peakDb": -17.9
+  },
+  "Opus-10-Clear-Quartz-A": {
+   "crc": "25e7a18f",
+   "loudness": -27.3,
+   "peakDb": -18.87
+  },
+  "Opus-10-Clear-Quartz-B": {
+   "crc": "53ab9160",
+   "loudness": -27.8,
+   "peakDb": -18.38
+  },
+  "Codex-New-01-Cedar-Hall-A": {
+   "crc": "48b9e49e",
+   "loudness": -15.71,
+   "peakDb": -13.38
+  },
+  "Codex-New-01-Cedar-Hall-B": {
+   "crc": "264a0969",
+   "loudness": -16.15,
+   "peakDb": -13.9
+  },
+  "Codex-New-02-Old-Bronze-A": {
+   "crc": "1fa0a133",
+   "loudness": -19.86,
+   "peakDb": -14.91
+  },
+  "Codex-New-02-Old-Bronze-B": {
+   "crc": "bdd0f88a",
+   "loudness": -22.75,
+   "peakDb": -13.07
+  },
+  "Codex-New-03-Sandalwood-A": {
+   "crc": "78304986",
+   "loudness": -19.33,
+   "peakDb": -13.01
+  },
+  "Codex-New-03-Sandalwood-B": {
+   "crc": "f8a56491",
+   "loudness": -20.26,
+   "peakDb": -13.05
+  },
+  "Codex-New-04-Pilgrim-A": {
+   "crc": "7d2779e6",
+   "loudness": -18.05,
+   "peakDb": -13.72
+  },
+  "Codex-New-04-Pilgrim-B": {
+   "crc": "7ad98224",
+   "loudness": -18.74,
+   "peakDb": -13.97
+  },
+  "Codex-New-05-Copper-Rain-A": {
+   "crc": "0ae77a86",
+   "loudness": -18.97,
+   "peakDb": -13.1
+  },
+  "Codex-New-05-Copper-Rain-B": {
+   "crc": "21c0a9b8",
+   "loudness": -19.3,
+   "peakDb": -13.1
+  },
+  "Codex-New-06-Tea-House-A": {
+   "crc": "806e4d5a",
+   "loudness": -19.84,
+   "peakDb": -14.52
+  },
+  "Codex-New-06-Tea-House-B": {
+   "crc": "cfc38b98",
+   "loudness": -20.02,
+   "peakDb": -14.76
+  },
+  "Codex-New-07-Red-Clay-A": {
+   "crc": "4b2c2b55",
+   "loudness": -20.71,
+   "peakDb": -13.08
+  },
+  "Codex-New-07-Red-Clay-B": {
+   "crc": "071038aa",
+   "loudness": -21.41,
+   "peakDb": -13.08
+  },
+  "Codex-New-08-Silk-Road-A": {
+   "crc": "43d0ebc1",
+   "loudness": -21.84,
+   "peakDb": -13.01
+  },
+  "Codex-New-08-Silk-Road-B": {
+   "crc": "79477260",
+   "loudness": -22.6,
+   "peakDb": -13.03
+  },
+  "Codex-New-09-Dawn-Offering-A": {
+   "crc": "788987e6",
+   "loudness": -20.24,
+   "peakDb": -13.02
+  },
+  "Codex-New-09-Dawn-Offering-B": {
+   "crc": "77312df2",
+   "loudness": -20.52,
+   "peakDb": -13.0
+  },
+  "Codex-New-10-Cloister-A": {
+   "crc": "ac09b79a",
+   "loudness": -14.87,
+   "peakDb": -13.04
+  },
+  "Codex-New-10-Cloister-B": {
+   "crc": "4a0488c0",
+   "loudness": -14.78,
+   "peakDb": -13.05
+  },
+  "Codex-New-11-Moss-Garden-A": {
+   "crc": "8e5fc673",
+   "loudness": -21.44,
+   "peakDb": -13.09
+  },
+  "Codex-New-11-Moss-Garden-B": {
+   "crc": "22b0787d",
+   "loudness": -23.49,
+   "peakDb": -14.65
+  },
+  "Codex-New-12-Lampblack-A": {
+   "crc": "3061e2c7",
+   "loudness": -21.77,
+   "peakDb": -13.04
+  },
+  "Codex-New-12-Lampblack-B": {
+   "crc": "fd278045",
+   "loudness": -21.86,
+   "peakDb": -13.06
+  }
+ }
+}

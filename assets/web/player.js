@@ -4,6 +4,9 @@ const q = s => document.querySelector(s);
 const stopButton=q('#stop'), variant=q('#vary'), volume=q('#volume'), filter=q('#filter');
 const statusLine=q('#status'), rows=new Map(), takes=new Map(), cache=new Map();
 const offline=location.protocol==='file:';
+const matchLevel=loudnessControl({online:!offline,refresh(){
+  if(active)active.gain.gain.setTargetAtTime(matchLevel.gain(active.gainDb),audioContext.currentTime,.012);
+}});
 let audioContext, output, active, selected, frame, request=0, bundled;
 const starPath='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.3l3.04 6.15 6.8 1-4.92 4.8 1.16 6.77L12 17.82l-6.08 3.2 1.16-6.77-4.92-4.8 6.8-1z"/></svg>';
 const playIcon='<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 2a1 1 0 0 1 1.53-.85l9.1 6a1 1 0 0 1 0 1.7l-9.1 6A1 1 0 0 1 3 14Z"/></svg>';
@@ -55,8 +58,9 @@ async function refreshStars(){
   try{
     const result=await fetch('/api/stars',{cache:'no-store',signal:AbortSignal.timeout(5000)});
     if(!result.ok)throw Error();
-    const {stars:ids,defaults}=await result.json();
+    const {stars:ids,defaults,amount}=await result.json();
     if(token!==reading)return;
+    matchLevel.receive(amount);
     if(ids!==null&&!Array.isArray(ids))throw Error();
     stars.clear();
     for(const id of ids||[])if(rows.has(id))stars.add(id);
@@ -105,10 +109,11 @@ async function strike(track) {
     const voice=audioContext.createBufferSource(), gain=audioContext.createGain();
     voice.buffer=buffer;
     voice.playbackRate.value=speed;
+    gain.gain.value=matchLevel.gain(take.gainDb);
     voice.connect(gain).connect(output);
     const duration=buffer.duration/speed, start=audioContext.currentTime;
     const row=rows.get(track.id);
-    const state=active={track,voice,gain,row,start,duration};
+    const state=active={track,voice,gain,row,start,duration,gainDb:take.gainDb};
     voice.onended=()=>{
       voice.disconnect();
       gain.disconnect();
@@ -149,7 +154,8 @@ function fadePrevious(){
   if(!active)return;
   // A short fade avoids a click when changing sounds.
   const now=audioContext.currentTime;
-  active.gain.gain.setValueAtTime(1,now);
+  active.gain.gain.cancelScheduledValues(now);
+  active.gain.gain.setValueAtTime(active.gain.gain.value,now);
   active.gain.gain.linearRampToValueAtTime(0,now+.062);
   active.voice.stop(now+.065);
   endPlayback();
@@ -275,7 +281,7 @@ function setVolume(){
 function shortcuts(e){
   if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
   if(e.key==='Escape'){stopPreview();return;}
-  if(e.target===volume&&e.key.startsWith('Arrow'))return;
+  if(e.target instanceof HTMLInputElement&&e.target.type==='range'&&e.key.startsWith('Arrow'))return;
   const visible=tracks.filter(t=>!rows.get(t.id).hidden);
   const current=visible.includes(selected)?selected:visible[0];
   if(!current)return;

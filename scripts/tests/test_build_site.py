@@ -53,17 +53,45 @@ class SiteTests(unittest.TestCase):
     def test_the_script_gets_both_strikes_and_nothing_extra(self):
         data = re.search(r'id="catalogue">(.*?)</script>', self.html, re.S).group(1)
         gongs = json.loads(data)
+        gains = {hit["file"]: hit["gainDb"] for track in self.tracks for hit in track["strikes"]}
         for gong in gongs:
             self.assertEqual(set(gong), {"id", "name", "maker", "about", "cents", "hits"})
             self.assertEqual(len(gong["hits"]), 2)
             for hit in gong["hits"]:
-                self.assertEqual(set(hit), {"file", "wave"})
+                self.assertEqual(set(hit), {"file", "wave", "gain"})
+                self.assertEqual(hit["gain"], gains[hit["file"]])
                 self.assertTrue((self.out / "gongs" / (hit["file"] + ".mp3")).is_file())
+
+    def test_every_gong_can_be_found_by_kind_and_place(self):
+        hung = re.findall(r'data-kind="([^"]*)" data-place="([^"]*)"', self.html)
+        self.assertEqual(len(hung), len(self.tracks))
+        kinds = re.findall(r'name="kind" value="([^"]*)"', self.html)
+        self.assertEqual(len(kinds), len(set(kinds)))
+        self.assertEqual(set(kinds), {"", *(kind for kind, _ in hung)})
+        places = dict(re.findall(r'<option value="([^"]+)">[^<]*\((\d+)\)</option>', self.html))
+        found = [place for _, place in hung if place]
+        self.assertEqual(places, {place: str(found.count(place)) for place in found})
+        # A new country in the catalogue needs a line in PLACES, or nobody can choose it.
+        for track in self.tracks:
+            if " · " in track["subtitle"]:
+                self.assertTrue(build_site.place_of(track["subtitle"]), track["subtitle"])
+
+    def test_descriptions_become_the_right_drawing_and_place(self):
+        for words, shape, place in (("Japan · mokugyō wood drum", "wood", "Japan"), ("Java · kempul", "gong", "Indonesia"),
+                                    ("Hammered bell plate", "gong", ""), ("Cast bell in a stone chapel", "bell", ""),
+                                    ("Vietnam · đàn đá stone bars", "bars", "Vietnam"), ("India · temple ghanta", "bell", "India"),
+                                    ("Low Burmese knob gong", "gong", "Myanmar"), ("Temple bowl on a drumhead", "bowl", "")):
+            self.assertEqual((build_site.shape_of(words), build_site.place_of(words)), (shape, place), words)
+
+    def test_controls_wait_for_the_script(self):
+        # Without it they'd do nothing, and every gong is still a plain link.
+        self.assertRegex(self.html, r'<div class="tools" id="tools" hidden>')
+        self.assertRegex(self.html, r'<input id="match" type="range" min="0" max="100" value="100"')
 
     def test_links_ids_and_drawings_exist(self):
         self.assertEqual(len(self.page.ids), len(set(self.page.ids)))
         self.assertLessEqual(set(self.page.shapes), set(self.page.ids))
-        self.assertEqual(set(self.page.shapes), {"gong", "bell", "bowl", "drum", "handpan", "chime"})
+        self.assertEqual(set(self.page.shapes), {"gong", "bell", "bowl", "drum", "wood", "bars", "handpan", "chime"})
         for link in self.page.links:
             if link.startswith("#"):
                 self.assertIn(link[1:], self.page.ids)

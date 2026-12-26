@@ -57,9 +57,11 @@ The page, the [send hook](scripts/send_sound.py) and Agent Flow share `assets/st
 
 The star file belongs to the user. Never commit, replace or tidy it. Compare it with the catalogue and `GET /api/stars` after any library change. A new sound is only for listening until they star it.
 
+**Match loudness** on the local page adjusts previews as you listen. Releasing the slider saves the amount on this Mac and rebuilds the playback files from the originals. At 0% you hear the original levels. At 100% the strikes match as closely as their peak levels allow. The public website has its own preview slider and cannot change the Mac.
+
 ## Gongs in Agent Flow
 
-[Agent Flow](https://ethansk.github.io/AgentFlow/) includes an offline Gong Room starter set from build 644. It is on by default and works without this skill. When the skill is installed, Agent Flow uses its catalogue, stars and unpacked sounds. Turn it on or off, and choose gongs, in **Extensions**.
+[Agent Flow](https://ethansk.github.io/AgentFlow/) includes an offline Gong Room starter set from build 644. It is on by default and works without this skill. When the skill is installed, Agent Flow uses its catalogue, stars and unpacked sounds. Open **Sound Effects** to choose recording sounds. **Use My Picks** applies the start and end choices. The gong stars control Codex sends independently.
 
 It reads these paths, so keep them and their formats stable:
 
@@ -77,6 +79,8 @@ Check the last few statuses in `~/.codex/hooks/send-sound-history.jsonl` for acc
 Generate isolated effects with a sound tool. Use the gongs the user starred, and the actual audio, as references. Keep the unstarred ones. Add one new ZIP per batch to `assets/packs`, with a WAV and an MP3 for every strike and no folders inside. WAVs are 48 kHz, 16-bit stereo.
 
 Each catalogue record has a permanent unique ID, maker, name, description in `subtitle`, pack name, `cents` limit, `new` flag, row number and two strikes. Each strike has a file name without its ending, a duration and 48 waveform heights from 0 to 15. Update `new` and the row numbers without changing old IDs. Keep raw takes, generation state and private notes out of this folder.
+
+Run `python3 -B scripts/loudness.py` from this folder to measure new or changed WAVs. Commit the generated `assets/loudness.json` measurements and the updated `gainDb` entries in `assets/rotation.json` together. Check freshness with `python3 -B scripts/loudness.py --check`.
 
 The page's source is in `assets/web`. [room.py](scripts/room.py) builds it and the sounds into `~/.codex/hooks/send-gongs`, and [serve.py](scripts/serve.py) serves them to this Mac only. Use `--restart` after changing the catalogue, page or server. Then check both formats, the full list, saving and reloading stars with test settings, and keyboard playback. Look at the finished page and fix what your change caused.
 

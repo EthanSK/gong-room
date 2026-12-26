@@ -2,17 +2,17 @@
 
 # The Gong Room
 
-A collection of gongs, bowls and bells for your Mac. One rings when you send a message in Codex, or when you start and stop recording in Agent Flow.
+A collection of gongs, bells, bowls and drums for your Mac. One plays when you send a message in Codex, or when you start and stop recording in Agent Flow.
 
 **[Play them all](https://ethansk.github.io/gong-room/)**
 
-Each gong has two strikes, and the pitch shifts a little every time. Star the ones you like and one of them plays at random.
+Each one has two strikes, and the pitch shifts a little every time. Star the ones you like and one of them plays at random. They’re matched to sound about as loud as each other.
 
 ## Gongs in Agent Flow
 
 From build 644, [Agent Flow](https://ethansk.github.io/AgentFlow/) for Mac sets up a starter library offline. Gong Room is on by default. Install this skill for the latest sounds and shared stars.
 
-Open **Extensions** to turn it on or off and star your gongs. If you also use Gong Room with Codex, they share the same stars.
+Choose your sounds in **Sound Effects**. **Use My Picks** applies the sounds marked for starting and ending a recording. Gong stars choose what you hear on Codex sends. You can use the same gong for both.
 
 ## Gongs in Codex
 
@@ -60,6 +60,12 @@ The page runs on your Mac and only your Mac can open it. After a restart, run th
 python3 ~/.codex/skills/gong-room/scripts/room.py --serve
 ```
 
+### Match loudness
+
+**Match loudness** on your page sets how closely the sounds match, and your sends follow it. 0% keeps the original levels. 100% evens them out.
+
+Each strike gets one steady gain, so nothing is squashed and long tails fade as they did before. A few deep gongs stay a little quieter, because any more gain could clip.
+
 ### Hear it sooner
 
 This builds a small player that starts each gong faster while your page is running.
@@ -103,6 +109,14 @@ The installed sounds play locally. Gong Room reads your chat on your Mac to see 
 python3 -B -m unittest discover -s scripts/tests
 ```
 
+After adding or replacing a sound, measure how loud it is:
+
+```sh
+python3 scripts/loudness.py
+```
+
+It only measures what changed, then saves each gain in `assets/rotation.json` and its measurements in `assets/loudness.json`. Commit both. [loudness.py](scripts/loudness.py) explains how it listens.
+
 To see the website on your Mac:
 
 ```sh
@@ -114,12 +128,17 @@ GitHub Actions publishes it from `main`.
 
 ## Inspirations
 
-Across Asia includes Snow Gate (a Japanese temple bell), Twin Shadows (a Chinese bronze bell), Pine Courtyard (a Korean temple bell) and Cloud Forest (a gong inspired by Vietnam’s Central Highlands). These are original sound effects. The two strikes may come from separate generated hits or two edits of one hit with different contact and resonance. Playback changes speed slightly each time.
+Many of the sounds are inspired by instruments from across Asia. The website can show them by place.
+
+- **Wood and bronze** is the newest set. It includes Plum Wood (a Japanese mokugyō), Tea Garden (a Thai ranat ek), Silver Reed (Vietnamese stone bars), Lotus Pool (Indian water bowls) and Under the Banyan (a Javanese gong ageng).
+- **Across Asia** includes Snow Gate (a Japanese temple bell), Twin Shadows (a Chinese bronze bell), Pine Courtyard (a Korean temple bell) and Cloud Forest (a gong inspired by Vietnam’s Central Highlands).
+
+These are original sound effects, not recordings of the real instruments. The two strikes may come from separate generated hits or two edits of one hit with different contact and resonance. Playback changes speed slightly each time.
 
 Explore [a Japanese dōtaku](https://www.kyohaku.go.jp/eng/collection/meihin/kouko/item07/), [a Chinese zhong](https://www.metmuseum.org/art/collection/search/44518), [Korean bronze bells](https://contents.history.go.kr/front/tz/view.do?levelId=tz_b19) and [the gong traditions of Vietnam’s Central Highlands](https://ich.unesco.org/en/RL/space-of-gong-culture-00120).
 
 ## Credits
 
-Codex and Opus designed the collection. The regional sounds are interpretations of instruments, not field recordings. All the sounds were generated with OpenAI Sound, then trimmed, tuned and balanced.
+Codex and Opus designed the collection. All the sounds were generated with OpenAI Sound, then trimmed, tuned and balanced.
 
 Made by [Ethan S-K](https://github.com/EthanSK).

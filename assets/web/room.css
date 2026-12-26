@@ -48,6 +48,11 @@ body{background: radial-gradient(ellipse 60rem 41rem at 82% -5%,#662c26 1%,#3915
 .volume svg{width:20px;height:20px}
 .volume output{color:var(--muted);min-width:3.2em;font-size:12px;font-variant-numeric:tabular-nums}
 .volume input::-webkit-slider-thumb{border-radius:100%;background:var(--ink);width:14px;height:14px;margin-top:-5px}
+.match-control{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.match-control input{accent-color:#dcab62;cursor:pointer;width:clamp(92px,23vw,210px);min-height:28px;margin:0}
+.match-control output{font-variant-numeric:tabular-nums;min-width:3em}
+.match-control small,#match-state{color:var(--muted);font-size:12px}
+#match-state:empty{display:none}
 .list-heading{display:flex;align-items:baseline;gap:7px 12px;flex-wrap:wrap;padding:17px 2px 12px;border-bottom:1px solid var(--line)}
 .list-heading h2{margin:0;font:400 clamp(21px,2.3vw,28px)/1.15 var(--display);letter-spacing:-.02em}
 #save-state{font-size:12px;color:var(--muted);margin-left:auto}

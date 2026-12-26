@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
   <title>The Gong Room · Gongs for your Mac</title>
-  <meta name="description" content="Play {{COUNT}} gongs, bowls and bells. Then have one ring when you send a message in Codex or record in Agent Flow.">
+  <meta name="description" content="Play {{COUNT}} gongs, bells, bowls and drums. Then hear one when you send a message in Codex or record in Agent Flow.">
   <meta name="author" content="Ethan S-K">
   <meta name="theme-color" content="#210e13">
   <meta name="color-scheme" content="dark">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Gong Room">
   <meta property="og:title" content="The Gong Room">
-  <meta property="og:description" content="Play {{COUNT}} gongs, bowls and bells. Then have one ring when you send a message in Codex or record in Agent Flow.">
+  <meta property="og:description" content="Play {{COUNT}} gongs, bells, bowls and drums. Then hear one when you send a message in Codex or record in Agent Flow.">
   <meta property="og:url" content="https://ethansk.github.io/gong-room/">
   <meta property="og:image" content="https://ethansk.github.io/gong-room/preview.png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="A hanging bronze gong above the hills of The Gong Room">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Gong Room">
-  <meta name="twitter:description" content="Play {{COUNT}} gongs, bowls and bells for Codex and Agent Flow.">
+  <meta name="twitter:description" content="Play {{COUNT}} gongs, bells, bowls and drums for Codex and Agent Flow.">
   <meta name="twitter:image" content="https://ethansk.github.io/gong-room/preview.png">
   <meta name="twitter:image:alt" content="A hanging bronze gong above the hills of The Gong Room">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -93,6 +93,21 @@
       <path d="M4 52 46 12q4-3 8 0l42 40-13 21-33-30-33 30z" fill="currentColor"/><path d="M4 52 46 12q4-3 8 0l42 40-13 21-33-30-33 30z" fill="url(#polish)"/>
       <circle cx="50" cy="21" r="3.4" fill="#1b0705" fill-opacity=".8"/>
     </symbol>
+    <symbol id="bars" viewBox="0 0 100 100">
+      <rect y="88" width="100" height="7" rx="3" fill="#6b2025"/><rect y="88" width="100" height="2" rx="1" fill="#fff" fill-opacity=".18"/>
+      <path d="M3 42c8 32 24 46 47 46s39-14 47-46c-20 16-74 16-94 0z" fill="#8d3528"/><path d="M3 42c8 32 24 46 47 46s39-14 47-46c-20 16-74 16-94 0z" fill="url(#curve)"/>
+      <g fill="currentColor"><rect x="-7" y="-25" width="14" height="50" rx="3" transform="translate(13 39) rotate(-14)"/><rect x="-7" y="-25" width="14" height="50" rx="3" transform="translate(31 45) rotate(-7)"/><rect x="43" y="22" width="14" height="50" rx="3"/><rect x="-7" y="-25" width="14" height="50" rx="3" transform="translate(69 45) rotate(7)"/><rect x="-7" y="-25" width="14" height="50" rx="3" transform="translate(87 39) rotate(14)"/></g>
+      <g fill="url(#polish)"><rect x="-7" y="-25" width="14" height="50" rx="3" transform="translate(13 39) rotate(-14)"/><rect x="-7" y="-25" width="14" height="50" rx="3" transform="translate(31 45) rotate(-7)"/><rect x="43" y="22" width="14" height="50" rx="3"/><rect x="-7" y="-25" width="14" height="50" rx="3" transform="translate(69 45) rotate(7)"/><rect x="-7" y="-25" width="14" height="50" rx="3" transform="translate(87 39) rotate(14)"/></g>
+      <g fill="none" stroke="#1b0705" stroke-opacity=".5" stroke-width="1.6"><path d="M4 24q46 18 92 0M10 56q40 14 80 0"/></g>
+    </symbol>
+    <symbol id="wood" viewBox="0 0 100 100">
+      <rect y="88" width="100" height="7" rx="3" fill="#6b2025"/><rect y="88" width="100" height="2" rx="1" fill="#fff" fill-opacity=".18"/>
+      <ellipse cx="50" cy="82" rx="40" ry="9" fill="#8d3528"/><ellipse cx="50" cy="80" rx="36" ry="5" fill="#fff" fill-opacity=".1"/>
+      <path d="M35 21c0-16 30-16 30 0" fill="none" stroke="currentColor" stroke-width="7"/><path d="M35 21c0-16 30-16 30 0" fill="none" stroke="#1b0705" stroke-opacity=".3" stroke-width="7"/>
+      <path d="M50 15c27 0 43 15 43 36S77 82 50 82 7 72 7 51s16-36 43-36z" fill="currentColor"/><path d="M50 15c27 0 43 15 43 36S77 82 50 82 7 72 7 51s16-36 43-36z" fill="url(#curve)"/>
+      <path d="M17 60q33 15 66 0" fill="none" stroke="#1b0705" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/><g fill="#1b0705" fill-opacity=".85"><circle cx="17" cy="59" r="4.6"/><circle cx="83" cy="59" r="4.6"/></g>
+      <g fill="none" stroke="#1b0705" stroke-opacity=".42"><path d="M27 31q23-11 46 0M22 39q28-13 56 0M19 47q31-14 62 0"/></g>
+    </symbol>
   </svg>
 
   <main>
@@ -100,9 +115,9 @@
       <canvas id="ridges" aria-hidden="true"></canvas>
       <div class="welcome">
         <h1>The Gong Room</h1>
-        <p>{{COUNT}} gongs, bowls and bells for your Mac. One rings when you send a message in Codex, or when you start and stop recording in Agent Flow.</p>
+        <p>{{COUNT}} gongs, bells, bowls and drums for your Mac. One plays when you send a message in Codex, or when you start and stop recording in Agent Flow.</p>
         <p class="actions"><a class="button" href="#install">Get Gong Room</a> <a href="https://github.com/EthanSK/gong-room">See it on GitHub</a></p>
-        <noscript><p>Every gong below links straight to its sound.</p></noscript>
+        <noscript><p>Every instrument below links straight to its sound.</p></noscript>
       </div>
       <div class="stage" id="stage">
         <div class="frame" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -130,7 +145,37 @@
         <p>Each one has two strikes, and the pitch shifts a little every time.</p>
         <p class="keys"><kbd>←</kbd> <kbd>→</kbd> Next gong &nbsp; <kbd>R</kbd> Again &nbsp; <kbd>Esc</kbd> Stop</p>
       </div>
+      <div class="tools" id="tools" hidden>
+        <fieldset class="kinds" id="kinds">
+          <legend class="hidden-text">Kind of instrument</legend>
+<!--KINDS-->
+        </fieldset>
+        <div class="place">
+          <label for="place">Inspired by</label>
+          <select id="place"><option value="">Anywhere</option><!--PLACES--></select>
+          <span id="found" role="status"></span>
+          <button type="button" id="all" hidden>Show All</button>
+        </div>
+        <div class="match">
+          <label for="match">Match loudness</label>
+          <input id="match" type="range" min="0" max="100" value="100" aria-describedby="match-help" title="Double-click to go back to 100%">
+          <output id="matched" for="match" aria-live="off">100%</output>
+          <small id="match-help">0% keeps the original levels. 100% evens them out.</small>
+        </div>
+      </div>
 <!--RACKS-->
+    </section>
+
+    <section class="ideas" aria-labelledby="ideas-title">
+      <h2 id="ideas-title">Where the ideas come from</h2>
+      <p>Many of these are inspired by instruments from across Asia. They’re new sounds made with OpenAI Sound, not recordings of the real ones.</p>
+      <p>Read about a few of the real ones:</p>
+      <ul>
+        <li><a href="https://www.kyohaku.go.jp/eng/collection/meihin/kouko/item07/">Japanese dōtaku bells</a></li>
+        <li><a href="https://www.metmuseum.org/art/collection/search/44518">Chinese zhong bells</a></li>
+        <li><a href="https://contents.history.go.kr/front/tz/view.do?levelId=tz_b19">Korean bronze bells</a></li>
+        <li><a href="https://ich.unesco.org/en/RL/space-of-gong-culture-00120">Gongs of Vietnam’s Central Highlands</a></li>
+      </ul>
     </section>
 
     <section class="install" id="install" aria-labelledby="install-title">
@@ -138,15 +183,15 @@
       <div class="ways">
         <article>
           <h3>In Agent Flow</h3>
-          <p>Agent Flow for Mac includes Gong Room from build 644. A gong rings when you start recording, and a different one when you stop.</p>
-          <p>Star your favourites in <strong>Extensions</strong>.</p>
+          <p>Agent Flow for Mac includes Gong Room from build 644. You can give the start and end of each recording a different sound.</p>
+          <p>Open <strong>Sound Effects</strong> to preview sounds and choose which ones to use. Your recording choices are separate from Codex sends.</p>
           <p><a class="button" href="https://ethansk.github.io/AgentFlow/">See Agent Flow</a></p>
         </article>
         <article>
           <h3>In Codex</h3>
           <p>Paste this into the Codex app on your Mac.</p>
           <div class="copy"><p id="ask">Install the Gong Room skill from https://github.com/EthanSK/gong-room and set it up to play a gong when I send you a message.</p><button type="button" data-copy="ask" hidden>Copy</button></div>
-          <p>Your own Gong Room opens in the browser. Star the gongs you want to hear.</p>
+          <p>Your own Gong Room opens in the browser. Star the gongs you want to hear, and set how closely their loudness matches.</p>
           <p><a href="https://github.com/EthanSK/gong-room#gongs-in-codex">Set it up yourself</a></p>
         </article>
       </div>
@@ -155,7 +200,7 @@
   </main>
 
   <footer>
-    <p>Codex and Opus designed the collection. The regional sounds are interpretations of instruments, not field recordings. All the sounds were generated with OpenAI Sound, then trimmed, tuned and balanced.</p>
+    <p>Codex and Opus designed the collection. All the sounds were generated with OpenAI Sound, then trimmed, tuned and balanced.</p>
     <p>Made by <a href="https://github.com/EthanSK">Ethan S-K</a></p>
   </footer>
 

@@ -7,6 +7,7 @@ const links = [...document.querySelectorAll('[data-gong]')];
 const linkFor = new Map(links.map(link => [link.dataset.gong, link]));
 const hall = $('#hall'), stage = $('#stage'), great = $('#strike'), mallet = $('#mallet');
 const player = $('#player'), stopButton = $('#stop'), volume = $('#volume'), spoken = $('#status');
+const tools = $('#tools'), place = $('#place'), match = $('#match'), showAll = $('#all');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const downloads = new Map(), buffers = new Map(), lastHits = new Map();
 const ridges = landscape($('#ridges'));
@@ -66,10 +67,18 @@ function warm(track) {
   if (!buffers.has(file)) download(file).catch(() => {});
 }
 
+// Pick from what's showing. If nothing is, any of them will do.
 function nextRandom() {
-  if (!upcoming || upcoming === selected) upcoming = anyOf(tracks.filter(track => track !== selected));
+  const shown = showing().map(link => byId.get(link.dataset.gong)), choices = shown.length ? shown : tracks;
+  if (!choices.includes(upcoming) || upcoming === selected) {
+    upcoming = anyOf(choices.filter(track => track !== selected)) ?? choices[0];
+  }
   return upcoming;
 }
+
+// Each strike was measured before the site was built. This is one steady gain that never
+// clips, so nothing is squashed and the tail keeps its shape. — Claude Opus 5.6
+const matchedGain = take => 10 ** (match.value / 100 * take.gain / 20);
 
 async function strike(track, at) {
   const token = ++request, hit = nextHit(track), take = track.hits[hit.index];
@@ -85,10 +94,10 @@ async function strike(track, at) {
     silence();
     const speed = 2 ** (hit.cents / 1200);
     const voice = new AudioBufferSourceNode(context, { buffer, playbackRate: speed });
-    const fade = new GainNode(context);
-    voice.connect(fade).connect(meter);
-    const now = ringing = { track, voice, fade, start: context.currentTime, length: buffer.duration / speed };
-    voice.onended = () => { voice.disconnect(); fade.disconnect(); if (ringing === now) finish(); };
+    const level = new GainNode(context, { gain: matchedGain(take) }), fade = new GainNode(context);
+    voice.connect(level).connect(fade).connect(meter);
+    const now = ringing = { track, take, voice, level, fade, start: context.currentTime, length: buffer.duration / speed };
+    voice.onended = () => { for (const node of [voice, level, fade]) node.disconnect(); if (ringing === now) finish(); };
     voice.start();
     lastHits.set(track.id, hit);
     stopButton.disabled = false;
@@ -271,6 +280,33 @@ function setVolume() {
   audio?.output.gain.setTargetAtTime(volume.value / 100, audio.context.currentTime, .012);
 }
 
+// A ringing gong follows the slider, so you can hear what matching does to it.
+function setMatch() {
+  $('#matched').value = `${match.value}%`;
+  match.setAttribute('aria-valuetext', `${match.value}%`);
+  ringing?.level.gain.setTargetAtTime(matchedGain(ringing.take), audio.context.currentTime, .012);
+}
+
+// Random and the arrow keys stay inside what's showing.
+function showing() {
+  return links.filter(link => !link.parentElement.hidden);
+}
+
+function sift() {
+  const kind = $('#kinds input:checked').value;
+  for (const link of links) {
+    link.parentElement.hidden = Boolean(kind && link.dataset.kind !== kind || place.value && link.dataset.place !== place.value);
+  }
+  for (const set of document.querySelectorAll('.set')) {
+    const count = set.querySelectorAll('li:not([hidden])').length;
+    set.hidden = !count;
+    set.querySelector('.rack-title span').textContent = count;
+  }
+  const count = showing().length;
+  showAll.hidden = count === tracks.length;
+  $('#found').textContent = showAll.hidden ? '' : count ? `${count} of ${tracks.length}` : 'None like that yet.';
+}
+
 // Turn a link into a button, but leave Command-click and friends to the browser.
 function onPress(link, action) {
   link.setAttribute('role', 'button');
@@ -292,12 +328,14 @@ function onPress(link, action) {
 document.addEventListener('keydown', event => {
   if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
   if (event.key === 'Escape') return stop();
+  // Typing in the list of places jumps to a name.
+  if (event.target === place) return;
   if (event.key.toLowerCase() === 'r' && selected) return void strike(selected);
   const direction = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-  const place = links.indexOf(document.activeElement);
-  if (!direction || place < 0) return;
+  const shown = showing(), here = shown.indexOf(document.activeElement);
+  if (!direction || here < 0) return;
   event.preventDefault();
-  const next = links[(place + direction + links.length) % links.length];
+  const next = shown[(here + direction + shown.length) % shown.length];
   next.focus();
   strike(byId.get(next.dataset.gong));
 });
@@ -315,6 +353,17 @@ for (const control of [great, $('#random')]) {
 stopButton.addEventListener('click', stop);
 volume.addEventListener('input', setVolume);
 volume.addEventListener('dblclick', () => { volume.value = volume.defaultValue; setVolume(); });
+match.addEventListener('input', setMatch);
+match.addEventListener('dblclick', () => { match.value = match.defaultValue; setMatch(); });
+tools.addEventListener('change', event => { if (event.target !== match) sift(); });
+showAll.addEventListener('click', () => {
+  const all = $('#kinds input');
+  all.checked = true;
+  place.value = '';
+  sift();
+  // The button has gone, so move to where the choice now is.
+  all.focus();
+});
 addEventListener('pagehide', stop);
 
 for (const button of document.querySelectorAll('[data-copy]')) {
@@ -335,6 +384,9 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   });
 }
 
+// A browser can bring back earlier choices on reload, so read them rather than assume.
 setVolume();
-player.hidden = false;
+setMatch();
+sift();
+player.hidden = tools.hidden = false;
 document.documentElement.classList.add('js');

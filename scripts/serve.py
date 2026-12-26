@@ -3,6 +3,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
 from urllib.parse import urlparse
+from zipfile import ZipFile, BadZipFile
 import fcntl
 import json
 import os
@@ -10,6 +11,7 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from send_sound import BANK, read_stars, audio_directory
+import level_match
 
 out=audio_directory(BANK)
 
@@ -19,16 +21,21 @@ def make_server(bank=BANK,port=49968):
     rotation=json.loads((bank/'rotation.json').read_bytes())
     page=(out/'Gong-Room.html','text/html; charset=utf-8')
     files={'/':page,'/Gong-Room.html':page}
+    originals={}
     for track in rotation['tracks']:
+        if Path(track['pack']).name != track['pack']:
+            raise ValueError('Invalid sound pack')
         for hit in track['strikes']:
             stem=hit['file']
             if Path(stem).name!=stem:
                 raise ValueError('Invalid audio filename')
-            files['/Strikes/'+stem+'.wav']=(audio_directory(bank)/(stem+'.wav'),'audio/wav')
+            # Previews adjust gain live, so decode the original rather than applying it twice.
+            originals['/Strikes/'+stem+'.wav']=(bank/'packs'/(track['pack']+'.zip'),stem+'.wav')
             files['/Strikes/'+stem+'.mp3']=(audio_directory(bank)/(stem+'.mp3'),'audio/mpeg')
     server=ThreadingHTTPServer(('127.0.0.1',port),Audition)
     server.host='%s:%d'%server.server_address
     server.files=files
+    server.originals=originals
     server.keys=[t['id'] for t in rotation['tracks']]
     server.defaults=rotation['defaults']
     server.bank=bank
@@ -50,6 +57,14 @@ class Audition(BaseHTTPRequestHandler):
             except (OSError,ValueError):
                 self.send_error(503)
             return
+        if url in self.server.originals:
+            archive,name=self.server.originals[url]
+            try:
+                with ZipFile(archive) as z:
+                    self.respond(z.read(name),'audio/wav',head)
+            except (OSError,KeyError,BadZipFile):
+                self.send_error(503)
+            return
         if url not in self.server.files:
             self.send_error(404)
             return
@@ -58,7 +73,7 @@ class Audition(BaseHTTPRequestHandler):
 
     def do_POST(self):
         # Only this page can change one known sound at a time. — GPT-6.3 Astra
-        if self.path!='/api/stars' or self.headers.get('Host')!=self.server.host:
+        if self.path not in ('/api/stars','/api/match') or self.headers.get('Host')!=self.server.host:
             self.send_error(404)
             return
         if self.headers.get('Origin')!='http://'+self.server.host or self.headers.get_content_type()!='application/json':
@@ -69,11 +84,20 @@ class Audition(BaseHTTPRequestHandler):
             if not 0<size<=256 or self.headers.get('Transfer-Encoding'):
                 raise ValueError
             data=json.loads(self.rfile.read(size))
+            if self.path=='/api/match':
+                if not isinstance(data,dict) or set(data)!={'amount'}:
+                    raise ValueError
+                level_match.set_strength(self.server.bank,audio_directory(self.server.bank),data['amount'])
+                self.selection(read_stars(self.server.bank))
+                return
             if (not isinstance(data,dict) or set(data)!={'id','starred'} or
                     data['id'] not in self.server.keys or type(data['starred']) is not bool):
                 raise ValueError
         except (TypeError,ValueError):
             self.send_error(400)
+            return
+        except (OSError,KeyError,BadZipFile):
+            self.send_error(503)
             return
         try:
             with self.server.lock, open(self.server.bank/'.stars.lock', 'a',
@@ -88,7 +112,8 @@ class Audition(BaseHTTPRequestHandler):
             self.send_error(503)
 
     def selection(self,stars,head=False):
-        data={'stars':stars,'defaults':self.server.defaults}
+        data={'stars':stars,'defaults':self.server.defaults,
+              'amount':level_match.strength(audio_directory(self.server.bank))}
         self.respond(json.dumps(data).encode(),'application/json',head)
 
     def respond(self,raw,typ,head):

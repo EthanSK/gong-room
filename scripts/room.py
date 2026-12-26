@@ -1,10 +1,10 @@
 """Install the private sound packs and refresh the local picker. Run with --serve to open its HTTP endpoint. — GPT-6.3 Astra"""
 from pathlib import Path
-from zipfile import ZipFile
 import argparse, base64, json, math, os, subprocess, sys, time, urllib.request
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from send_sound import BANK, AUDIO, HERE
+import level_match
 
 ROOT=Path(__file__).resolve().parent
 LABEL='com.ethansk.codex.gong-room.49968'
@@ -17,26 +17,15 @@ def build(out=AUDIO):
     out.mkdir(mode=0o700,parents=True,exist_ok=True)
     rotation=json.loads((BANK/'rotation.json').read_bytes())
     tracks=rotation['tracks']
-    names=set()
-    for pack in sorted({t['pack'] for t in tracks}):
-        if Path(pack).name!=pack:
-            raise ValueError('Invalid pack')
-        with ZipFile(BANK/'packs'/(pack+'.zip')) as archive:
-            for t in tracks:
-                if t['pack']!=pack:
-                    continue
-                for hit in t['strikes']:
-                    stem=hit['file']
-                    if Path(stem).name!=stem or stem in names:
-                        raise ValueError('Invalid strike')
-                    names.add(stem)
-                    for ext in ('.wav','.mp3'):
-                        path=out/(stem+ext)
-                        write_private(path,archive.read(path.name))
+    with level_match.rendering(out):
+        names=level_match.render(BANK,out,tracks,level_match.strength(out),install=True)
     audio={k:base64.b64encode((out/(k+'.mp3')).read_bytes()).decode() for k in sorted(names)}
     html=(root/'room.html').read_text()
     for token,part in [('/*OPUS*/','opus.css'),('/*ROOM*/','room.css'),('/*PLAYER*/','player.js')]:
-        html=html.replace(token,(root/part).read_text())
+        content=(root/part).read_text()
+        if part=='player.js':
+            content=(root/'match.js').read_text()+'\n'+content
+        html=html.replace(token,content)
     html=html.replace('<!--RIDGES-->',ridges()).replace('/*TRACKS*/',json.dumps(tracks,separators=(',',':')))
     html=html.replace('/*MP3*/',json.dumps(audio,separators=(',',':')))
     html=html.replace('DEFAULT_VOLUME',str(round(100*rotation['volume'])))
