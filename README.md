@@ -76,7 +76,7 @@ python3 ~/.codex/skills/gong-room/scripts/enable_fast.py
 
 ### Lower Spotify on send
 
-With a version of [Hey Mac](https://github.com/EthanSK/hey-mac) or [Lights Action](https://github.com/EthanSK/lights-action) that supports other audio apps, a send gong can briefly lower Spotify. Your Spotify volume slider stays where you put it. Previews leave your music alone.
+[Soundpost](https://ethansk.github.io/soundpost/) can lower Spotify briefly when a send gong plays. In Soundpost, turn on **Allow app connections**. In Gong Room, choose **Lower Spotify on send → Check again**. Allow **SendPlayer → Lower Spotify briefly** in Soundpost, then check again. Your Spotify volume slider stays where you put it. Previews leave your music alone.
 
 1. Run the player setup above. Run it again if you built the player before this feature was added.
 2. Open **Lower Spotify on send** in [your local Gong Room](http://127.0.0.1:49968/Gong-Room.html). Allow the player in the app handling audio. A local build can appear as **SendPlayer**. If you rebuild it, you may need to allow it again.

@@ -5,15 +5,15 @@ function sendDip(panel) {
   const check=panel.querySelector('#dip-check'), status=panel.querySelector('#dip-status');
   const labels={db:'Lower by',attackMs:'Fade down',holdMs:'Hold',releaseMs:'Fade back'};
   const states={
-    off:'Turn on audio sharing in Hey Mac or Lights Action first.',
-    approval:'Allow SendPlayer to lower Spotify in Hey Mac or Lights Action.',
+    off:'Turn on Allow app connections in Soundpost.',
+    approval:'Allow SendPlayer to lower Spotify in Soundpost.',
     denied:'SendPlayer doesn’t have permission to lower Spotify.',
     missing:'Install the Gong Room send player to use this.',
     busy:'The audio service is busy. Try again shortly.',
     idle:'Ready for the next time Spotify plays.',
     ready:'Ready for the next send.',
     connecting:'Connecting to Spotify…',
-    unavailable:'Open Hey Mac or Lights Action with audio sharing available.'
+    unavailable:'Open Soundpost, then check again.'
   };
   function add(key,label,spec){
     const field=document.createElement('label'), range=document.createElement('input');
@@ -47,7 +47,7 @@ function sendDip(panel) {
         for(const [key,label] of Object.entries(labels))add(key,label,data.controls[key]);
         if(active.startsWith('dip-'))document.getElementById(active)?.focus({preventScroll:true});
       }
-      const message=states[data.state]||'Check the audio settings in Hey Mac or Lights Action.';
+      const message=states[data.state]||'Check the audio settings in Soundpost.';
       status.textContent=(save?(data.controls?'Saved. ':'Couldn’t save. '):'')+message;
     }).catch(()=>{
       if(ticket!==id)return;

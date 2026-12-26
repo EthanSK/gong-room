@@ -76,7 +76,7 @@ Check the last few statuses in `~/.codex/hooks/send-sound-history.jsonl` for acc
 
 ### Lower Spotify on send
 
-This optional control uses the [shared audio service](https://github.com/EthanSK/hey-mac) in compatible versions of Hey Mac and Lights Action. The service owns access, limits, defaults and recovery. The local player only asks for a dip after it starts a strike. It never changes the Spotify slider or asks for audio. Previews never send a dip.
+This optional control uses [Soundpost](https://ethansk.github.io/soundpost/), a standalone Mac menu bar app. Its version 1 connection also works with older hosts during migration. The service owns access, limits, defaults and recovery. The local player only asks for a dip after it starts a strike. It never changes the Spotify slider or asks for audio. Previews never send a dip.
 
 Run `~/.codex/hooks/send-gongs/SendPlayer --status` for a silent check. If missing or out of date, rebuild with `python3 scripts/enable_fast.py`. The default local signature identifies this exact build. Use `--identity` only with a configured signing identity. A rebuild can require fresh permission. Respect any existing denial. If the host is off or unavailable, sends still play. Don't change output devices, start Spotify or begin a call to test it.
 
