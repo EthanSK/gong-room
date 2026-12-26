@@ -52,6 +52,15 @@ body{background: radial-gradient(ellipse 60rem 41rem at 82% -5%,#662c26 1%,#3915
 .match-control input{accent-color:#dcab62;cursor:pointer;width:clamp(92px,23vw,210px);min-height:28px;margin:0}
 .match-control output{font-variant-numeric:tabular-nums;min-width:3em}
 .match-control small,#match-state{color:var(--muted);font-size:12px}
+.dip{font-size:14px;border-bottom:1px solid var(--line);padding:0 2px}
+.dip summary{cursor:pointer;padding:12px 0;color:var(--brass)}
+.dip p,.dip-result{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.5}
+#dip-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px 26px}
+#dip-inputs label{display:grid;grid-template-columns:1fr auto;align-items:center}
+#dip-inputs output{font-variant-numeric:tabular-nums;color:var(--brass)}
+#dip-inputs input{grid-column:1/-1;width:100%;margin:4px 0;accent-color:var(--brass);min-height:24px}
+.dip-result{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:8px}
+.dip-result button{padding:5px 10px;color:var(--ink);border:1px solid var(--line);border-radius:8px;background:#ffffff09}
 #match-state:empty{display:none}
 .list-heading{display:flex;align-items:baseline;gap:7px 12px;flex-wrap:wrap;padding:17px 2px 12px;border-bottom:1px solid var(--line)}
 .list-heading h2{margin:0;font:400 clamp(21px,2.3vw,28px)/1.15 var(--display);letter-spacing:-.02em}

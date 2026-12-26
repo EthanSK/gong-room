@@ -1,5 +1,6 @@
 """Build the optional native send player with the Mac's Swift compiler. — GPT-6.3 Astra"""
 from pathlib import Path
+import argparse
 from tempfile import TemporaryDirectory
 import os
 import shutil
@@ -11,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 from send_sound import AUDIO
 
 
-def install():
+def install(identity='-'):
     """Install only a complete executable, in the user's own private cache. — GPT-6.3 Astra"""
     AUDIO.mkdir(mode=0o700, parents=True, exist_ok=True)
     if AUDIO.is_symlink() or AUDIO.stat().st_uid != os.getuid() or AUDIO.stat().st_mode & 0o077:
@@ -19,14 +20,19 @@ def install():
     with TemporaryDirectory() as scratch, TemporaryDirectory(dir=AUDIO) as stage:
         candidate = Path(scratch) / "SendPlayer"
         subprocess.run(["/usr/bin/xcrun", "swiftc", "-O", "-module-cache-path",
-                        str(Path(scratch) / "modules"), str(ROOT / "SendPlayer.swift"),
+                        str(Path(scratch) / "modules"), str(ROOT / "SendPlayer.swift"), str(ROOT / "GongDip.swift"),
                         "-o", str(candidate)], check=True)
         output = Path(stage) / "SendPlayer"
         shutil.copyfile(candidate, output)
         output.chmod(0o700)
+        subprocess.run(["/usr/bin/codesign", "--force", "--sign", identity, "--options", "runtime",
+                        "--identifier", "com.ethansk.GongRoom.SendPlayer", str(output)], check=True)
+        subprocess.run(["/usr/bin/codesign", "--verify", "--strict", str(output)], check=True)
         output.replace(AUDIO / "SendPlayer")
 
 
 if __name__ == "__main__":
-    install()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--identity', default='-', help='Optional signing identity for a trusted local build.')
+    install(parser.parse_args().identity)
     subprocess.run([sys.executable, "-I", "-B", str(ROOT / "room.py"), "--restart"], check=True)

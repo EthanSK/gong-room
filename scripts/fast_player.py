@@ -25,13 +25,20 @@ def request(audio, path, cents, volume):
         return {b"1":"started", b"0":"unavailable"}.get(result, "unknown")
 
 
-def start(audio, rotation):
-    """Use only the signed-in user's private directory and known pack names. — GPT-6.3 Astra"""
+def installed_player(audio):
+    """Use only the signed-in user's private directory. — GPT-6.3 Astra"""
     executable = audio / "SendPlayer"
-    addr = audio / ".player.sock"
-    if audio.is_symlink() or len(os.fsencode(addr)) >= 104 or not executable.is_file() or executable.is_symlink() or audio.stat().st_mode & 0o077:
+    if audio.is_symlink() or not executable.is_file() or executable.is_symlink() or audio.stat().st_mode & 0o077:
         return
     if executable.stat().st_mode & (stat.S_IWGRP | stat.S_IWOTH) or not executable.stat().st_uid == audio.stat().st_uid == os.getuid():
+        return
+    return executable
+
+
+def start(audio, rotation):
+    executable = installed_player(audio)
+    addr = audio / ".player.sock"
+    if not executable or len(os.fsencode(addr)) >= 104:
         return
     allowed = {h["file"]+".wav" for t in rotation["tracks"] for h in t["strikes"]}
     def serve():

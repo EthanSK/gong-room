@@ -27,6 +27,7 @@ final class SendPlayer: NSObject, AVAudioPlayerDelegate {
         player.volume = hit.volume
         player.delegate = self
         guard player.play() else { return false }
+        if hit.volume > 0 { GongDip.post(.dip) }
         ringing.removeAll { !$0.isPlaying }
         if ringing.count >= 8 { ringing.removeFirst().stop() }
         ringing.append(player)
@@ -38,16 +39,39 @@ final class SendPlayer: NSObject, AVAudioPlayerDelegate {
     }
 }
 
-let output = SendPlayer()
-DispatchQueue.global(qos: .userInitiated).async {
-    print("ready")
-    fflush(stdout)
-    while let line = readLine() {
-        let hit = try? JSONDecoder().decode(Strike.self, from: Data(line.utf8))
-        let played = DispatchQueue.main.sync { hit.map(output.play) ?? false }
-        print(played ? "started" : "unavailable")
-        fflush(stdout)
+@main
+enum Main {
+    static func main() {
+        switch Array(CommandLine.arguments.dropFirst()) {
+        case ["--status"]:
+            print(GongDip.request(.status))
+            return
+        case ["--settings"]:
+            var controls: [String: [String: Int]] = [:]
+            let state = GongDip.request(.status, describe: { controls = $0 })
+            if let data = try? JSONSerialization.data(withJSONObject: ["state": state, "controls": controls]) {
+                print(String(decoding: data, as: UTF8.self))
+            }
+            return
+        case ["--afplay-started"]:
+            _ = GongDip.request(.dip)
+            return
+        case []: break
+        default: exit(64)
+        }
+        let output = SendPlayer()
+        GongDip.post(.status)
+        DispatchQueue.global(qos: .userInitiated).async {
+            print("ready")
+            fflush(stdout)
+            while let line = readLine() {
+                let hit = try? JSONDecoder().decode(Strike.self, from: Data(line.utf8))
+                let played = DispatchQueue.main.sync { hit.map(output.play) ?? false }
+                print(played ? "started" : "unavailable")
+                fflush(stdout)
+            }
+            exit(0)
+        }
+        RunLoop.main.run()
     }
-    exit(0)
 }
-RunLoop.main.run()

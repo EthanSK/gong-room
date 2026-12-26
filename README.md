@@ -74,6 +74,16 @@ This builds a small player that starts each gong faster while your page is runni
 python3 ~/.codex/skills/gong-room/scripts/enable_fast.py
 ```
 
+### Lower Spotify on send
+
+With a version of [Hey Mac](https://github.com/EthanSK/hey-mac) or [Lights Action](https://github.com/EthanSK/lights-action) that supports other audio apps, a send gong can briefly lower Spotify. Your Spotify volume slider stays where you put it. Previews leave your music alone.
+
+1. Run the player setup above. Run it again if you built the player before this feature was added.
+2. Open **Lower Spotify on send** in [your local Gong Room](http://127.0.0.1:49968/Gong-Room.html). Allow the player in the app handling audio. A local build can appear as **SendPlayer**. If you rebuild it, you may need to allow it again.
+3. Click **Check again**. Choose how far Spotify drops, how fast it fades down, how long it stays down and how fast it comes back. **Reset** uses the audio app’s defaults.
+
+Gongs still play without either app. The player only asks for a brief dip. It never needs your microphone, Spotify credentials or a copy of the music.
+
 ## Update
 
 ```sh

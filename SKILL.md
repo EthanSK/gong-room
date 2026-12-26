@@ -74,6 +74,14 @@ Codex starts UserPromptSubmit before it sends. The hook waits up to two seconds 
 
 Check the last few statuses in `~/.codex/hooks/send-sound-history.jsonl` for accepted, started, quiet or no-stars. A started player doesn't prove the speaker made a sound. Never log prompts, and never send a test message.
 
+### Lower Spotify on send
+
+This optional control uses the [shared audio service](https://github.com/EthanSK/hey-mac) in compatible versions of Hey Mac and Lights Action. The service owns access, limits, defaults and recovery. The local player only asks for a dip after it starts a strike. It never changes the Spotify slider or asks for audio. Previews never send a dip.
+
+Run `~/.codex/hooks/send-gongs/SendPlayer --status` for a silent check. If missing or out of date, rebuild with `python3 scripts/enable_fast.py`. The default local signature identifies this exact build. Use `--identity` only with a configured signing identity. A rebuild can require fresh permission. Respect any existing denial. If the host is off or unavailable, sends still play. Don't change output devices, start Spotify or begin a call to test it.
+
+Under **Lower Spotify on send** on the local page, **Check again** reads the host's settings. **Reset** clears only the player's overrides. Keep the private `.dip.json` and `.match.json` beside the installed player when rebuilding the sound cache.
+
 ## Add sounds
 
 Generate isolated effects with a sound tool. Use the gongs the user starred, and the actual audio, as references. Keep the unstarred ones. Add one new ZIP per batch to `assets/packs`, with a WAV and an MP3 for every strike and no folders inside. WAVs are 48 kHz, 16-bit stereo.

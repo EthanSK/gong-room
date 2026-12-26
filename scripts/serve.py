@@ -7,13 +7,57 @@ from zipfile import ZipFile, BadZipFile
 import fcntl
 import json
 import os
+import subprocess
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from send_sound import BANK, read_stars, audio_directory
 import level_match
+from fast_player import installed_player
 
 out=audio_directory(BANK)
+
+
+def dip_settings(directory, change):
+    """Only the approved player talks to the audio host. No web request plays or dips audio."""
+    keys={'db','attackMs','holdMs','releaseMs'}
+    if not isinstance(change,dict) or not (not change or set(change)=={'reset'} and change['reset'] is True
+            or len(change)==1 and change.keys()<=keys and type(next(iter(change.values()))) is int):
+        raise ValueError
+    player=installed_player(directory)
+    if not player:
+        return {'state':'missing'}
+    try:
+        raw=subprocess.check_output([str(player),'--settings'],timeout=1,stdin=subprocess.DEVNULL,
+                                    stderr=subprocess.DEVNULL)
+        status=json.loads(raw)
+        fields=status['controls']
+        if not isinstance(fields,dict) or fields.keys()!=keys:
+            return {'state':status['state']}
+        for spec in fields.values():
+            if not all(type(spec[k]) is int for k in ('min','default','max')) or not (
+                    0 <= spec['min'] <= spec['default'] <= spec['max'] <= 60000):
+                raise ValueError
+    except (OSError,subprocess.SubprocessError,KeyError,TypeError,ValueError):
+        return {'state':'unavailable'}
+    record=directory/'.dip.json'
+    try:
+        old=json.loads(record.read_bytes()) if record.is_file() and not record.is_symlink() else {}
+    except ValueError:
+        old={}
+    overrides={}
+    for key,spec in fields.items():
+        value=old.get(key) if isinstance(old,dict) and not change.get('reset') else None
+        if key in change:
+            value=change[key]
+            if not spec['min'] <= value <= spec['max']:
+                raise ValueError
+        if type(value) is int and spec['min'] <= value <= spec['max'] and value!=spec['default']:
+            overrides[key]=value
+        spec['value']=overrides.get(key,spec['default'])
+    if change:
+        level_match.private_file(record,json.dumps(overrides).encode())
+    return {'state':status['state'],'controls':fields}
 
 
 def make_server(bank=BANK,port=49968):
@@ -40,6 +84,7 @@ def make_server(bank=BANK,port=49968):
     server.defaults=rotation['defaults']
     server.bank=bank
     server.lock=Lock()
+    server.dip_lock=Lock()
     return server
 
 
@@ -73,7 +118,7 @@ class Audition(BaseHTTPRequestHandler):
 
     def do_POST(self):
         # Only this page can change one known sound at a time. — GPT-6.3 Astra
-        if self.path not in ('/api/stars','/api/match') or self.headers.get('Host')!=self.server.host:
+        if self.path not in ('/api/stars','/api/match','/api/dip') or self.headers.get('Host')!=self.server.host:
             self.send_error(404)
             return
         if self.headers.get('Origin')!='http://'+self.server.host or self.headers.get_content_type()!='application/json':
@@ -84,6 +129,11 @@ class Audition(BaseHTTPRequestHandler):
             if not 0<size<=256 or self.headers.get('Transfer-Encoding'):
                 raise ValueError
             data=json.loads(self.rfile.read(size))
+            if self.path=='/api/dip':
+                with self.server.dip_lock:
+                    settings=dip_settings(audio_directory(self.server.bank),data)
+                self.respond(json.dumps(settings).encode(),'application/json',False)
+                return
             if self.path=='/api/match':
                 if not isinstance(data,dict) or set(data)!={'amount'}:
                     raise ValueError

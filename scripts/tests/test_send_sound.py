@@ -55,6 +55,43 @@ class SendSoundTests(unittest.TestCase):
             self.assertEqual([json.loads(x)["status"] for x in self.history.read_text().splitlines()],
                              ["started","unknown","started"])
 
+    def test_dip_only_after_a_successful_cold_launch(self):
+        with (patch.object(sound, "AUDIO", self.bank),
+              patch.object(Path, "is_socket", return_value=True),
+              patch("fast_player.request", side_effect=["started", "unknown", "unavailable", "unavailable"]),
+              patch.object(sound, "dip_after_launch") as client):
+            for _ in range(2):
+                self.message()
+                sound.play_for_submission(self.hook)
+            client.assert_not_called()  # warm player owns its own signal
+            self.message()
+            sound.play_for_submission(self.hook)
+            client.assert_called_once_with(self.bank)
+            sound.play_for_submission(self.hook)
+            self.player.side_effect = OSError
+            self.message()
+            sound.play_for_submission(self.hook)
+            self.schedule.current_state.return_value.silences_completion_sound.return_value = True
+            self.message()
+            sound.play_for_submission(self.hook)
+            client.assert_called_once_with(self.bank)
+
+    def test_cold_client_is_optional_and_detached(self):
+        client=self.bank/'SendPlayer'
+        with patch.object(Path,"is_socket",return_value=True):
+            sound.dip_after_launch(self.bank)
+            self.player.assert_not_called()
+            client.touch(mode=0o700)
+            self.bank.chmod(0o700)
+            sound.dip_after_launch(self.bank)
+            self.assertEqual(self.player.call_args.args[0],[str(client),"--afplay-started"])
+            self.assertTrue(self.player.call_args.kwargs["start_new_session"])
+            self.player.side_effect=OSError
+            sound.dip_after_launch(self.bank)
+            client.chmod(0o777)
+            sound.dip_after_launch(self.bank)
+            self.assertEqual(self.player.call_count,2)
+
     def test_accepted_desktop_message_and_followup(self):
         self.message()
         sound.play_for_submission(self.hook)

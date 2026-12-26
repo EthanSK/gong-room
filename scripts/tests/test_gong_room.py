@@ -33,6 +33,36 @@ class RoomTests(unittest.TestCase):
         self.addCleanup(self.server.server_close)
         self.addCleanup(self.server.shutdown)
 
+    def test_dip_uses_current_host_limits_and_stores_only_overrides(self):
+        def apply(change, origin=self.url):
+            req=Request(self.url+'/api/dip', data=json.dumps(change).encode(),
+                        headers={'Origin':origin,'Content-Type':'application/json'})
+            with urlopen(req,timeout=2) as response:
+                return json.load(response)
+        self.assertEqual(apply({})['state'],'missing')
+        spec={key:dict(min=1,max=10,default=5) for key in ('db','attackMs','holdMs','releaseMs')}
+        config=self.bank/'.dip.json'
+        with patch('serve.installed_player',return_value=self.bank/'SendPlayer'), \
+                patch('serve.subprocess.check_output',return_value=json.dumps(dict(state='ready',controls=spec)).encode()):
+            self.assertEqual(apply({})['controls']['db']['value'],5)
+            self.assertFalse(config.exists())
+            with ThreadPoolExecutor(2) as pool:
+                list(pool.map(apply,[{'db':6},{'holdMs':7}]))
+            self.assertEqual(json.loads(config.read_text()),{'db':6,'holdMs':7})
+            self.assertFalse(config.stat().st_mode&0o077)
+            for invalid in ({'db':-1},{'holdMs':11},{'db':True},{'app':'other'},{'reset':1},[1]):
+                with self.assertRaises(HTTPError) as err:
+                    apply(invalid)
+                self.assertEqual(err.exception.code,400)
+                err.exception.close()
+            with self.assertRaises(HTTPError) as err:
+                apply({'db':3},'https://example.com')
+            self.assertEqual(err.exception.code,403)
+            err.exception.close()
+            self.assertEqual(apply({'reset':True})['controls']['db']['value'],5)
+            self.assertEqual(json.loads(config.read_text()),{})
+            self.assertFalse((self.bank/'stars.json').exists())
+
     def test_star_to_hook(self):
         self.assertIsNone(self.select()['stars'])
         self.assertEqual(len(send_sound.selected_tracks(self.rotation,self.bank)),12)

@@ -101,6 +101,30 @@ def play_random(started: float, message_id: str) -> None:
             status, player = "started", "afplay"
         append_record(log, status, started, message_id, player=player, launch_ms=launch_ms,
                       gong=gong["id"], strike=strike, cents=cents)
+    # The warm player notifies the host itself on AVAudioPlayer.play(). For
+    # afplay, a successful launch is the only signal available to the hook.
+    if player == "afplay" and audio == AUDIO and volume > 0:
+        dip_after_launch(audio)
+
+
+def dip_after_launch(audio: Path) -> None:
+    """Optional signed client. A missing host or helper never changes the send result."""
+    try:
+        if not (Path.home() / "Library/Application Support/LumaBeat/playback.sock").is_socket():
+            return
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        try:
+            from fast_player import installed_player
+            client = installed_player(audio)
+        finally:
+            sys.path.pop(0)
+        if client is None:
+            return
+        subprocess.Popen([str(client), "--afplay-started"], stdin=subprocess.DEVNULL,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True,
+                         start_new_session=True)
+    except (ImportError, OSError, subprocess.SubprocessError):
+        pass
 
 
 def audio_directory(bank: Path) -> Path:
