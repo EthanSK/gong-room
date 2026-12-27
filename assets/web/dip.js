@@ -6,8 +6,8 @@ function sendDip(panel) {
   const labels={db:'Lower by',attackMs:'Fade down',holdMs:'Hold',releaseMs:'Fade back'};
   const states={
     off:'Turn on Allow app connections in Soundpost.',
-    approval:'Allow Gong Room to lower Spotify in Soundpost.',
-    denied:'Gong Room doesn’t have permission to lower Spotify.',
+    approval:'Allow Sound Player to lower Spotify in Soundpost.',
+    denied:'Sound Player doesn’t have permission to lower Spotify.',
     missing:'Install the Gong Room send player to use this.',
     busy:'The audio service is busy. Try again shortly.',
     idle:'Ready for the next time Spotify plays.',
@@ -48,7 +48,7 @@ function sendDip(panel) {
         for(const [key,label] of Object.entries(labels))add(key,label,data.controls[key]);
         if(active.startsWith('dip-'))document.getElementById(active)?.focus({preventScroll:true});
       }
-      if(managed){status.textContent='Change volume and timing in Soundpost → App Access → Gong Room.';return;}
+      if(managed){status.textContent='Change volume and timing in Soundpost → App Access → Sound Player.';return;}
       const message=states[data.state]||'Check the audio settings in Soundpost.';
       status.textContent=(save?(data.controls?'Saved. ':'Couldn’t save. '):'')+message;
     }).catch(()=>{

@@ -82,7 +82,7 @@ Already high gongs should get less upward pitch variation. The analyser measures
 
 ### Lower Spotify on send
 
-This optional control uses [Soundpost](https://ethansk.github.io/soundpost/), a standalone Mac menu bar app. Its version 1 connection also works with older hosts during migration. The service owns access, limits, defaults and recovery. The local player asks for a dip once, at the output time of its first audible sample. A process launch is too early. In App Access, it appears as Gong Room. It never changes the Spotify slider or asks for audio. Previews never send a dip.
+This optional control uses [Soundpost](https://ethansk.github.io/soundpost/), a standalone Mac menu bar app. Its version 1 connection also works with older hosts during migration. The service owns access, limits, defaults and recovery. The local player asks for a dip once, at the output time of its first audible sample. A process launch is too early. In App Access, it appears as Sound Player. The internal SendPlayer path stays the same. It never changes the Spotify slider or asks for audio. Previews never send a dip.
 
 Run `~/.codex/hooks/send-gongs/SendPlayer --status` for a silent check. If missing or out of date, rebuild with `python3 scripts/enable_fast.py`. The default local signature identifies this exact build. Use `--identity` only with a configured signing identity. A rebuild can require fresh permission. Respect any existing denial. If the host is off or unavailable, sends still play. Don't change output devices, start Spotify or begin a call to test it.
 

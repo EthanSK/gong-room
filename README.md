@@ -76,11 +76,11 @@ python3 ~/.codex/skills/gong-room/scripts/enable_fast.py
 
 ### Lower Spotify on send
 
-[Soundpost](https://ethansk.github.io/soundpost/) can lower Spotify briefly when a send gong plays. In Soundpost, turn on **Allow app connections**. In Gong Room, choose **Lower Spotify on send → Check again**. Allow **Gong Room → Lower Spotify briefly** in Soundpost, then check again. Your Spotify volume slider stays where you put it. Previews leave your music alone.
+[Soundpost](https://ethansk.github.io/soundpost/) can lower Spotify briefly when a send gong plays. In Soundpost, turn on **Allow app connections**. In Gong Room, choose **Lower Spotify on send → Check again**. Allow **Sound Player → Lower Spotify briefly** in Soundpost, then check again. Your Spotify volume slider stays where you put it. Previews leave your music alone.
 
 1. Run the player setup above. Run it again if you built the player before this feature was added.
-2. Open **Lower Spotify on send** in [your local Gong Room](http://127.0.0.1:49968/Gong-Room.html). Allow the player in the app handling audio. Look for **Gong Room** in App Access. If you rebuild it, you may need to allow it again.
-3. Click **Check again**. Choose how far Spotify drops, how fast it fades down, how long it stays down and how fast it comes back. **Reset** uses the audio app’s defaults. If **Set in Soundpost** is on, adjust these controls in **App Access → Gong Room → Volume and timing**. Turn it off there to use the local page again.
+2. Open **Lower Spotify on send** in [your local Gong Room](http://127.0.0.1:49968/Gong-Room.html). Allow the player in the app handling audio. Look for **Sound Player** in App Access. If you rebuild it, you may need to allow it again.
+3. Click **Check again**. Choose how far Spotify drops, how fast it fades down, how long it stays down and how fast it comes back. **Reset** uses the audio app’s defaults. If **Set in Soundpost** is on, adjust these controls in **App Access → Sound Player → Volume and timing**. Turn it off there to use the local page again.
 
 Gongs still play without either app. The player only asks for a brief dip. It never needs your microphone, Spotify credentials or a copy of the music.
 

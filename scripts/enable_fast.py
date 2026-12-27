@@ -21,10 +21,10 @@ def install(identity='-'):
     if AUDIO.is_symlink() or AUDIO.stat().st_uid != os.getuid() or AUDIO.stat().st_mode & 0o077:
         raise PermissionError("Gong Room needs a private sound folder owned by this user.")
     with TemporaryDirectory() as scratch, TemporaryDirectory(dir=AUDIO) as stage:
-        # Show “Gong Room” to other apps. The existing executable path and
+        # Show “Sound Player” to other apps. The existing executable path and
         # signing identifier keep installed hooks and saved approvals working.
         info = Path(scratch) / "Info.plist"
-        info.write_bytes(plistlib.dumps({"CFBundleDisplayName": "Gong Room",
+        info.write_bytes(plistlib.dumps({"CFBundleDisplayName": "Sound Player",
                                         "CFBundleIdentifier": IDENTIFIER}))
         candidate = Path(scratch) / "SendPlayer"
         subprocess.run(["/usr/bin/xcrun", "swiftc", "-O", "-module-cache-path",
