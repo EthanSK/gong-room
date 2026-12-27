@@ -77,15 +77,7 @@ def play_random(started: float, message_id: str) -> None:
         raise ValueError("Invalid send volume")
     with locked_history() as (log, lines):
         # Hold the lock only through launch so concurrent sends can't repeat a gong.
-        recent = []
-        for line in reversed(lines):
-            try:
-                entry = json.loads(line)
-            except ValueError:
-                continue
-            if entry.get("status") == "started" and entry.get("gong"):
-                recent.append(entry)
-        gong, strike, cents = choose_strike(tracks, recent)
+        gong, strike, cents = choose_strike(tracks, list(recent_starts(lines)))
         stem = gong["strikes"][strike]["file"]
         path = audio / (stem + ".wav")
         # macOS can expose the same folder as /var and /private/var. Resolve
@@ -164,6 +156,33 @@ def read_stars(bank: Path) -> list[str] | None:
     return ids
 
 
+def recent_starts(lines):
+    """“The one just before” means a playback, excluding silent or failed attempts. — GPT-6.3 Astra"""
+    for line in reversed(lines):
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue
+        if (isinstance(entry, dict) and entry.get("status") == "started"
+                and isinstance(entry.get("gong"), str) and entry.get("strike") in (0, 1)
+                and type(entry.get("cents")) is int):
+            yield entry
+
+
+def recent_gongs():
+    """Read the private hook log without claiming a send, trimming it or showing message IDs."""
+    if not HISTORY.exists():
+        return
+    names = {t["id"]: t.get("name", "") for t in json.loads((BANK / "rotation.json").read_bytes())["tracks"]}
+    with HISTORY.open() as log:
+        fcntl.flock(log, fcntl.LOCK_SH)
+        lines = log.readlines()
+    for entry in recent_starts(lines):
+        key = entry["gong"]
+        stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(entry["at"]))
+        yield f'{stamp}  {key} {names.get(key, "")}  {"AB"[entry["strike"]]}  {entry["cents"]:+d} cents'
+
+
 def choose_strike(tracks: list, recent: list) -> tuple[dict, int, int]:
     """Vary the hit and pitch each time a particular gong comes around. — GPT-6.3 Astra"""
     if not tracks:
@@ -175,9 +194,14 @@ def choose_strike(tracks: list, recent: list) -> tuple[dict, int, int]:
     limit = gong["cents"]
     if not 2 <= limit <= 30 or len(gong["strikes"]) != 2:
         raise ValueError("Invalid send variations")
-    offsets = [c for c in range(-limit, limit + 1)
-               if abs(c) >= 2 and (not last or abs(c - last["cents"]) >= min(6, limit / 2))]
-    return gong, strike, random.choice(offsets)
+    # Preserve the measured ceiling even when the other strike just used a
+    # nearby pitch. Relax the spacing first, never raise a high ring. — GPT-6.3 Astra
+    upper = gong["strikes"][strike].get("upCents", limit)
+    if type(upper) is not int or not 0 <= upper <= limit:
+        raise ValueError("Invalid upper pitch limit")
+    offsets = [c for c in range(-limit, upper + 1) if abs(c) >= 2]
+    spaced = [c for c in offsets if not last or abs(c - last["cents"]) >= min(6, limit / 2)]
+    return gong, strike, random.choice(spaced or offsets)
 
 
 def claim_recorded_message(transcript, event: dict) -> str | None:
@@ -297,6 +321,10 @@ def append_record(log, status: str, started: float, message_id: str, **details):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--recent"]:
+        for line in recent_gongs():
+            print(line)
+        sys.exit(0)
     try:
         # Someone who set quiet hours keeps them. If their copy is broken, stay silent
         # rather than ring in the middle of the night. — Claude Opus 5.6

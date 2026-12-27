@@ -34,7 +34,7 @@ import sys
 import wave
 
 ROOT = Path(__file__).resolve().parents[1]
-METHOD = 2  # Raise this if the measurement changes, so every strike is measured again.
+METHOD = 3  # Raise this if the measurement changes, so every strike is measured again.
 # No matched strike peaks above this many dB. The gap covers MP3 decoding and pitch changes,
 # which can both land a little higher than the original samples.
 CEILING = -2.0
@@ -67,6 +67,15 @@ def analyze(wav_bytes, target=None):
 def gain(heard, target):
     """Reach the target, or stop at the ceiling. — Claude Opus 5.6"""
     return round(min(target - heard["loudness"], CEILING - heard["peakDb"]), 2) + 0.0
+
+
+def up_cents(limit, ring_hz):
+    """Ethan's “already quite high” gongs get progressively less upward pitch variation.
+
+    The middle of this bank rings near 350 Hz. An octave higher, only vary down.
+    Keep these anchors fixed so adding a sound never retunes the others. — GPT-6.3 Astra
+    """
+    return round(limit * min(1, max(0, (700 - ring_hz) / 350)))
 
 
 # Listening
@@ -102,12 +111,15 @@ def measure(wav_bytes):
     sound = [0j] * HOP + [complex(a, b) for a, b in zip(left, right)] + [0j] * FRAME
     keep = math.exp(-HOP / RATE / EAR)
     held, loudest = [0.0] * BANDS, 0.0
+    energy = [0.0] * (FRAME // 2)
     for start in range(0, len(left) + HOP, HOP):
         spectrum = fft([value * w for value, w in zip(sound[start:start + FRAME], WINDOW)])
         power = [0.0] * BANDS
         for k, band, weight in BINS:
             a, b = spectrum[k], spectrum[-k]
-            power[band] += weight * (a.real * a.real + a.imag * a.imag + b.real * b.real + b.imag * b.imag)
+            value = weight * (a.real * a.real + a.imag * a.imag + b.real * b.real + b.imag * b.imag)
+            power[band] += value
+            energy[k] += value
         held = [keep * before + (1 - keep) * now for before, now in zip(held, power)]
         loudest = max(loudest, sensation(held))
     strike = 10 / SOFTEN * math.log10(loudest / LONE)
@@ -115,7 +127,15 @@ def measure(wav_bytes):
     # The band model alone left a 28 dB gap between momentary levels. Give
     # the meter more weight, retaining some sensitivity to short hits and bass.
     # One gain still applies to the whole file, including the uncompressed tail.
+    # A gong can have several strong notes. The median frequency of its
+    # audible energy is less sensitive to a brief metallic click than a peak.
+    half = sum(energy) / 2
+    for k, value in enumerate(energy):
+        half -= value
+        if half <= 0:
+            break
     return {"loudness": round(0.6 * level + 0.4 * strike, 2),
+            "ringHz": round(k * RATE / FRAME),
             "momentaryLUFS": round(level, 2), "strikeDb": round(strike, 2),
             "peakDb": round(20 * math.log10(peak / 32768), 2)}
 
@@ -197,7 +217,8 @@ def read(root):
     kept = json.loads(saved.read_bytes()) if saved.is_file() else {}
     if kept.get("method") != METHOD:
         kept = {"strikes": {}}
-    known = {name: heard for name, heard in kept["strikes"].items() if name in files and heard["crc"] == files[name][1]}
+    known = {name: heard for name, heard in kept["strikes"].items()
+             if name in files and heard["crc"] == files[name][1] and "ringHz" in heard}
     return rotation, files, known, kept.get("target")
 
 
@@ -205,11 +226,18 @@ def strikes(rotation):
     return [hit for track in rotation["tracks"] for hit in track["strikes"]]
 
 
+def settings(track, measurement, target):
+    """Derive both playback settings from the same recording. — GPT-6.3 Astra"""
+    return {"gainDb": gain(measurement, target),
+            "upCents": up_cents(track["cents"], measurement["ringHz"])}
+
+
 def stale(root=ROOT):
     """Name every strike whose saved gain is missing or out of date. — Claude Opus 5.6"""
     rotation, _, known, target = read(root)
-    return [hit["file"] for hit in strikes(rotation) if target is None or hit["file"] not in known
-            or hit.get("gainDb") != gain(known[hit["file"]], target)]
+    return [hit["file"] for track in rotation["tracks"] for hit in track["strikes"]
+            if target is None or hit["file"] not in known
+            or not settings(track, known[hit["file"]], target).items() <= hit.items()]
 
 
 def refresh(root=ROOT):
@@ -230,8 +258,9 @@ def refresh(root=ROOT):
         target = familiar(known.values())
     kept = {"method": METHOD, "target": target, "strikes": {hit["file"]: known[hit["file"]] for hit in strikes(rotation)}}
     replace(root / "assets/loudness.json", json.dumps(kept, indent=1).encode() + b"\n")
-    for hit in strikes(rotation):
-        hit["gainDb"] = gain(known[hit["file"]], target)
+    for track in rotation["tracks"]:
+        for hit in track["strikes"]:
+            hit.update(settings(track, known[hit["file"]], target))
     if catalogue.read_bytes() != before:
         raise RuntimeError("rotation.json changed during measuring. Run this again. It’ll be quick.")
     ending = b"\n" if before.endswith(b"\n") else b""

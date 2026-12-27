@@ -51,14 +51,8 @@ const decode = file => remember(buffers, file, async () => {
 
 const anyOf = list => list[Math.floor(Math.random() * list.length)];
 
-// Gong Room plays them the same way on your Mac: the other strike each time, at a
-// pitch that's never too close to the last one.
 function nextHit(track) {
-  const last = lastHits.get(track.id), pitches = [];
-  for (let cents = -track.cents; cents <= track.cents; cents++) {
-    if (Math.abs(cents) >= 2 && (!last || Math.abs(cents - last.cents) >= Math.min(6, track.cents / 2))) pitches.push(cents);
-  }
-  return { index: last ? 1 - last.index : 0, cents: anyOf(pitches) };
+  return varyStrike(track.hits, track.cents, lastHits.get(track.id));
 }
 
 // Start loading as someone reaches for a gong, so it answers the press at once.

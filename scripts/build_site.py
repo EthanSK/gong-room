@@ -45,6 +45,7 @@ def build(out, root=ROOT):
         raise FileExistsError(f"{out} isn’t empty. Choose a new folder.")
     strikes(root, tracks, out / "gongs")
     pages = {name: (root / "site" / name).read_text(encoding="utf-8") for name in PAGES}
+    pages["site.js"] = (root / "site/variation.js").read_text(encoding="utf-8") + "\n" + pages["site.js"]
     volume = str(round(100 * rotation["volume"]))
     # The great gong should sound like one, even as a plain link.
     first = next(track for track in tracks if shape_of(track["subtitle"]) == "gong")
@@ -154,7 +155,8 @@ def catalogue(tracks):
     """Name each public field, so a new private one never tags along. The gain comes from
     loudness.py, so the page never has to measure anything. — Claude Opus 5.6"""
     data = [dict(id=track["id"], name=track["name"], maker=track["maker"], about=track["subtitle"], cents=track["cents"],
-                 hits=[dict(file=hit["file"], wave=hit["wave"], gain=hit["gainDb"]) for hit in track["strikes"]])
+                 hits=[dict(file=hit["file"], wave=hit["wave"], gain=hit["gainDb"], upCents=hit["upCents"])
+                       for hit in track["strikes"]])
             for track in tracks]
     # An escaped < can't close the script tag that holds this.
     return json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")

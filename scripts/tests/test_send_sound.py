@@ -174,6 +174,32 @@ class SendSoundTests(unittest.TestCase):
             previous = key
             last[key] = strike, cents
 
+    def test_feedback_history_is_read_only_and_ignores_silent_events(self):
+        self.assertEqual(list(sound.recent_gongs()), [])
+        self.assertFalse(self.history.exists())
+        data = json.loads(self.manifest.read_bytes())
+        for track in data["tracks"]:
+            track["name"] = "Tone " + track["id"]
+        self.manifest.write_text(json.dumps(data))
+        for key, strike, cents in [("x", 0, -4), ("y", 1, 7)]:
+            sound.record("started", time.monotonic(), "private-id", gong=key, strike=strike, cents=cents)
+        sound.record("quiet", time.monotonic())
+        before = self.history.read_bytes()
+        lines = list(sound.recent_gongs())
+        self.assertEqual([line[21:] for line in lines], ["y Tone y  B  +7 cents", "x Tone x  A  -4 cents"])
+        self.assertEqual(self.history.read_bytes(), before)
+        self.player.assert_not_called()
+
+    def test_ceiling_follows_the_strike_and_spacing_never_forces_an_upward_shift(self):
+        track = dict(id="a", cents=13, strikes=[{"upCents": 0}, {"upCents": 5}])
+        with patch.object(sound.random, "choice", side_effect=lambda items: items[-1]):
+            for previous, expected in [(1, (0, -2)), (0, (1, 5))]:
+                last = dict(gong="a", strike=previous, cents=-10)
+                self.assertEqual(sound.choose_strike([track], [last])[1:], expected)
+            track["cents"] = 2
+            last = dict(gong="a", strike=1, cents=-2)
+            self.assertEqual(sound.choose_strike([track], [last])[1:], (0, -2))
+
     def test_alias_of_bank_works_but_strikes_must_stay_inside(self):
         alias = self.bank.parent / "alias"
         alias.symlink_to(self.bank, target_is_directory=True)

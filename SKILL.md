@@ -76,6 +76,10 @@ Codex starts UserPromptSubmit before it sends. The hook waits up to two seconds 
 
 Check the last few statuses in `~/.codex/hooks/send-sound-history.jsonl` for accepted, started, quiet or no-stars. A started player doesn't prove the speaker made a sound. Never log prompts, and never send a test message.
 
+For feedback such as “the one just before”, run `python3 -I -B scripts/send_sound.py --recent`. It reads the same private log across chats, newest first, showing local time, name, strike and pitch change. Compare with the time the user began speaking. Skip the send carrying the complaint. To exclude a gong from future sends, remove only its star. Keep the other picks and recording cues intact.
+
+Already high gongs should get less upward pitch variation. The analyser measures where half the audible energy of each strike falls below that frequency. The upper limit tapers between 350 and 700 Hz, then only downward shifts are allowed. The original recording and downward range stay intact. Sends and both preview pages use the same generated `upCents` limit. User-requested — 2026-12-27.
+
 ### Lower Spotify on send
 
 This optional control uses [Soundpost](https://ethansk.github.io/soundpost/), a standalone Mac menu bar app. Its version 1 connection also works with older hosts during migration. The service owns access, limits, defaults and recovery. The local player asks for a dip once, at the output time of its first audible sample. A process launch is too early. In App Access, it appears as Gong Room. It never changes the Spotify slider or asks for audio. Previews never send a dip.
@@ -90,7 +94,7 @@ Generate isolated effects with a sound tool. Use the gongs the user starred, and
 
 Each catalogue record has a permanent unique ID, maker, name, description in `subtitle`, pack name, `cents` limit, `new` flag, row number and two strikes. Each strike has a file name without its ending, a duration and 48 waveform heights from 0 to 15. Update `new` and the row numbers without changing old IDs. Keep raw takes, generation state and private notes out of this folder.
 
-Run `python3 -B scripts/loudness.py` from this folder to measure new or changed WAVs. Commit the generated `assets/loudness.json` measurements and the updated `gainDb` entries in `assets/rotation.json` together. Check freshness with `python3 -B scripts/loudness.py --check`.
+Run `python3 -B scripts/loudness.py` from this folder to measure new or changed WAVs. Commit the generated `assets/loudness.json` measurements and the updated `gainDb` and `upCents` entries in `assets/rotation.json` together. Check freshness with `python3 -B scripts/loudness.py --check`.
 
 The page's source is in `assets/web`. [room.py](scripts/room.py) builds it and the sounds into `~/.codex/hooks/send-gongs`, and [serve.py](scripts/serve.py) serves them to this Mac only. Use `--restart` after changing the catalogue, page or server. Then check both formats, the full list, saving and reloading stars with test settings, and keyboard playback. Look at the finished page and fix what your change caused.
 

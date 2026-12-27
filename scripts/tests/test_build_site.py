@@ -53,13 +53,14 @@ class SiteTests(unittest.TestCase):
     def test_the_script_gets_both_strikes_and_nothing_extra(self):
         data = re.search(r'id="catalogue">(.*?)</script>', self.html, re.S).group(1)
         gongs = json.loads(data)
-        gains = {hit["file"]: hit["gainDb"] for track in self.tracks for hit in track["strikes"]}
+        settings = {hit["file"]: hit for track in self.tracks for hit in track["strikes"]}
         for gong in gongs:
             self.assertEqual(set(gong), {"id", "name", "maker", "about", "cents", "hits"})
             self.assertEqual(len(gong["hits"]), 2)
             for hit in gong["hits"]:
-                self.assertEqual(set(hit), {"file", "wave", "gain"})
-                self.assertEqual(hit["gain"], gains[hit["file"]])
+                self.assertEqual(set(hit), {"file", "wave", "gain", "upCents"})
+                self.assertEqual(hit["gain"], settings[hit["file"]]["gainDb"])
+                self.assertEqual(hit["upCents"], settings[hit["file"]]["upCents"])
                 self.assertTrue((self.out / "gongs" / (hit["file"] + ".mp3")).is_file())
 
     def test_every_gong_can_be_found_by_kind_and_place(self):

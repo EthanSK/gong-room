@@ -24,7 +24,8 @@ def build(out=AUDIO):
     for token,part in [('/*OPUS*/','opus.css'),('/*ROOM*/','room.css'),('/*PLAYER*/','player.js')]:
         content=(root/part).read_text()
         if part=='player.js':
-            content=(root/'match.js').read_text()+'\n'+content+'\n'+(root/'dip.js').read_text()
+            variation=(BANK.parent/'site/variation.js').read_text()
+            content=variation+'\n'+(root/'match.js').read_text()+'\n'+content+'\n'+(root/'dip.js').read_text()
         html=html.replace(token,content)
     html=html.replace('<!--RIDGES-->',ridges()).replace('/*TRACKS*/',json.dumps(tracks,separators=(',',':')))
     html=html.replace('/*MP3*/',json.dumps(audio,separators=(',',':')))

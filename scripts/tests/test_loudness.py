@@ -42,6 +42,14 @@ def heard(samples, right=None):
 
 
 class ListeningTests(unittest.TestCase):
+    def test_pitch_follows_the_ringing_sound_on_either_channel(self):
+        for hz, cap in [(190, 14), (515, 7), (900, 0)]:
+            note = tone([hz], 0.5)
+            for channels in [(note,), ([0] * len(note), note), (note, [-s for s in note])]:
+                ring = loudness.measure(wav(*channels))["ringHz"]
+                self.assertAlmostEqual(hz, ring, delta=12)
+                self.assertEqual(loudness.up_cents(14, ring), cap)
+
     def test_the_gain_lands_on_the_target(self):
         for sound in (tone([1000], 0.07), tone([110, 173, 290], 1, 0.1, 0.4), tone([500, 2100, 5300], 0.5, 0.05, 0.1)):
             result = loudness.analyze(wav(sound), TARGET)
@@ -108,7 +116,7 @@ class LibraryTests(unittest.TestCase):
         self.catalogue = self.root / "assets/rotation.json"
         self.saved = self.root / "assets/loudness.json"
         self.catalogue.write_text(json.dumps({"volume": 0.35, "tracks": [
-            {"id": key, "subtitle": "Đàn · stone", "pack": "small", "strikes": [
+            {"id": key, "cents": 15, "subtitle": "Đàn · stone", "pack": "small", "strikes": [
                 {"file": f"{key}-{side}", "duration": 0.2} for side in "AB"]} for key in ("Low", "High")]}, indent=1))
         # Equal amplitudes isolate pitch weighting. High-B separately tests a level change.
         self.sounds = {"Low-A": tone([150], 0.2), "Low-B": tone([160], 0.2),
@@ -141,11 +149,21 @@ class LibraryTests(unittest.TestCase):
         self.assertAlmostEqual(self.gains()["High-B"], first["High-B"] + 6.02, delta=0.1)
         self.assertEqual({**self.gains(), "High-B": 0}, {**first, "High-B": 0})
 
-        # Nothing in the catalogue changes except the gains.
+        # Nothing in the catalogue changes except the measured settings.
         rotation = json.loads(self.catalogue.read_bytes())
         for hit in loudness.strikes(rotation):
             del hit["gainDb"]
+            self.assertEqual(hit.pop("upCents"), 15 if hit["file"].startswith("Low") else 0)
         self.assertEqual(rotation, original)
+
+    def test_stale_pitch_limit_is_fixed_without_remeasuring(self):
+        loudness.refresh(self.root)
+        rotation = json.loads(self.catalogue.read_bytes())
+        loudness.strikes(rotation)[-1]["upCents"] = 15
+        self.catalogue.write_text(json.dumps(rotation))
+        self.assertEqual(loudness.stale(self.root), ["High-B"])
+        self.assertEqual(loudness.refresh(self.root), [])
+        self.assertEqual(loudness.stale(self.root), [])
 
     def test_the_library_only_drops_as_far_as_allowed(self):
         level = [{"loudness": -30.0, "peakDb": -12.0}] * 5

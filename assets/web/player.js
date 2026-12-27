@@ -135,13 +135,7 @@ async function strike(track) {
 
 function chooseHit(track){
   if(!variant.checked)return {index:0,cents:0};
-  const last=takes.get(track.id);
-  const possible=[];
-  for(let c=-track.cents;c<=track.cents;c++){
-    if(Math.abs(c)>=2 && (!last || Math.abs(c-last.cents)>=Math.min(6,track.cents/2)))possible.push(c);
-  }
-  const cents=possible[Math.floor(Math.random()*possible.length)];
-  return {index:last?1-last.index:0,cents};
+  return varyStrike(track.strikes,track.cents,takes.get(track.id));
 }
 
 function stopPreview(){

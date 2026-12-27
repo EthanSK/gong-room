@@ -1,10 +1,11 @@
 {
- "method": 2,
+ "method": 3,
  "target": -21.27,
  "strikes": {
   "Codex-Gong-I01-Plum-Wood-A": {
    "crc": "db70d989",
    "loudness": -19.14,
+   "ringHz": 562,
    "momentaryLUFS": -23.13,
    "strikeDb": -13.16,
    "peakDb": -10.31
@@ -12,6 +13,7 @@
   "Codex-Gong-I01-Plum-Wood-B": {
    "crc": "c18086c5",
    "loudness": -19.61,
+   "ringHz": 562,
    "momentaryLUFS": -23.43,
    "strikeDb": -13.88,
    "peakDb": -10.31
@@ -19,6 +21,7 @@
   "Codex-Gong-I02-Rain-Courtyard-A": {
    "crc": "247f38c3",
    "loudness": -20.2,
+   "ringHz": 469,
    "momentaryLUFS": -22.41,
    "strikeDb": -16.87,
    "peakDb": -11.99
@@ -26,6 +29,7 @@
   "Codex-Gong-I02-Rain-Courtyard-B": {
    "crc": "6e63b032",
    "loudness": -19.87,
+   "ringHz": 469,
    "momentaryLUFS": -21.96,
    "strikeDb": -16.72,
    "peakDb": -12.74
@@ -33,6 +37,7 @@
   "Codex-Gong-I03-Silver-Reed-A": {
    "crc": "c8920aea",
    "loudness": -18.8,
+   "ringHz": 961,
    "momentaryLUFS": -22.06,
    "strikeDb": -13.91,
    "peakDb": -12.08
@@ -40,6 +45,7 @@
   "Codex-Gong-I03-Silver-Reed-B": {
    "crc": "29d3094c",
    "loudness": -17.77,
+   "ringHz": 961,
    "momentaryLUFS": -20.82,
    "strikeDb": -13.19,
    "peakDb": -11.5
@@ -47,6 +53,7 @@
   "Codex-Gong-I04-Tea-Garden-A": {
    "crc": "f5972444",
    "loudness": -18.92,
+   "ringHz": 516,
    "momentaryLUFS": -22.91,
    "strikeDb": -12.93,
    "peakDb": -10.49
@@ -54,6 +61,7 @@
   "Codex-Gong-I04-Tea-Garden-B": {
    "crc": "70f7bb06",
    "loudness": -18.73,
+   "ringHz": 516,
    "momentaryLUFS": -23.0,
    "strikeDb": -12.33,
    "peakDb": -10.31
@@ -61,6 +69,7 @@
   "Codex-Gong-I05-Clay-Moon-A": {
    "crc": "30cfa03a",
    "loudness": -21.14,
+   "ringHz": 398,
    "momentaryLUFS": -22.88,
    "strikeDb": -18.52,
    "peakDb": -12.11
@@ -68,6 +77,7 @@
   "Codex-Gong-I05-Clay-Moon-B": {
    "crc": "ae7d1a32",
    "loudness": -20.65,
+   "ringHz": 422,
    "momentaryLUFS": -22.94,
    "strikeDb": -17.21,
    "peakDb": -11.56
@@ -75,6 +85,7 @@
   "Codex-Gong-I06-Lotus-Pool-A": {
    "crc": "353f7f07",
    "loudness": -19.07,
+   "ringHz": 375,
    "momentaryLUFS": -21.62,
    "strikeDb": -15.24,
    "peakDb": -12.83
@@ -82,6 +93,7 @@
   "Codex-Gong-I06-Lotus-Pool-B": {
    "crc": "fb8134ba",
    "loudness": -18.34,
+   "ringHz": 375,
    "momentaryLUFS": -20.46,
    "strikeDb": -15.17,
    "peakDb": -12.03
@@ -89,6 +101,7 @@
   "Codex-Gong-I07-Indigo-Steps-A": {
    "crc": "4018d50e",
    "loudness": -18.95,
+   "ringHz": 773,
    "momentaryLUFS": -21.51,
    "strikeDb": -15.11,
    "peakDb": -12.65
@@ -96,6 +109,7 @@
   "Codex-Gong-I07-Indigo-Steps-B": {
    "crc": "237045d8",
    "loudness": -19.05,
+   "ringHz": 422,
    "momentaryLUFS": -21.34,
    "strikeDb": -15.63,
    "peakDb": -12.24
@@ -103,6 +117,7 @@
   "Codex-Gong-I08-Distant-Eaves-A": {
    "crc": "4acdbdef",
    "loudness": -19.75,
+   "ringHz": 398,
    "momentaryLUFS": -20.42,
    "strikeDb": -18.74,
    "peakDb": -13.21
@@ -110,6 +125,7 @@
   "Codex-Gong-I08-Distant-Eaves-B": {
    "crc": "f83aa36a",
    "loudness": -19.84,
+   "ringHz": 398,
    "momentaryLUFS": -20.85,
    "strikeDb": -18.32,
    "peakDb": -13.04
@@ -117,6 +133,7 @@
   "Codex-Gong-I09-Rosewood-Canoe-A": {
    "crc": "f6fd6bd0",
    "loudness": -19.47,
+   "ringHz": 1148,
    "momentaryLUFS": -23.23,
    "strikeDb": -13.82,
    "peakDb": -10.31
@@ -124,6 +141,7 @@
   "Codex-Gong-I09-Rosewood-Canoe-B": {
    "crc": "b01e3d65",
    "loudness": -19.65,
+   "ringHz": 1172,
    "momentaryLUFS": -23.71,
    "strikeDb": -13.56,
    "peakDb": -10.31
@@ -131,6 +149,7 @@
   "Codex-Gong-I10-Amber-Skin-A": {
    "crc": "2b466499",
    "loudness": -20.52,
+   "ringHz": 398,
    "momentaryLUFS": -22.84,
    "strikeDb": -17.03,
    "peakDb": -10.7
@@ -138,6 +157,7 @@
   "Codex-Gong-I10-Amber-Skin-B": {
    "crc": "d4f0ba8c",
    "loudness": -21.21,
+   "ringHz": 305,
    "momentaryLUFS": -23.14,
    "strikeDb": -18.31,
    "peakDb": -11.83
@@ -145,6 +165,7 @@
   "Codex-Gong-I11-Cloud-Stairs-A": {
    "crc": "308f26cf",
    "loudness": -18.58,
+   "ringHz": 750,
    "momentaryLUFS": -21.82,
    "strikeDb": -13.71,
    "peakDb": -12.6
@@ -152,6 +173,7 @@
   "Codex-Gong-I11-Cloud-Stairs-B": {
    "crc": "3973810f",
    "loudness": -18.08,
+   "ringHz": 750,
    "momentaryLUFS": -21.32,
    "strikeDb": -13.2,
    "peakDb": -12.49
@@ -159,6 +181,7 @@
   "Codex-Gong-I12-Under-the-Banyan-A": {
    "crc": "881d62ea",
    "loudness": -20.66,
+   "ringHz": 258,
    "momentaryLUFS": -20.31,
    "strikeDb": -21.19,
    "peakDb": -11.62
@@ -166,6 +189,7 @@
   "Codex-Gong-I12-Under-the-Banyan-B": {
    "crc": "dd02fe16",
    "loudness": -21.89,
+   "ringHz": 211,
    "momentaryLUFS": -21.32,
    "strikeDb": -22.74,
    "peakDb": -13.92
@@ -173,6 +197,7 @@
   "Codex-Gong-R01-Snow-Gate-A": {
    "crc": "581bca28",
    "loudness": -21.54,
+   "ringHz": 375,
    "momentaryLUFS": -21.11,
    "strikeDb": -22.19,
    "peakDb": -15.9
@@ -180,6 +205,7 @@
   "Codex-Gong-R01-Snow-Gate-B": {
    "crc": "e0305140",
    "loudness": -22.06,
+   "ringHz": 375,
    "momentaryLUFS": -21.57,
    "strikeDb": -22.8,
    "peakDb": -15.78
@@ -187,6 +213,7 @@
   "Codex-Gong-R02-Twin-Shadows-A": {
    "crc": "b56f30b0",
    "loudness": -20.61,
+   "ringHz": 445,
    "momentaryLUFS": -22.49,
    "strikeDb": -17.8,
    "peakDb": -13.09
@@ -194,6 +221,7 @@
   "Codex-Gong-R02-Twin-Shadows-B": {
    "crc": "ed7a460a",
    "loudness": -21.69,
+   "ringHz": 422,
    "momentaryLUFS": -23.17,
    "strikeDb": -19.47,
    "peakDb": -13.07
@@ -201,6 +229,7 @@
   "Codex-Gong-R03-Pine-Courtyard-A": {
    "crc": "6d8d13ac",
    "loudness": -17.93,
+   "ringHz": 375,
    "momentaryLUFS": -20.68,
    "strikeDb": -13.81,
    "peakDb": -14.36
@@ -208,6 +237,7 @@
   "Codex-Gong-R03-Pine-Courtyard-B": {
    "crc": "4f25d32f",
    "loudness": -17.89,
+   "ringHz": 375,
    "momentaryLUFS": -20.47,
    "strikeDb": -14.02,
    "peakDb": -13.43
@@ -215,6 +245,7 @@
   "Codex-Gong-R04-Cloud-Forest-A": {
    "crc": "08a7865b",
    "loudness": -20.84,
+   "ringHz": 281,
    "momentaryLUFS": -21.27,
    "strikeDb": -20.19,
    "peakDb": -12.95
@@ -222,6 +253,7 @@
   "Codex-Gong-R04-Cloud-Forest-B": {
    "crc": "b708d524",
    "loudness": -20.89,
+   "ringHz": 281,
    "momentaryLUFS": -21.53,
    "strikeDb": -19.92,
    "peakDb": -12.99
@@ -229,6 +261,7 @@
   "Codex-Gong-R05-Tamarind-A": {
    "crc": "3c16db2a",
    "loudness": -21.02,
+   "ringHz": 258,
    "momentaryLUFS": -20.26,
    "strikeDb": -22.17,
    "peakDb": -13.92
@@ -236,6 +269,7 @@
   "Codex-Gong-R05-Tamarind-B": {
    "crc": "4ed8b1d9",
    "loudness": -21.6,
+   "ringHz": 258,
    "momentaryLUFS": -20.53,
    "strikeDb": -23.19,
    "peakDb": -13.58
@@ -243,6 +277,7 @@
   "Codex-Gong-R06-Red-Earth-A": {
    "crc": "f72a7c8d",
    "loudness": -20.42,
+   "ringHz": 375,
    "momentaryLUFS": -20.65,
    "strikeDb": -20.07,
    "peakDb": -14.21
@@ -250,6 +285,7 @@
   "Codex-Gong-R06-Red-Earth-B": {
    "crc": "4ae6419a",
    "loudness": -20.48,
+   "ringHz": 375,
    "momentaryLUFS": -20.54,
    "strikeDb": -20.4,
    "peakDb": -13.11
@@ -257,6 +293,7 @@
   "Codex-Gong-R07-Small-Hours-A": {
    "crc": "a86582c3",
    "loudness": -20.62,
+   "ringHz": 234,
    "momentaryLUFS": -21.86,
    "strikeDb": -18.77,
    "peakDb": -13.06
@@ -264,6 +301,7 @@
   "Codex-Gong-R07-Small-Hours-B": {
    "crc": "f8785899",
    "loudness": -21.89,
+   "ringHz": 234,
    "momentaryLUFS": -23.28,
    "strikeDb": -19.82,
    "peakDb": -13.06
@@ -271,6 +309,7 @@
   "Codex-Gong-R08-Tea-Smoke-A": {
    "crc": "f595c710",
    "loudness": -21.19,
+   "ringHz": 234,
    "momentaryLUFS": -20.83,
    "strikeDb": -21.73,
    "peakDb": -13.09
@@ -278,6 +317,7 @@
   "Codex-Gong-R08-Tea-Smoke-B": {
    "crc": "eb63d636",
    "loudness": -20.96,
+   "ringHz": 234,
    "momentaryLUFS": -20.68,
    "strikeDb": -21.38,
    "peakDb": -13.46
@@ -285,6 +325,7 @@
   "Codex-Gong-R09-Canopy-A": {
    "crc": "23818f95",
    "loudness": -21.01,
+   "ringHz": 352,
    "momentaryLUFS": -21.1,
    "strikeDb": -20.88,
    "peakDb": -13.0
@@ -292,6 +333,7 @@
   "Codex-Gong-R09-Canopy-B": {
    "crc": "9f3b6b59",
    "loudness": -20.82,
+   "ringHz": 281,
    "momentaryLUFS": -20.73,
    "strikeDb": -20.95,
    "peakDb": -13.09
@@ -299,6 +341,7 @@
   "Codex-Gong-R10-Marigold-A": {
    "crc": "6e1a48b0",
    "loudness": -19.92,
+   "ringHz": 492,
    "momentaryLUFS": -22.16,
    "strikeDb": -16.55,
    "peakDb": -12.97
@@ -306,6 +349,7 @@
   "Codex-Gong-R10-Marigold-B": {
    "crc": "030b8235",
    "loudness": -19.8,
+   "ringHz": 492,
    "momentaryLUFS": -22.66,
    "strikeDb": -15.51,
    "peakDb": -13.06
@@ -313,6 +357,7 @@
   "Codex-Gong-R11-Rain-Chain-A": {
    "crc": "9ca92211",
    "loudness": -21.1,
+   "ringHz": 352,
    "momentaryLUFS": -21.33,
    "strikeDb": -20.75,
    "peakDb": -13.84
@@ -320,6 +365,7 @@
   "Codex-Gong-R11-Rain-Chain-B": {
    "crc": "80a5f921",
    "loudness": -21.23,
+   "ringHz": 352,
    "momentaryLUFS": -21.8,
    "strikeDb": -20.38,
    "peakDb": -13.94
@@ -327,6 +373,7 @@
   "Codex-Gong-R12-River-Stone-A": {
    "crc": "49834edb",
    "loudness": -21.83,
+   "ringHz": 281,
    "momentaryLUFS": -21.57,
    "strikeDb": -22.21,
    "peakDb": -13.08
@@ -334,6 +381,7 @@
   "Codex-Gong-R12-River-Stone-B": {
    "crc": "c9a7cf3e",
    "loudness": -21.46,
+   "ringHz": 281,
    "momentaryLUFS": -21.12,
    "strikeDb": -21.98,
    "peakDb": -13.35
@@ -341,6 +389,7 @@
   "Codex-Gong-T01-River-Bronze-A": {
    "crc": "5b592bfa",
    "loudness": -20.75,
+   "ringHz": 492,
    "momentaryLUFS": -20.45,
    "strikeDb": -21.22,
    "peakDb": -13.09
@@ -348,6 +397,7 @@
   "Codex-Gong-T01-River-Bronze-B": {
    "crc": "23c2662e",
    "loudness": -21.3,
+   "ringHz": 445,
    "momentaryLUFS": -20.9,
    "strikeDb": -21.89,
    "peakDb": -13.1
@@ -355,6 +405,7 @@
   "Opus-Gong-V01-Paired-Bamboo-A": {
    "crc": "232fc0f7",
    "loudness": -21.05,
+   "ringHz": 398,
    "momentaryLUFS": -21.48,
    "strikeDb": -20.39,
    "peakDb": -15.79
@@ -362,6 +413,7 @@
   "Opus-Gong-V01-Paired-Bamboo-B": {
    "crc": "82412389",
    "loudness": -21.84,
+   "ringHz": 398,
    "momentaryLUFS": -22.12,
    "strikeDb": -21.41,
    "peakDb": -16.88
@@ -369,6 +421,7 @@
   "Codex-Gong-T02-Palm-Print-A": {
    "crc": "e123caba",
    "loudness": -21.45,
+   "ringHz": 234,
    "momentaryLUFS": -20.07,
    "strikeDb": -23.53,
    "peakDb": -13.1
@@ -376,6 +429,7 @@
   "Codex-Gong-T02-Palm-Print-B": {
    "crc": "692b2887",
    "loudness": -21.42,
+   "ringHz": 234,
    "momentaryLUFS": -20.42,
    "strikeDb": -22.91,
    "peakDb": -13.11
@@ -383,6 +437,7 @@
   "Opus-Gong-V02-Persimmon-A": {
    "crc": "294c4ade",
    "loudness": -21.1,
+   "ringHz": 281,
    "momentaryLUFS": -20.86,
    "strikeDb": -21.45,
    "peakDb": -13.09
@@ -390,6 +445,7 @@
   "Opus-Gong-V02-Persimmon-B": {
    "crc": "08d57d2e",
    "loudness": -21.54,
+   "ringHz": 281,
    "momentaryLUFS": -21.38,
    "strikeDb": -21.78,
    "peakDb": -13.1
@@ -397,6 +453,7 @@
   "Codex-Gong-T03-Honeycomb-A": {
    "crc": "06ba0f8e",
    "loudness": -21.68,
+   "ringHz": 305,
    "momentaryLUFS": -21.47,
    "strikeDb": -21.99,
    "peakDb": -15.37
@@ -404,6 +461,7 @@
   "Codex-Gong-T03-Honeycomb-B": {
    "crc": "6167964e",
    "loudness": -21.66,
+   "ringHz": 305,
    "momentaryLUFS": -21.67,
    "strikeDb": -21.66,
    "peakDb": -14.5
@@ -411,6 +469,7 @@
   "Opus-Gong-V03-Monsoon-A": {
    "crc": "3a4698d4",
    "loudness": -20.56,
+   "ringHz": 305,
    "momentaryLUFS": -21.1,
    "strikeDb": -19.74,
    "peakDb": -12.76
@@ -418,6 +477,7 @@
   "Opus-Gong-V03-Monsoon-B": {
    "crc": "556a0af5",
    "loudness": -20.85,
+   "ringHz": 305,
    "momentaryLUFS": -21.59,
    "strikeDb": -19.75,
    "peakDb": -12.97
@@ -425,6 +485,7 @@
   "Codex-Gong-T04-Camphor-A": {
    "crc": "5adeb23a",
    "loudness": -22.6,
+   "ringHz": 445,
    "momentaryLUFS": -24.37,
    "strikeDb": -19.95,
    "peakDb": -12.95
@@ -432,6 +493,7 @@
   "Codex-Gong-T04-Camphor-B": {
    "crc": "7e491cba",
    "loudness": -23.49,
+   "ringHz": 445,
    "momentaryLUFS": -25.43,
    "strikeDb": -20.58,
    "peakDb": -13.01
@@ -439,6 +501,7 @@
   "Opus-Gong-V04-Skin-and-Bronze-A": {
    "crc": "41a8f59f",
    "loudness": -21.27,
+   "ringHz": 469,
    "momentaryLUFS": -21.36,
    "strikeDb": -21.15,
    "peakDb": -14.67
@@ -446,6 +509,7 @@
   "Opus-Gong-V04-Skin-and-Bronze-B": {
    "crc": "1aeb7ac1",
    "loudness": -21.83,
+   "ringHz": 469,
    "momentaryLUFS": -21.88,
    "strikeDb": -21.75,
    "peakDb": -15.21
@@ -453,6 +517,7 @@
   "Codex-Gong-T05-Kiln-Smoke-A": {
    "crc": "7559d3b7",
    "loudness": -21.04,
+   "ringHz": 422,
    "momentaryLUFS": -20.79,
    "strikeDb": -21.43,
    "peakDb": -12.99
@@ -460,6 +525,7 @@
   "Codex-Gong-T05-Kiln-Smoke-B": {
    "crc": "48d2513d",
    "loudness": -20.98,
+   "ringHz": 422,
    "momentaryLUFS": -20.74,
    "strikeDb": -21.33,
    "peakDb": -13.89
@@ -467,6 +533,7 @@
   "Opus-Gong-V05-Mangrove-A": {
    "crc": "ca4e2d42",
    "loudness": -22.18,
+   "ringHz": 328,
    "momentaryLUFS": -21.39,
    "strikeDb": -23.36,
    "peakDb": -12.63
@@ -474,6 +541,7 @@
   "Opus-Gong-V05-Mangrove-B": {
    "crc": "5492e528",
    "loudness": -22.17,
+   "ringHz": 352,
    "momentaryLUFS": -21.56,
    "strikeDb": -23.08,
    "peakDb": -12.84
@@ -481,6 +549,7 @@
   "Codex-Gong-T06-Night-Ferry-A": {
    "crc": "9c7d1bf2",
    "loudness": -20.25,
+   "ringHz": 562,
    "momentaryLUFS": -21.55,
    "strikeDb": -18.3,
    "peakDb": -14.82
@@ -488,6 +557,7 @@
   "Codex-Gong-T06-Night-Ferry-B": {
    "crc": "c084edb9",
    "loudness": -20.75,
+   "ringHz": 562,
    "momentaryLUFS": -22.26,
    "strikeDb": -18.49,
    "peakDb": -14.68
@@ -495,6 +565,7 @@
   "Opus-Gong-V06-Open-Palm-A": {
    "crc": "db029094",
    "loudness": -22.67,
+   "ringHz": 305,
    "momentaryLUFS": -22.38,
    "strikeDb": -23.1,
    "peakDb": -13.06
@@ -502,6 +573,7 @@
   "Opus-Gong-V06-Open-Palm-B": {
    "crc": "b0e95c65",
    "loudness": -22.39,
+   "ringHz": 305,
    "momentaryLUFS": -22.06,
    "strikeDb": -22.88,
    "peakDb": -13.09
@@ -509,6 +581,7 @@
   "Codex-01-Under-the-Bell-A": {
    "crc": "b0e2153b",
    "loudness": -21.79,
+   "ringHz": 211,
    "momentaryLUFS": -18.07,
    "strikeDb": -27.36,
    "peakDb": -12.1
@@ -516,6 +589,7 @@
   "Codex-01-Under-the-Bell-B": {
    "crc": "4ea4a4f4",
    "loudness": -22.63,
+   "ringHz": 117,
    "momentaryLUFS": -18.16,
    "strikeDb": -29.33,
    "peakDb": -13.59
@@ -523,6 +597,7 @@
   "Opus-01-Bell-Across-the-Valley-A": {
    "crc": "b112e11d",
    "loudness": -21.56,
+   "ringHz": 422,
    "momentaryLUFS": -21.52,
    "strikeDb": -21.63,
    "peakDb": -15.99
@@ -530,6 +605,7 @@
   "Opus-01-Bell-Across-the-Valley-B": {
    "crc": "341aa4c3",
    "loudness": -21.98,
+   "ringHz": 422,
    "momentaryLUFS": -21.89,
    "strikeDb": -22.13,
    "peakDb": -15.2
@@ -537,6 +613,7 @@
   "Codex-02-Ember-A": {
    "crc": "703909b3",
    "loudness": -22.02,
+   "ringHz": 188,
    "momentaryLUFS": -17.78,
    "strikeDb": -28.39,
    "peakDb": -11.92
@@ -544,6 +621,7 @@
   "Codex-02-Ember-B": {
    "crc": "0117b3bf",
    "loudness": -22.74,
+   "ringHz": 117,
    "momentaryLUFS": -17.9,
    "strikeDb": -30.0,
    "peakDb": -12.63
@@ -551,6 +629,7 @@
   "Opus-02-Hearth-of-Bronze-A": {
    "crc": "1637179c",
    "loudness": -21.74,
+   "ringHz": 94,
    "momentaryLUFS": -16.37,
    "strikeDb": -29.79,
    "peakDb": -10.33
@@ -558,6 +637,7 @@
   "Opus-02-Hearth-of-Bronze-B": {
    "crc": "a89c6e70",
    "loudness": -22.85,
+   "ringHz": 94,
    "momentaryLUFS": -16.51,
    "strikeDb": -32.36,
    "peakDb": -10.71
@@ -565,6 +645,7 @@
   "Codex-03-Granite-A": {
    "crc": "aa500427",
    "loudness": -20.9,
+   "ringHz": 188,
    "momentaryLUFS": -19.79,
    "strikeDb": -22.55,
    "peakDb": -14.54
@@ -572,6 +653,7 @@
   "Codex-03-Granite-B": {
    "crc": "90ca78be",
    "loudness": -22.33,
+   "ringHz": 188,
    "momentaryLUFS": -20.17,
    "strikeDb": -25.58,
    "peakDb": -15.11
@@ -579,6 +661,7 @@
   "Opus-03-Black-Lacquer-Bowl-A": {
    "crc": "737c25a7",
    "loudness": -22.32,
+   "ringHz": 258,
    "momentaryLUFS": -20.35,
    "strikeDb": -25.28,
    "peakDb": -14.82
@@ -586,6 +669,7 @@
   "Opus-03-Black-Lacquer-Bowl-B": {
    "crc": "fb6115b8",
    "loudness": -22.66,
+   "ringHz": 258,
    "momentaryLUFS": -21.09,
    "strikeDb": -25.03,
    "peakDb": -14.26
@@ -593,6 +677,7 @@
   "Codex-04-Black-Sun-A": {
    "crc": "e6a2cf75",
    "loudness": -22.06,
+   "ringHz": 94,
    "momentaryLUFS": -15.66,
    "strikeDb": -31.67,
    "peakDb": -6.87
@@ -600,6 +685,7 @@
   "Codex-04-Black-Sun-B": {
    "crc": "87ca283b",
    "loudness": -24.15,
+   "ringHz": 94,
    "momentaryLUFS": -17.0,
    "strikeDb": -34.86,
    "peakDb": -7.3
@@ -607,6 +693,7 @@
   "Opus-04-Slow-Eclipse-A": {
    "crc": "2429dcaf",
    "loudness": -21.55,
+   "ringHz": 94,
    "momentaryLUFS": -15.77,
    "strikeDb": -30.22,
    "peakDb": -7.55
@@ -614,6 +701,7 @@
   "Opus-04-Slow-Eclipse-B": {
    "crc": "01b6f92c",
    "loudness": -23.3,
+   "ringHz": 70,
    "momentaryLUFS": -16.71,
    "strikeDb": -33.18,
    "peakDb": -6.41
@@ -621,6 +709,7 @@
   "Codex-05-Still-Water-A": {
    "crc": "87bfebf5",
    "loudness": -23.04,
+   "ringHz": 188,
    "momentaryLUFS": -19.32,
    "strikeDb": -28.62,
    "peakDb": -17.67
@@ -628,6 +717,7 @@
   "Codex-05-Still-Water-B": {
    "crc": "c5dfa082",
    "loudness": -23.21,
+   "ringHz": 188,
    "momentaryLUFS": -19.94,
    "strikeDb": -28.13,
    "peakDb": -17.4
@@ -635,6 +725,7 @@
   "Opus-05-Sinking-Moon-A": {
    "crc": "4572a834",
    "loudness": -21.09,
+   "ringHz": 305,
    "momentaryLUFS": -19.57,
    "strikeDb": -23.38,
    "peakDb": -13.86
@@ -642,6 +733,7 @@
   "Opus-05-Sinking-Moon-B": {
    "crc": "8278e5f2",
    "loudness": -22.1,
+   "ringHz": 234,
    "momentaryLUFS": -19.71,
    "strikeDb": -25.69,
    "peakDb": -12.97
@@ -649,6 +741,7 @@
   "Codex-06-Mulberry-A": {
    "crc": "a199ebc4",
    "loudness": -19.05,
+   "ringHz": 188,
    "momentaryLUFS": -17.06,
    "strikeDb": -22.04,
    "peakDb": -7.22
@@ -656,6 +749,7 @@
   "Codex-06-Mulberry-B": {
    "crc": "3501b1e3",
    "loudness": -20.65,
+   "ringHz": 164,
    "momentaryLUFS": -18.02,
    "strikeDb": -24.6,
    "peakDb": -7.09
@@ -663,6 +757,7 @@
   "Opus-06-Butter-Lamp-A": {
    "crc": "2c6417a2",
    "loudness": -22.76,
+   "ringHz": 234,
    "momentaryLUFS": -20.44,
    "strikeDb": -26.23,
    "peakDb": -17.45
@@ -670,6 +765,7 @@
   "Opus-06-Butter-Lamp-B": {
    "crc": "054c76f2",
    "loudness": -22.84,
+   "ringHz": 234,
    "momentaryLUFS": -21.01,
    "strikeDb": -25.6,
    "peakDb": -14.55
@@ -677,6 +773,7 @@
   "Codex-07-Orbit-A": {
    "crc": "25b6db22",
    "loudness": -21.7,
+   "ringHz": 234,
    "momentaryLUFS": -19.58,
    "strikeDb": -24.87,
    "peakDb": -12.37
@@ -684,6 +781,7 @@
   "Codex-07-Orbit-B": {
    "crc": "75b12037",
    "loudness": -22.3,
+   "ringHz": 164,
    "momentaryLUFS": -19.78,
    "strikeDb": -26.1,
    "peakDb": -13.46
@@ -691,6 +789,7 @@
   "Opus-07-Thumb-on-Steel-A": {
    "crc": "a9b29dd1",
    "loudness": -20.96,
+   "ringHz": 258,
    "momentaryLUFS": -18.26,
    "strikeDb": -25.0,
    "peakDb": -13.45
@@ -698,6 +797,7 @@
   "Opus-07-Thumb-on-Steel-B": {
    "crc": "0af15283",
    "loudness": -21.66,
+   "ringHz": 258,
    "momentaryLUFS": -18.83,
    "strikeDb": -25.91,
    "peakDb": -10.11
@@ -705,6 +805,7 @@
   "Codex-08-Night-Tide-A": {
    "crc": "bdada976",
    "loudness": -20.51,
+   "ringHz": 305,
    "momentaryLUFS": -16.88,
    "strikeDb": -25.95,
    "peakDb": -8.81
@@ -712,6 +813,7 @@
   "Codex-08-Night-Tide-B": {
    "crc": "3aa9bb1a",
    "loudness": -23.28,
+   "ringHz": 70,
    "momentaryLUFS": -16.36,
    "strikeDb": -33.67,
    "peakDb": -10.88
@@ -719,6 +821,7 @@
   "Opus-08-Breath-on-Brass-A": {
    "crc": "39923c69",
    "loudness": -21.34,
+   "ringHz": 422,
    "momentaryLUFS": -20.95,
    "strikeDb": -21.92,
    "peakDb": -10.74
@@ -726,6 +829,7 @@
   "Opus-08-Breath-on-Brass-B": {
    "crc": "40dd786b",
    "loudness": -21.82,
+   "ringHz": 352,
    "momentaryLUFS": -21.11,
    "strikeDb": -22.88,
    "peakDb": -11.78
@@ -733,6 +837,7 @@
   "Codex-09-Vesper-A": {
    "crc": "8484798e",
    "loudness": -20.29,
+   "ringHz": 375,
    "momentaryLUFS": -21.6,
    "strikeDb": -18.34,
    "peakDb": -13.9
@@ -740,6 +845,7 @@
   "Codex-09-Vesper-B": {
    "crc": "fda55909",
    "loudness": -20.78,
+   "ringHz": 375,
    "momentaryLUFS": -22.23,
    "strikeDb": -18.6,
    "peakDb": -14.83
@@ -747,6 +853,7 @@
   "Opus-09-Turning-Prayer-A": {
    "crc": "4ba32238",
    "loudness": -22.55,
+   "ringHz": 492,
    "momentaryLUFS": -22.23,
    "strikeDb": -23.03,
    "peakDb": -18.78
@@ -754,6 +861,7 @@
   "Opus-09-Turning-Prayer-B": {
    "crc": "ae05ee1f",
    "loudness": -21.28,
+   "ringHz": 492,
    "momentaryLUFS": -20.68,
    "strikeDb": -22.19,
    "peakDb": -11.86
@@ -761,6 +869,7 @@
   "Codex-10-Blue-Hour-A": {
    "crc": "e23187e1",
    "loudness": -23.31,
+   "ringHz": 188,
    "momentaryLUFS": -19.6,
    "strikeDb": -28.86,
    "peakDb": -16.81
@@ -768,6 +877,7 @@
   "Codex-10-Blue-Hour-B": {
    "crc": "5b86aeff",
    "loudness": -23.87,
+   "ringHz": 188,
    "momentaryLUFS": -20.22,
    "strikeDb": -29.34,
    "peakDb": -17.9
@@ -775,6 +885,7 @@
   "Opus-10-Clear-Quartz-A": {
    "crc": "25e7a18f",
    "loudness": -23.32,
+   "ringHz": 258,
    "momentaryLUFS": -20.66,
    "strikeDb": -27.3,
    "peakDb": -18.87
@@ -782,6 +893,7 @@
   "Opus-10-Clear-Quartz-B": {
    "crc": "53ab9160",
    "loudness": -23.84,
+   "ringHz": 258,
    "momentaryLUFS": -21.2,
    "strikeDb": -27.8,
    "peakDb": -18.38
@@ -789,6 +901,7 @@
   "Codex-New-01-Cedar-Hall-A": {
    "crc": "48b9e49e",
    "loudness": -19.26,
+   "ringHz": 398,
    "momentaryLUFS": -21.62,
    "strikeDb": -15.71,
    "peakDb": -13.38
@@ -796,6 +909,7 @@
   "Codex-New-01-Cedar-Hall-B": {
    "crc": "264a0969",
    "loudness": -19.8,
+   "ringHz": 398,
    "momentaryLUFS": -22.24,
    "strikeDb": -16.15,
    "peakDb": -13.9
@@ -803,6 +917,7 @@
   "Codex-New-02-Old-Bronze-A": {
    "crc": "1fa0a133",
    "loudness": -21.27,
+   "ringHz": 516,
    "momentaryLUFS": -22.21,
    "strikeDb": -19.86,
    "peakDb": -14.91
@@ -810,6 +925,7 @@
   "Codex-New-02-Old-Bronze-B": {
    "crc": "bdd0f88a",
    "loudness": -24.31,
+   "ringHz": 516,
    "momentaryLUFS": -25.35,
    "strikeDb": -22.75,
    "peakDb": -13.07
@@ -817,6 +933,7 @@
   "Codex-New-03-Sandalwood-A": {
    "crc": "78304986",
    "loudness": -23.25,
+   "ringHz": 914,
    "momentaryLUFS": -25.86,
    "strikeDb": -19.33,
    "peakDb": -13.01
@@ -824,6 +941,7 @@
   "Codex-New-03-Sandalwood-B": {
    "crc": "f8a56491",
    "loudness": -24.45,
+   "ringHz": 914,
    "momentaryLUFS": -27.24,
    "strikeDb": -20.26,
    "peakDb": -13.05
@@ -831,6 +949,7 @@
   "Codex-New-04-Pilgrim-A": {
    "crc": "7d2779e6",
    "loudness": -20.56,
+   "ringHz": 820,
    "momentaryLUFS": -22.24,
    "strikeDb": -18.05,
    "peakDb": -13.72
@@ -838,6 +957,7 @@
   "Codex-New-04-Pilgrim-B": {
    "crc": "7ad98224",
    "loudness": -21.21,
+   "ringHz": 820,
    "momentaryLUFS": -22.85,
    "strikeDb": -18.74,
    "peakDb": -13.97
@@ -845,6 +965,7 @@
   "Codex-New-05-Copper-Rain-A": {
    "crc": "0ae77a86",
    "loudness": -20.76,
+   "ringHz": 422,
    "momentaryLUFS": -21.96,
    "strikeDb": -18.97,
    "peakDb": -13.1
@@ -852,6 +973,7 @@
   "Codex-New-05-Copper-Rain-B": {
    "crc": "21c0a9b8",
    "loudness": -21.26,
+   "ringHz": 422,
    "momentaryLUFS": -22.56,
    "strikeDb": -19.3,
    "peakDb": -13.1
@@ -859,6 +981,7 @@
   "Codex-New-06-Tea-House-A": {
    "crc": "806e4d5a",
    "loudness": -21.14,
+   "ringHz": 422,
    "momentaryLUFS": -22.02,
    "strikeDb": -19.84,
    "peakDb": -14.52
@@ -866,6 +989,7 @@
   "Codex-New-06-Tea-House-B": {
    "crc": "cfc38b98",
    "loudness": -21.58,
+   "ringHz": 422,
    "momentaryLUFS": -22.62,
    "strikeDb": -20.02,
    "peakDb": -14.76
@@ -873,6 +997,7 @@
   "Codex-New-07-Red-Clay-A": {
    "crc": "4b2c2b55",
    "loudness": -22.13,
+   "ringHz": 305,
    "momentaryLUFS": -23.09,
    "strikeDb": -20.71,
    "peakDb": -13.08
@@ -880,6 +1005,7 @@
   "Codex-New-07-Red-Clay-B": {
    "crc": "071038aa",
    "loudness": -22.5,
+   "ringHz": 305,
    "momentaryLUFS": -23.23,
    "strikeDb": -21.41,
    "peakDb": -13.08
@@ -887,6 +1013,7 @@
   "Codex-New-08-Silk-Road-A": {
    "crc": "43d0ebc1",
    "loudness": -23.3,
+   "ringHz": 305,
    "momentaryLUFS": -24.27,
    "strikeDb": -21.84,
    "peakDb": -13.01
@@ -894,6 +1021,7 @@
   "Codex-New-08-Silk-Road-B": {
    "crc": "79477260",
    "loudness": -23.8,
+   "ringHz": 469,
    "momentaryLUFS": -24.6,
    "strikeDb": -22.6,
    "peakDb": -13.03
@@ -901,6 +1029,7 @@
   "Codex-New-09-Dawn-Offering-A": {
    "crc": "788987e6",
    "loudness": -22.74,
+   "ringHz": 258,
    "momentaryLUFS": -24.4,
    "strikeDb": -20.24,
    "peakDb": -13.02
@@ -908,6 +1037,7 @@
   "Codex-New-09-Dawn-Offering-B": {
    "crc": "77312df2",
    "loudness": -22.9,
+   "ringHz": 234,
    "momentaryLUFS": -24.48,
    "strikeDb": -20.52,
    "peakDb": -13.0
@@ -915,6 +1045,7 @@
   "Codex-New-10-Cloister-A": {
    "crc": "ac09b79a",
    "loudness": -20.05,
+   "ringHz": 1102,
    "momentaryLUFS": -23.51,
    "strikeDb": -14.87,
    "peakDb": -13.04
@@ -922,6 +1053,7 @@
   "Codex-New-10-Cloister-B": {
    "crc": "4a0488c0",
    "loudness": -20.23,
+   "ringHz": 1078,
    "momentaryLUFS": -23.86,
    "strikeDb": -14.78,
    "peakDb": -13.05
@@ -929,6 +1061,7 @@
   "Codex-New-11-Moss-Garden-A": {
    "crc": "8e5fc673",
    "loudness": -21.71,
+   "ringHz": 352,
    "momentaryLUFS": -21.89,
    "strikeDb": -21.44,
    "peakDb": -13.09
@@ -936,6 +1069,7 @@
   "Codex-New-11-Moss-Garden-B": {
    "crc": "22b0787d",
    "loudness": -22.58,
+   "ringHz": 352,
    "momentaryLUFS": -21.97,
    "strikeDb": -23.49,
    "peakDb": -14.65
@@ -943,6 +1077,7 @@
   "Codex-New-12-Lampblack-A": {
    "crc": "3061e2c7",
    "loudness": -22.49,
+   "ringHz": 281,
    "momentaryLUFS": -22.96,
    "strikeDb": -21.77,
    "peakDb": -13.04
@@ -950,6 +1085,7 @@
   "Codex-New-12-Lampblack-B": {
    "crc": "fd278045",
    "loudness": -22.62,
+   "ringHz": 281,
    "momentaryLUFS": -23.12,
    "strikeDb": -21.86,
    "peakDb": -13.06
