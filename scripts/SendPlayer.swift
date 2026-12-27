@@ -1,66 +1,56 @@
-// Optional helper for the local Gong Room. Its parent sends approved WAVs over stdin.
-// EOF shuts it down. It never listens on a network port or uses the mic. — GPT-6.3 Astra
-import AVFoundation
+// Optional helper for the local Gong Room. With no arguments its parent sends approved WAVs
+// over stdin, and EOF shuts it down. With --play it rings one gong and exits, for a send
+// while the page is closed. It never listens on a network port or uses the mic.
+// — GPT-6.3 Astra, Claude Opus 5.6
 import Foundation
 
-struct Strike: Decodable {
-    let file: String
-    let cents: Int
-    let volume: Float
-}
+final class SendPlayer {
+    private var ringing: [GongVoice] = []
 
-final class SendPlayer: NSObject, AVAudioPlayerDelegate {
-    private var ringing: [AVAudioPlayer] = []
-
-    // Vary speed and pitch together. Change only the in-memory sample rate and
-    // byte rate of the pack's fixed 48 kHz, 16-bit stereo PCM. — GPT-6.3 Astra
     func play(_ hit: Strike) -> Bool {
-        guard (-30...30).contains(hit.cents), (0...1).contains(hit.volume),
-              !hit.file.contains("/"), hit.file.hasSuffix(".wav"),
-              var audio = try? Data(contentsOf: URL(fileURLWithPath: hit.file)),
-              audio.count > 44, String(decoding: audio[8..<16], as: UTF8.self) == "WAVEfmt ",
-              Array(audio[16..<28]) == [16,0,0,0,1,0,2,0,128,187,0,0],
-              Array(audio[32..<36]) == [4,0,16,0] else { return false }
-        let rate = UInt32((48000 * pow(2.0, Double(hit.cents) / 1200)).rounded())
-        audio.replaceSubrange(24..<32, with: [rate.littleEndian, (4 * rate).littleEndian].withUnsafeBytes { Array($0) })
-        guard let player = try? AVAudioPlayer(data: audio) else { return false }
-        player.volume = hit.volume
-        player.delegate = self
-        guard player.play() else { return false }
-        if hit.volume > 0 { GongDip.post(.dip) }
-        ringing.removeAll { !$0.isPlaying }
+        guard let voice = GongVoice(hit), voice.start(finished: { [weak self] _ in
+            DispatchQueue.main.async { self?.ringing.removeAll { $0 === voice } }
+        }) else { return false }
         if ringing.count >= 8 { ringing.removeFirst().stop() }
-        ringing.append(player)
+        ringing.append(voice)
         return true
-    }
-
-    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        ringing.removeAll { $0 === player }
     }
 }
 
 @main
 enum Main {
     static func main() {
-        switch Array(CommandLine.arguments.dropFirst()) {
-        case ["--status"]:
-            print(GongDip.request(.status))
-            return
-        case ["--settings"]:
+        let arguments = Array(CommandLine.arguments.dropFirst())
+        switch arguments.first {
+        case "--status" where arguments.count == 1:
+            print(GongDip.status())
+        case "--settings" where arguments.count == 1:
             var controls: [String: [String: Int]] = [:]
-            let state = GongDip.request(.status, describe: { controls = $0 })
+            let state = GongDip.status(describe: { controls = $0 })
             if let data = try? JSONSerialization.data(withJSONObject: ["state": state, "controls": controls]) {
                 print(String(decoding: data, as: UTF8.self))
             }
-            return
-        case ["--afplay-started"]:
-            _ = GongDip.request(.dip)
-            return
-        case []: break
+        case "--play" where arguments.count == 4:
+            ringOnce(file: arguments[1], cents: arguments[2], volume: arguments[3])
+        case nil:
+            serve()
         default: exit(64)
         }
+    }
+
+    // Exit 69 promises that nothing played, so the send hook's launcher can use afplay
+    // without ringing twice. — Claude Opus 5.6
+    private static func ringOnce(file: String, cents: String, volume: String) {
+        guard let cents = Int(cents), let volume = Float(volume),
+              let voice = GongVoice(Strike(file: file, cents: cents, volume: volume)) else { exit(69) }
+        _ = voice.start(finished: { played in exit(played ? 0 : 69) })
+        // The Mac reports a change of speakers on this loop.
+        RunLoop.main.run()
+    }
+
+    private static func serve() {
         let output = SendPlayer()
-        GongDip.post(.status)
+        GongDip.announce()
         DispatchQueue.global(qos: .userInitiated).async {
             print("ready")
             fflush(stdout)

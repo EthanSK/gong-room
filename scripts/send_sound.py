@@ -84,47 +84,48 @@ def play_random(started: float, message_id: str) -> None:
         launch_ms = round((time.monotonic() - started) * 1000)
         # Reuse the local player if the picker is running. Never double a
         # gong when the player accepted it but the reply got lost. — GPT-6.3 Astra
-        status = "unavailable"
-        if audio == AUDIO and (audio / ".player.sock").is_socket():
-            sys.path.insert(0, str(Path(__file__).resolve().parent))
+        status, player, client = "unavailable", "warm", None
+        fast_player = local_player() if audio == AUDIO else None
+        if fast_player:
             try:
-                import fast_player
-                status = fast_player.request(audio, path, cents, volume)
-            except (ImportError, OSError):
+                if (audio / ".player.sock").is_socket():
+                    status = fast_player.request(audio, path, cents, volume)
+                if status == "unavailable":
+                    client = fast_player.installed_player(audio)
+            except OSError:
                 pass
-            finally:
-                sys.path.pop(0)
-        player = "warm"
+        # The player that makes the sound asks for its own dip, at its first audible
+        # sample. This hook never does, because a launch isn't a sound. — Claude Opus 5.6
         if status == "unavailable":
-            subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+            player = "cold" if client else "afplay"
+            if client:
+                command = ["/bin/sh", "-c", COLD, "gong-room", str(client), path.name, str(cents), str(volume),
+                           *command]
+            subprocess.Popen(command, cwd=audio, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                              stderr=subprocess.DEVNULL, close_fds=True, start_new_session=True)
-            status, player = "started", "afplay"
+            status = "started"
         append_record(log, status, started, message_id, player=player, launch_ms=launch_ms,
                       gong=gong["id"], strike=strike, cents=cents)
-    # The warm player notifies the host itself on AVAudioPlayer.play(). For
-    # afplay, a successful launch is the only signal available to the hook.
-    if player == "afplay" and audio == AUDIO and volume > 0:
-        dip_after_launch(audio)
 
 
-def dip_after_launch(audio: Path) -> None:
-    """Optional signed client. A missing host or helper never changes the send result."""
+# Exit 69 means the player couldn't start, 64 is an older build and 126/127
+# mean launch failed. Never retry a crash, abort or kill. Audio may already
+# have started, and “double playing” is worse than skipping the fallback.
+# — Claude Opus 5.6, GPT-6.3 Astra
+COLD = """"$1" --play "$2" "$3" "$4"
+case $? in 64|69|126|127) shift 4; exec "$@";; esac"""
+
+
+def local_player():
+    """The optional player's module sits beside the real file, not the hook's link. — Claude Opus 5.6"""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     try:
-        if not (Path.home() / "Library/Application Support/LumaBeat/playback.sock").is_socket():
-            return
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        try:
-            from fast_player import installed_player
-            client = installed_player(audio)
-        finally:
-            sys.path.pop(0)
-        if client is None:
-            return
-        subprocess.Popen([str(client), "--afplay-started"], stdin=subprocess.DEVNULL,
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True,
-                         start_new_session=True)
-    except (ImportError, OSError, subprocess.SubprocessError):
-        pass
+        import fast_player
+        return fast_player
+    except ImportError:
+        return None
+    finally:
+        sys.path.pop(0)
 
 
 def audio_directory(bank: Path) -> Path:

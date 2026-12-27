@@ -68,7 +68,7 @@ Each strike gets one steady gain, so nothing is squashed and long tails fade as 
 
 ### Hear it sooner
 
-This builds a small player that starts each gong faster while your page is running.
+This builds a local player for sends, whether the page is open or closed. It uses the output time of the first audible sample in each gong to ask Soundpost to lower Spotify. If the player is unavailable, the Mac can still play the gong without lowering Spotify.
 
 ```sh
 python3 ~/.codex/skills/gong-room/scripts/enable_fast.py
@@ -76,11 +76,11 @@ python3 ~/.codex/skills/gong-room/scripts/enable_fast.py
 
 ### Lower Spotify on send
 
-[Soundpost](https://ethansk.github.io/soundpost/) can lower Spotify briefly when a send gong plays. In Soundpost, turn on **Allow app connections**. In Gong Room, choose **Lower Spotify on send → Check again**. Allow **SendPlayer → Lower Spotify briefly** in Soundpost, then check again. Your Spotify volume slider stays where you put it. Previews leave your music alone.
+[Soundpost](https://ethansk.github.io/soundpost/) can lower Spotify briefly when a send gong plays. In Soundpost, turn on **Allow app connections**. In Gong Room, choose **Lower Spotify on send → Check again**. Allow **Gong Room → Lower Spotify briefly** in Soundpost, then check again. Your Spotify volume slider stays where you put it. Previews leave your music alone.
 
 1. Run the player setup above. Run it again if you built the player before this feature was added.
-2. Open **Lower Spotify on send** in [your local Gong Room](http://127.0.0.1:49968/Gong-Room.html). Allow the player in the app handling audio. A local build can appear as **SendPlayer**. If you rebuild it, you may need to allow it again.
-3. Click **Check again**. Choose how far Spotify drops, how fast it fades down, how long it stays down and how fast it comes back. **Reset** uses the audio app’s defaults.
+2. Open **Lower Spotify on send** in [your local Gong Room](http://127.0.0.1:49968/Gong-Room.html). Allow the player in the app handling audio. Look for **Gong Room** in App Access. If you rebuild it, you may need to allow it again.
+3. Click **Check again**. Choose how far Spotify drops, how fast it fades down, how long it stays down and how fast it comes back. **Reset** uses the audio app’s defaults. If **Set in Soundpost** is on, adjust these controls in **App Access → Gong Room → Volume and timing**. Turn it off there to use the local page again.
 
 Gongs still play without either app. The player only asks for a brief dip. It never needs your microphone, Spotify credentials or a copy of the music.
 

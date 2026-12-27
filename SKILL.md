@@ -47,7 +47,7 @@ timeout = 7
 
 An existing install may use a different Python 3. Leave a working command alone.
 
-`enable_fast.py` is optional. It builds a small local player that starts each gong sooner while the page is running. Sends use the Mac's own `afplay` without it.
+`enable_fast.py` is optional. It builds a local player for sends with the page open or closed. Without it, sends use the Mac’s own `afplay` without asking to lower music. Never fall back after an ambiguous exit because the gong may already have played.
 
 ## Choose gongs
 
@@ -76,11 +76,11 @@ Check the last few statuses in `~/.codex/hooks/send-sound-history.jsonl` for acc
 
 ### Lower Spotify on send
 
-This optional control uses [Soundpost](https://ethansk.github.io/soundpost/), a standalone Mac menu bar app. Its version 1 connection also works with older hosts during migration. The service owns access, limits, defaults and recovery. The local player only asks for a dip after it starts a strike. It never changes the Spotify slider or asks for audio. Previews never send a dip.
+This optional control uses [Soundpost](https://ethansk.github.io/soundpost/), a standalone Mac menu bar app. Its version 1 connection also works with older hosts during migration. The service owns access, limits, defaults and recovery. The local player asks for a dip once, at the output time of its first audible sample. A process launch is too early. In App Access, it appears as Gong Room. It never changes the Spotify slider or asks for audio. Previews never send a dip.
 
 Run `~/.codex/hooks/send-gongs/SendPlayer --status` for a silent check. If missing or out of date, rebuild with `python3 scripts/enable_fast.py`. The default local signature identifies this exact build. Use `--identity` only with a configured signing identity. A rebuild can require fresh permission. Respect any existing denial. If the host is off or unavailable, sends still play. Don't change output devices, start Spotify or begin a call to test it.
 
-Under **Lower Spotify on send** on the local page, **Check again** reads the host's settings. **Reset** clears only the player's overrides. Keep the private `.dip.json` and `.match.json` beside the installed player when rebuilding the sound cache.
+Under **Lower Spotify on send** on the local page, **Check again** reads the host's settings. **Reset** clears only the player's overrides. When **Set in Soundpost** is on, its Volume and timing controls take over until switched off. Keep the private `.dip.json` and `.match.json` beside the installed player when rebuilding the sound cache.
 
 ## Add sounds
 

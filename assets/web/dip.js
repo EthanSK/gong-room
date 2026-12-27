@@ -6,8 +6,8 @@ function sendDip(panel) {
   const labels={db:'Lower by',attackMs:'Fade down',holdMs:'Hold',releaseMs:'Fade back'};
   const states={
     off:'Turn on Allow app connections in Soundpost.',
-    approval:'Allow SendPlayer to lower Spotify in Soundpost.',
-    denied:'SendPlayer doesn’t have permission to lower Spotify.',
+    approval:'Allow Gong Room to lower Spotify in Soundpost.',
+    denied:'Gong Room doesn’t have permission to lower Spotify.',
     missing:'Install the Gong Room send player to use this.',
     busy:'The audio service is busy. Try again shortly.',
     idle:'Ready for the next time Spotify plays.',
@@ -19,7 +19,7 @@ function sendDip(panel) {
     const field=document.createElement('label'), range=document.createElement('input');
     const amount=document.createElement('output');
     field.htmlFor=range.id='dip-'+key;
-    range.type='range'; range.min=spec.min; range.max=spec.max; range.value=spec.value;
+    range.disabled=spec.min===spec.max; range.type='range'; range.min=spec.min; range.max=spec.max; range.value=spec.value;
     amount.htmlFor.add(range.id);
     function show(){
       amount.textContent=range.value+(key==='db'?' dB':' ms');
@@ -42,11 +42,13 @@ function sendDip(panel) {
       if(ticket!==id)return;
       const active=panel.contains(document.activeElement)?document.activeElement.id:'';
       inputs.replaceChildren();
-      reset.hidden=!data.controls;
+      const managed=data.controls && Object.values(data.controls).every(spec=>spec.min===spec.max);
+      reset.hidden=!data.controls||managed;
       if(data.controls){
         for(const [key,label] of Object.entries(labels))add(key,label,data.controls[key]);
         if(active.startsWith('dip-'))document.getElementById(active)?.focus({preventScroll:true});
       }
+      if(managed){status.textContent='Change volume and timing in Soundpost → App Access → Gong Room.';return;}
       const message=states[data.state]||'Check the audio settings in Soundpost.';
       status.textContent=(save?(data.controls?'Saved. ':'Couldn’t save. '):'')+message;
     }).catch(()=>{

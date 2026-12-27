@@ -19,17 +19,25 @@ class TestDip(unittest.TestCase):
             main=root/'main.swift'
             main.write_text('''
 import Foundation
-let op = GongDip.Message(rawValue: CommandLine.arguments[1])!
+let path = CommandLine.arguments[2]
 let started = DispatchTime.now().uptimeNanoseconds
-let result = GongDip.request(op, at: CommandLine.arguments[2])
-print(result, DispatchTime.now().uptimeNanoseconds - started)
+var results: [String] = []
+if CommandLine.arguments[1] == "dip" {
+    let cue = GongDip.Cue(at: path)
+    // The second call proves that one gong can never ask twice.
+    results = [cue?.send(peak: 0.25) ?? "unavailable", cue?.send(peak: 0.5) ?? "unavailable"]
+} else {
+    results = [GongDip.status(at: path), "unavailable"]
+}
+print(results[0], results[1], DispatchTime.now().uptimeNanoseconds - started)
 ''')
             exe=root/'client'
             subprocess.run(['swiftc', str(main), str(Path(__file__).resolve().parents[1]/'GongDip.swift'),
                             '-o', str(exe)],check=True)
             def run(op, path):
-                state, ns=subprocess.check_output([str(exe), op, path],timeout=5,text=True,cwd=temp).split()
+                state, again, ns=subprocess.check_output([str(exe), op, path],timeout=5,text=True,cwd=temp).split()
                 self.assertLess(int(ns),400_000_000)
+                self.assertEqual(again,'unavailable')
                 return state
             self.assertEqual(run('status','nonexistent'), 'unavailable')
             self.assertEqual(run('dip','/'+('a'*130)), 'unavailable')
@@ -56,7 +64,7 @@ print(result, DispatchTime.now().uptimeNanoseconds - started)
                     def handle():
                         with server.accept()[0] as conn:
                             conn.settimeout(2)
-                            messages.append(json.loads(conn.recv(4096)))
+                            messages.extend(json.loads(line) for line in conn.recv(4096).splitlines())
                             if reply:
                                 conn.sendall(reply[:5])
                                 conn.sendall(reply[5:])
@@ -68,4 +76,5 @@ print(result, DispatchTime.now().uptimeNanoseconds - started)
                         self.assertEqual(run(op,address),expected)
                     finally:
                         thread.join(4)
-                    self.assertEqual(messages,[dict(v=1,op=op,**({'db':4,'holdMs':200} if index==5 else {}))])
+                    self.assertEqual(messages,[dict(v=1,op=op,**({'peak':.25} if op=='dip' else {}),
+                                                    **({'db':4,'holdMs':200} if index==5 else {}))])

@@ -55,7 +55,7 @@ def dip_settings(directory, change):
         if type(value) is int and spec['min'] <= value <= spec['max'] and value!=spec['default']:
             overrides[key]=value
         spec['value']=overrides.get(key,spec['default'])
-    if change:
+    if change and not all(spec['min']==spec['max'] for spec in fields.values()):
         level_match.private_file(record,json.dumps(overrides).encode())
     return {'state':status['state'],'controls':fields}
 

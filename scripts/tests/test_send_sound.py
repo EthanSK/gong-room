@@ -55,42 +55,42 @@ class SendSoundTests(unittest.TestCase):
             self.assertEqual([json.loads(x)["status"] for x in self.history.read_text().splitlines()],
                              ["started","unknown","started"])
 
-    def test_dip_only_after_a_successful_cold_launch(self):
-        with (patch.object(sound, "AUDIO", self.bank),
-              patch.object(Path, "is_socket", return_value=True),
-              patch("fast_player.request", side_effect=["started", "unknown", "unavailable", "unavailable"]),
-              patch.object(sound, "dip_after_launch") as client):
-            for _ in range(2):
+    def test_every_cold_send_is_one_launch_of_the_signed_player(self):
+        # One launch either way, so a send can't ring twice or start a dip by itself.
+        # — Claude Opus 5.6
+        client = self.bank / 'SendPlayer'
+        client.touch(mode=0o700)
+        self.bank.chmod(0o700)
+        with patch.object(sound, "AUDIO", self.bank):
+            self.message()
+            sound.play_for_submission(self.hook)
+            self.player.assert_called_once()
+            args = self.player.call_args.args[0]
+            entry = json.loads(self.history.read_text().splitlines()[-1])
+            self.assertEqual((entry["status"], entry["player"]), ("started", "cold"))
+            self.assertEqual(args[:5], ["/bin/sh", "-c", sound.COLD, "gong-room", str(client)])
+            self.assertEqual(args[5:8], [Path(args[-1]).name, str(entry["cents"]), "0.35"])
+            self.assertEqual(args[8:13], ["/usr/bin/afplay", "-v", "0.35", "-q", "1"])
+            self.assertEqual(self.player.call_args.kwargs["cwd"], self.bank)
+            self.assertTrue(self.player.call_args.kwargs["start_new_session"])
+            for change in (lambda: client.chmod(0o777), client.unlink):
+                change()
                 self.message()
                 sound.play_for_submission(self.hook)
-            client.assert_not_called()  # warm player owns its own signal
-            self.message()
-            sound.play_for_submission(self.hook)
-            client.assert_called_once_with(self.bank)
-            sound.play_for_submission(self.hook)
-            self.player.side_effect = OSError
-            self.message()
-            sound.play_for_submission(self.hook)
-            self.schedule.current_state.return_value.silences_completion_sound.return_value = True
-            self.message()
-            sound.play_for_submission(self.hook)
-            client.assert_called_once_with(self.bank)
+                self.assertEqual(self.player.call_args.args[0][0], "/usr/bin/afplay")
+                self.assertEqual(json.loads(self.history.read_text().splitlines()[-1])["player"], "afplay")
+            self.assertEqual(self.player.call_count, 3)
 
-    def test_cold_client_is_optional_and_detached(self):
-        client=self.bank/'SendPlayer'
-        with patch.object(Path,"is_socket",return_value=True):
-            sound.dip_after_launch(self.bank)
-            self.player.assert_not_called()
-            client.touch(mode=0o700)
-            self.bank.chmod(0o700)
-            sound.dip_after_launch(self.bank)
-            self.assertEqual(self.player.call_args.args[0],[str(client),"--afplay-started"])
-            self.assertTrue(self.player.call_args.kwargs["start_new_session"])
-            self.player.side_effect=OSError
-            sound.dip_after_launch(self.bank)
-            client.chmod(0o777)
-            sound.dip_after_launch(self.bank)
-            self.assertEqual(self.player.call_count,2)
+    def test_warm_player_is_never_joined_by_a_cold_one(self):
+        (self.bank / 'SendPlayer').touch(mode=0o700)
+        self.bank.chmod(0o700)
+        with (patch.object(sound, "AUDIO", self.bank),
+              patch.object(Path, "is_socket", return_value=True),
+              patch("fast_player.request", side_effect=["started", "unknown", "unavailable"])):
+            for expected in (0, 0, 1):
+                self.message()
+                sound.play_for_submission(self.hook)
+                self.assertEqual(self.player.call_count, expected)
 
     def test_accepted_desktop_message_and_followup(self):
         self.message()
@@ -295,6 +295,26 @@ class SendSoundTests(unittest.TestCase):
     def append(self, payload):
         with self.path.open("a") as stream:
             stream.write(json.dumps(dict(type="event_msg", payload=payload))+"\n")
+
+
+class ColdLauncherTests(unittest.TestCase):
+    """Run the real launcher with stand-ins for both players. Neither makes a sound. — Claude Opus 5.6"""
+    def test_afplay_takes_over_only_when_nothing_played(self):
+        for ending, falls_back in [("exit 0", False), ("exit 1", False), ("kill -TERM $$", False),
+                                   ("exit 134", False), ("exit 137", False), ("kill -KILL $$", False), ("exit 64", True),
+                                   ("exit 69", True), ("not executable", True), (None, True)]:
+            with self.subTest(ending), tempfile.TemporaryDirectory(prefix="a $HOME 'b") as folder:
+                log = Path(folder) / "log"
+                client = Path(folder) / "SendPlayer"
+                if ending:
+                    client.write_text('#!/bin/sh\nprintf "%s\\n" "$@" >> log\n' + ending + "\n")
+                    client.chmod(0o600 if ending == "not executable" else 0o700)
+                subprocess.run(["/bin/sh", "-c", sound.COLD, "gong-room", str(client), "one gong.wav", "-7", "0.35",
+                                "/bin/sh", "-c", 'printf "%s\\n" fallback "$1" >> log', "", "a 'path'.wav"],
+                               cwd=folder, stderr=subprocess.DEVNULL, timeout=10)
+                lines = log.read_text().splitlines()
+                tried = [] if ending in (None, "not executable") else ["--play", "one gong.wav", "-7", "0.35"]
+                self.assertEqual(lines, tried + (["fallback", "a 'path'.wav"] if falls_back else []))
 
 
 class HookEntryTests(unittest.TestCase):
