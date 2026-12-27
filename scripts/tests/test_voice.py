@@ -223,6 +223,14 @@ class VoiceTests(unittest.TestCase):
         self.assertAlmostEqual(gong['loudest'],.2,delta=.01)
         self.assertAlmostEqual(gong['seconds'],.4/2**(14/1200),delta=.02)
 
+    def test_full_volume_reaches_the_output_and_one_soundpost_dip(self):
+        [hit],accepted,host=self.ring(volume=1)
+        self.assertEqual(accepted,[True])
+        self.assertTrue(hit["finished"])
+        self.assertAlmostEqual(hit["loudest"],.5,delta=.01)
+        self.assertEqual(len(host.requests),1)
+        self.assertAlmostEqual(host.requests[0][1]["peak"],.5,delta=.01)
+
     def test_a_mono_headset_hears_both_sides(self):
         gong(self.root/'gong.wav',right=0)
         [gong_],_,host=self.ring('mono')

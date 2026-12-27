@@ -1,4 +1,4 @@
-"""Codex calls this asynchronous UserPromptSubmit hook for a subtle send sound.
+"""Codex calls this asynchronous UserPromptSubmit hook for a send sound.
 
 Ethan's "genuinely sent" means the desktop chat recorded the outgoing message.
 The hook can start before that happens. Wait for the matching completed user
@@ -51,6 +51,19 @@ def play_for_submission(event: dict) -> None:
         record(type(error).__name__, started)
 
 
+def send_volume(audio: Path, default: float) -> float:
+    """Make every matched strike audible over music without changing previews or recording cues. — GPT-6.3 Astra"""
+    setting = audio / ".send-volume.json"
+    try:
+        if setting.is_file() and not setting.is_symlink() and setting.stat().st_size <= 64:
+            percent = json.loads(setting.read_bytes())
+            if type(percent) is int and 1 <= percent <= 100:
+                return percent / 100
+    except (OSError, ValueError):
+        pass
+    return default
+
+
 def play_random(started: float, message_id: str) -> None:
     """Start one gong and let its long tail outlive the submit hook. — GPT-6.3 Astra"""
     rotation = json.loads((BANK / "rotation.json").read_bytes())
@@ -58,7 +71,8 @@ def play_random(started: float, message_id: str) -> None:
     if not tracks:
         record("no-stars", started, message_id)
         return
-    volume = float(rotation["volume"])
+    audio = audio_directory(BANK)
+    volume = send_volume(audio, float(rotation["volume"]))
     if not 0 < volume <= 1:
         raise ValueError("Invalid send volume")
     with locked_history() as (log, lines):
@@ -73,7 +87,6 @@ def play_random(started: float, message_id: str) -> None:
                 recent.append(entry)
         gong, strike, cents = choose_strike(tracks, recent)
         stem = gong["strikes"][strike]["file"]
-        audio = audio_directory(BANK)
         path = audio / (stem + ".wav")
         # macOS can expose the same folder as /var and /private/var. Resolve
         # both sides while still rejecting files outside the sound bank.
@@ -105,7 +118,7 @@ def play_random(started: float, message_id: str) -> None:
                              stderr=subprocess.DEVNULL, close_fds=True, start_new_session=True)
             status = "started"
         append_record(log, status, started, message_id, player=player, launch_ms=launch_ms,
-                      gong=gong["id"], strike=strike, cents=cents)
+                      gong=gong["id"], strike=strike, cents=cents, volume=volume)
 
 
 # Exit 69 means the player couldn't start, 64 is an older build and 126/127

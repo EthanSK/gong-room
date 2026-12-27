@@ -44,6 +44,28 @@ class SendSoundTests(unittest.TestCase):
                          turn_id="t", transcript_path=str(self.path), prompt=self.prompt)
         self.start()
 
+    def test_send_volume_applies_once_to_every_player_and_can_be_reset(self):
+        choice = self.bank / ".send-volume.json"
+        choice.write_text("100")
+        self.bank.chmod(0o700)
+        (self.bank / "SendPlayer").touch(mode=0o700)
+        with (patch.object(sound, "AUDIO", self.bank),
+              patch.object(Path, "is_socket", return_value=True),
+              patch("fast_player.request", side_effect=["started", "unavailable"]) as request):
+            sound.play_random(time.monotonic(), "warm")
+            self.assertEqual(request.call_args.args[-1], 1)
+            self.player.assert_not_called()
+            choice.write_text("81")
+            sound.play_random(time.monotonic(), "cold")
+            command = self.player.call_args.args[0]
+            self.assertEqual((command[7], command[10]), ("0.81", "0.81"))
+        self.assertEqual([json.loads(x)["volume"] for x in self.history.read_text().splitlines()], [1, .81])
+        for invalid in ("-1", "0", "101", "true", "75.5", "bad", "null"):
+            choice.write_text(invalid)
+            self.assertEqual(sound.send_volume(self.bank, .35), .35)
+        choice.unlink()
+        self.assertEqual(sound.send_volume(self.bank, .42), .42)
+
     def test_warm_player_falls_back_only_on_a_definite_miss(self):
         with (patch.object(sound, "AUDIO", self.bank),
               patch.object(Path, "is_socket", return_value=True),

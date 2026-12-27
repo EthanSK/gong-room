@@ -64,14 +64,23 @@ class ListeningTests(unittest.TestCase):
         self.assertAlmostEqual(heard(gong), heard(soft(gong[:36000])), delta=0.05)
 
     def test_a_tap_sounds_quieter_than_a_held_note(self):
-        gap = heard(tone([1000], 1)) - heard(tone([1000], 0.07))
-        self.assertGreater(gap, 1.5)
-        self.assertLess(gap, 5.5)
+        held, tap = [loudness.measure(wav(tone([1000], length))) for length in (1, 0.07)]
+        gap = {key: held[key] - tap[key] for key in held}
+        self.assertGreater(gap["strikeDb"], 1.5)
+        self.assertLess(gap["strikeDb"], 5.5)
+        # The short strike model tempers the extra boost a 400 ms meter would give a click.
+        self.assertLess(gap["strikeDb"], gap["loudness"])
+        self.assertLess(gap["loudness"], gap["momentaryLUFS"])
+        self.assertAlmostEqual(held["momentaryLUFS"], -12.0, delta=0.1)
+        self.assertAlmostEqual(tap["momentaryLUFS"], -20.0, delta=0.1)
 
     def test_low_notes_sound_quieter_and_shimmer_sounds_louder(self):
-        middle = heard(tone([1000], 0.5))
-        self.assertLess(heard(tone([60], 0.5)), middle - 15)
-        self.assertGreater(heard(tone([300, 500, 800, 1200, 1800, 2700, 4000, 6000], 0.5)), middle + 4)
+        middle, bass, shimmer = [loudness.measure(wav(tone(notes, 0.5))) for notes in
+                                 ([1000], [60], [300, 500, 800, 1200, 1800, 2700, 4000, 6000])]
+        self.assertLess(bass["strikeDb"], middle["strikeDb"] - 15)
+        self.assertLess(bass["loudness"], middle["loudness"] - 10)
+        self.assertGreater(bass["loudness"], bass["strikeDb"])
+        self.assertGreater(shimmer["loudness"], middle["loudness"] + 4)
 
     def test_nearby_pitches_measure_alike(self):
         # Pitch bands have edges. A note crossing one mustn't jump in level.
@@ -101,8 +110,9 @@ class LibraryTests(unittest.TestCase):
         self.catalogue.write_text(json.dumps({"volume": 0.35, "tracks": [
             {"id": key, "subtitle": "Đàn · stone", "pack": "small", "strikes": [
                 {"file": f"{key}-{side}", "duration": 0.2} for side in "AB"]} for key in ("Low", "High")]}, indent=1))
+        # Equal amplitudes isolate pitch weighting. High-B separately tests a level change.
         self.sounds = {"Low-A": tone([150], 0.2), "Low-B": tone([160], 0.2),
-                       "High-A": tone([900], 0.2, 0.1), "High-B": tone([950], 0.2, 0.05)}
+                       "High-A": tone([900], 0.2), "High-B": tone([950], 0.2, 0.05)}
         self.pack()
 
     def pack(self):
@@ -148,6 +158,13 @@ class LibraryTests(unittest.TestCase):
         saved = json.loads((loudness.ROOT / "assets/loudness.json").read_bytes())
         for hit in loudness.strikes(json.loads((loudness.ROOT / "assets/rotation.json").read_bytes())):
             self.assertLessEqual(saved["strikes"][hit["file"]]["peakDb"] + hit["gainDb"], loudness.CEILING + 0.011)
+
+    def test_matching_narrows_the_meter_gap_between_bells_and_deep_gongs(self):
+        saved = json.loads((loudness.ROOT / "assets/loudness.json").read_bytes())
+        sounds = saved["strikes"].values()
+        matched = [s["momentaryLUFS"] + loudness.gain(s, saved["target"]) for s in sounds]
+        strike_only = [s["momentaryLUFS"] - s["strikeDb"] for s in sounds]
+        self.assertLess(max(matched) - min(matched), (max(strike_only) - min(strike_only)) / 2)
 
 
 if __name__ == "__main__":

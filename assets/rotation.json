@@ -63,7 +63,7 @@
       1,
       1
      ],
-     "gainDb": -12.23
+     "gainDb": -2.13
     },
     {
      "file": "Codex-Gong-I01-Plum-Wood-B",
@@ -118,7 +118,7 @@
       1,
       1
      ],
-     "gainDb": -11.51
+     "gainDb": -1.66
     }
    ],
    "number": 1
@@ -185,7 +185,7 @@
       1,
       1
      ],
-     "gainDb": -8.52
+     "gainDb": -1.07
     },
     {
      "file": "Codex-Gong-I02-Rain-Courtyard-B",
@@ -240,7 +240,7 @@
       1,
       1
      ],
-     "gainDb": -8.67
+     "gainDb": -1.4
     }
    ],
    "number": 2
@@ -307,7 +307,7 @@
       1,
       1
      ],
-     "gainDb": -11.48
+     "gainDb": -2.47
     },
     {
      "file": "Codex-Gong-I03-Silver-Reed-B",
@@ -362,7 +362,7 @@
       1,
       1
      ],
-     "gainDb": -12.2
+     "gainDb": -3.5
     }
    ],
    "number": 3
@@ -429,7 +429,7 @@
       1,
       1
      ],
-     "gainDb": -12.46
+     "gainDb": -2.35
     },
     {
      "file": "Codex-Gong-I04-Tea-Garden-B",
@@ -484,7 +484,7 @@
       1,
       1
      ],
-     "gainDb": -13.06
+     "gainDb": -2.54
     }
    ],
    "number": 4
@@ -551,7 +551,7 @@
       1,
       1
      ],
-     "gainDb": -6.87
+     "gainDb": -0.13
     },
     {
      "file": "Codex-Gong-I05-Clay-Moon-B",
@@ -606,7 +606,7 @@
       1,
       1
      ],
-     "gainDb": -8.18
+     "gainDb": -0.62
     }
    ],
    "number": 5
@@ -673,7 +673,7 @@
       1,
       1
      ],
-     "gainDb": -10.15
+     "gainDb": -2.2
     },
     {
      "file": "Codex-Gong-I06-Lotus-Pool-B",
@@ -728,7 +728,7 @@
       1,
       1
      ],
-     "gainDb": -10.22
+     "gainDb": -2.93
     }
    ],
    "number": 6
@@ -795,7 +795,7 @@
       1,
       1
      ],
-     "gainDb": -10.28
+     "gainDb": -2.32
     },
     {
      "file": "Codex-Gong-I07-Indigo-Steps-B",
@@ -850,7 +850,7 @@
       1,
       1
      ],
-     "gainDb": -9.76
+     "gainDb": -2.22
     }
    ],
    "number": 7
@@ -917,7 +917,7 @@
       1,
       1
      ],
-     "gainDb": -6.65
+     "gainDb": -1.52
     },
     {
      "file": "Codex-Gong-I08-Distant-Eaves-B",
@@ -972,7 +972,7 @@
       1,
       1
      ],
-     "gainDb": -7.07
+     "gainDb": -1.43
     }
    ],
    "number": 8
@@ -1039,7 +1039,7 @@
       1,
       1
      ],
-     "gainDb": -11.57
+     "gainDb": -1.8
     },
     {
      "file": "Codex-Gong-I09-Rosewood-Canoe-B",
@@ -1094,7 +1094,7 @@
       1,
       1
      ],
-     "gainDb": -11.83
+     "gainDb": -1.62
     }
    ],
    "number": 9
@@ -1161,7 +1161,7 @@
       1,
       1
      ],
-     "gainDb": -8.36
+     "gainDb": -0.75
     },
     {
      "file": "Codex-Gong-I10-Amber-Skin-B",
@@ -1216,7 +1216,7 @@
       1,
       1
      ],
-     "gainDb": -7.08
+     "gainDb": -0.06
     }
    ],
    "number": 10
@@ -1283,7 +1283,7 @@
       1,
       1
      ],
-     "gainDb": -11.68
+     "gainDb": -2.69
     },
     {
      "file": "Codex-Gong-I11-Cloud-Stairs-B",
@@ -1338,7 +1338,7 @@
       1,
       1
      ],
-     "gainDb": -12.19
+     "gainDb": -3.19
     }
    ],
    "number": 11
@@ -1405,7 +1405,7 @@
       1,
       1
      ],
-     "gainDb": -4.2
+     "gainDb": -0.61
     },
     {
      "file": "Codex-Gong-I12-Under-the-Banyan-B",
@@ -1460,7 +1460,7 @@
       1,
       1
      ],
-     "gainDb": -2.65
+     "gainDb": 0.62
     }
    ],
    "number": 12
@@ -1527,7 +1527,7 @@
       1,
       1
      ],
-     "gainDb": -3.2
+     "gainDb": 0.27
     },
     {
      "file": "Codex-Gong-R01-Snow-Gate-B",
@@ -1582,7 +1582,7 @@
       1,
       1
      ],
-     "gainDb": -2.59
+     "gainDb": 0.79
     }
    ],
    "number": 13
@@ -1649,7 +1649,7 @@
       1,
       1
      ],
-     "gainDb": -7.59
+     "gainDb": -0.66
     },
     {
      "file": "Codex-Gong-R02-Twin-Shadows-B",
@@ -1704,7 +1704,7 @@
       1,
       1
      ],
-     "gainDb": -5.92
+     "gainDb": 0.42
     }
    ],
    "number": 14
@@ -1771,7 +1771,7 @@
       2,
       1
      ],
-     "gainDb": -11.58
+     "gainDb": -3.34
     },
     {
      "file": "Codex-Gong-R03-Pine-Courtyard-B",
@@ -1826,7 +1826,7 @@
       1,
       1
      ],
-     "gainDb": -11.37
+     "gainDb": -3.38
     }
    ],
    "number": 15
@@ -1893,7 +1893,7 @@
       1,
       1
      ],
-     "gainDb": -5.2
+     "gainDb": -0.43
     },
     {
      "file": "Codex-Gong-R04-Cloud-Forest-B",
@@ -1948,7 +1948,7 @@
       1,
       1
      ],
-     "gainDb": -5.47
+     "gainDb": -0.38
     }
    ],
    "number": 16
@@ -2015,7 +2015,7 @@
       1,
       1
      ],
-     "gainDb": -3.22
+     "gainDb": -0.25
     },
     {
      "file": "Codex-Gong-R05-Tamarind-B",
@@ -2070,7 +2070,7 @@
       1,
       1
      ],
-     "gainDb": -2.2
+     "gainDb": 0.33
     }
    ],
    "number": 17
@@ -2137,7 +2137,7 @@
       1,
       1
      ],
-     "gainDb": -5.32
+     "gainDb": -0.85
     },
     {
      "file": "Codex-Gong-R06-Red-Earth-B",
@@ -2192,7 +2192,7 @@
       1,
       1
      ],
-     "gainDb": -4.99
+     "gainDb": -0.79
     }
    ],
    "number": 18
@@ -2259,7 +2259,7 @@
       1,
       1
      ],
-     "gainDb": -6.62
+     "gainDb": -0.65
     },
     {
      "file": "Codex-Gong-R07-Small-Hours-B",
@@ -2314,7 +2314,7 @@
       1,
       1
      ],
-     "gainDb": -5.57
+     "gainDb": 0.62
     }
    ],
    "number": 19
@@ -2381,7 +2381,7 @@
       1,
       1
      ],
-     "gainDb": -3.66
+     "gainDb": -0.08
     },
     {
      "file": "Codex-Gong-R08-Tea-Smoke-B",
@@ -2436,7 +2436,7 @@
       1,
       1
      ],
-     "gainDb": -4.01
+     "gainDb": -0.31
     }
    ],
    "number": 20
@@ -2503,7 +2503,7 @@
       1,
       1
      ],
-     "gainDb": -4.51
+     "gainDb": -0.26
     },
     {
      "file": "Codex-Gong-R09-Canopy-B",
@@ -2558,7 +2558,7 @@
       1,
       1
      ],
-     "gainDb": -4.44
+     "gainDb": -0.45
     }
    ],
    "number": 21
@@ -2625,7 +2625,7 @@
       1,
       1
      ],
-     "gainDb": -8.84
+     "gainDb": -1.35
     },
     {
      "file": "Codex-Gong-R10-Marigold-B",
@@ -2680,7 +2680,7 @@
       1,
       1
      ],
-     "gainDb": -9.88
+     "gainDb": -1.47
     }
    ],
    "number": 22
@@ -2747,7 +2747,7 @@
       1,
       1
      ],
-     "gainDb": -4.64
+     "gainDb": -0.17
     },
     {
      "file": "Codex-Gong-R11-Rain-Chain-B",
@@ -2802,7 +2802,7 @@
       1,
       1
      ],
-     "gainDb": -5.01
+     "gainDb": -0.04
     }
    ],
    "number": 23
@@ -2869,7 +2869,7 @@
       1,
       1
      ],
-     "gainDb": -3.18
+     "gainDb": 0.56
     },
     {
      "file": "Codex-Gong-R12-River-Stone-B",
@@ -2924,7 +2924,7 @@
       1,
       1
      ],
-     "gainDb": -3.41
+     "gainDb": 0.19
     }
    ],
    "number": 24
@@ -2989,7 +2989,7 @@
       1,
       1
      ],
-     "gainDb": -4.17
+     "gainDb": -0.52
     },
     {
      "file": "Codex-Gong-T01-River-Bronze-B",
@@ -3044,7 +3044,7 @@
       1,
       1
      ],
-     "gainDb": -3.5
+     "gainDb": 0.03
     }
    ],
    "new": false,
@@ -3111,7 +3111,7 @@
       1,
       1
      ],
-     "gainDb": -5.0
+     "gainDb": -0.22
     },
     {
      "file": "Opus-Gong-V01-Paired-Bamboo-B",
@@ -3166,7 +3166,7 @@
       1,
       1
      ],
-     "gainDb": -3.98
+     "gainDb": 0.57
     }
    ],
    "new": false,
@@ -3233,7 +3233,7 @@
       1,
       1
      ],
-     "gainDb": -1.86
+     "gainDb": 0.18
     },
     {
      "file": "Codex-Gong-T02-Palm-Print-B",
@@ -3288,7 +3288,7 @@
       1,
       1
      ],
-     "gainDb": -2.48
+     "gainDb": 0.15
     }
    ],
    "new": false,
@@ -3355,7 +3355,7 @@
       1,
       1
      ],
-     "gainDb": -3.94
+     "gainDb": -0.17
     },
     {
      "file": "Opus-Gong-V02-Persimmon-B",
@@ -3410,7 +3410,7 @@
       1,
       1
      ],
-     "gainDb": -3.61
+     "gainDb": 0.27
     }
    ],
    "new": false,
@@ -3477,7 +3477,7 @@
       1,
       1
      ],
-     "gainDb": -3.4
+     "gainDb": 0.41
     },
     {
      "file": "Codex-Gong-T03-Honeycomb-B",
@@ -3532,7 +3532,7 @@
       1,
       1
      ],
-     "gainDb": -3.73
+     "gainDb": 0.39
     }
    ],
    "new": false,
@@ -3599,7 +3599,7 @@
       1,
       1
      ],
-     "gainDb": -5.65
+     "gainDb": -0.71
     },
     {
      "file": "Opus-Gong-V03-Monsoon-B",
@@ -3654,7 +3654,7 @@
       1,
       1
      ],
-     "gainDb": -5.64
+     "gainDb": -0.42
     }
    ],
    "new": false,
@@ -3721,7 +3721,7 @@
       1,
       1
      ],
-     "gainDb": -5.44
+     "gainDb": 1.33
     },
     {
      "file": "Codex-Gong-T04-Camphor-B",
@@ -3776,7 +3776,7 @@
       1,
       1
      ],
-     "gainDb": -4.81
+     "gainDb": 2.22
     }
    ],
    "new": false,
@@ -3843,7 +3843,7 @@
       1,
       1
      ],
-     "gainDb": -4.24
+     "gainDb": 0.0
     },
     {
      "file": "Opus-Gong-V04-Skin-and-Bronze-B",
@@ -3898,7 +3898,7 @@
       1,
       1
      ],
-     "gainDb": -3.64
+     "gainDb": 0.56
     }
    ],
    "new": false,
@@ -3965,7 +3965,7 @@
       1,
       1
      ],
-     "gainDb": -3.96
+     "gainDb": -0.23
     },
     {
      "file": "Codex-Gong-T05-Kiln-Smoke-B",
@@ -4020,7 +4020,7 @@
       1,
       1
      ],
-     "gainDb": -4.06
+     "gainDb": -0.29
     }
    ],
    "new": false,
@@ -4087,7 +4087,7 @@
       1,
       1
      ],
-     "gainDb": -2.03
+     "gainDb": 0.91
     },
     {
      "file": "Opus-Gong-V05-Mangrove-B",
@@ -4142,7 +4142,7 @@
       1,
       1
      ],
-     "gainDb": -2.31
+     "gainDb": 0.9
     }
    ],
    "new": false,
@@ -4209,7 +4209,7 @@
       1,
       1
      ],
-     "gainDb": -7.09
+     "gainDb": -1.02
     },
     {
      "file": "Codex-Gong-T06-Night-Ferry-B",
@@ -4264,7 +4264,7 @@
       1,
       1
      ],
-     "gainDb": -6.9
+     "gainDb": -0.52
     }
    ],
    "new": false,
@@ -4331,7 +4331,7 @@
       1,
       1
      ],
-     "gainDb": -2.29
+     "gainDb": 1.4
     },
     {
      "file": "Opus-Gong-V06-Open-Palm-B",
@@ -4386,7 +4386,7 @@
       1,
       1
      ],
-     "gainDb": -2.51
+     "gainDb": 1.12
     }
    ],
    "new": false,
@@ -4453,7 +4453,7 @@
       1,
       1
      ],
-     "gainDb": 1.97
+     "gainDb": 0.52
     },
     {
      "file": "Codex-01-Under-the-Bell-B",
@@ -4508,7 +4508,7 @@
       1,
       1
      ],
-     "gainDb": 3.94
+     "gainDb": 1.36
     }
    ],
    "maker": "Codex",
@@ -4575,7 +4575,7 @@
       1,
       1
      ],
-     "gainDb": -3.76
+     "gainDb": 0.29
     },
     {
      "file": "Opus-01-Bell-Across-the-Valley-B",
@@ -4630,7 +4630,7 @@
       1,
       1
      ],
-     "gainDb": -3.26
+     "gainDb": 0.71
     }
    ],
    "maker": "Opus",
@@ -4697,7 +4697,7 @@
       1,
       1
      ],
-     "gainDb": 3.0
+     "gainDb": 0.75
     },
     {
      "file": "Codex-02-Ember-B",
@@ -4752,7 +4752,7 @@
       1,
       1
      ],
-     "gainDb": 4.61
+     "gainDb": 1.47
     }
    ],
    "maker": "Codex",
@@ -4819,7 +4819,7 @@
       1,
       1
      ],
-     "gainDb": 4.4
+     "gainDb": 0.47
     },
     {
      "file": "Opus-02-Hearth-of-Bronze-B",
@@ -4874,7 +4874,7 @@
       1,
       1
      ],
-     "gainDb": 6.97
+     "gainDb": 1.58
     }
    ],
    "maker": "Opus",
@@ -4941,7 +4941,7 @@
       1,
       1
      ],
-     "gainDb": -2.84
+     "gainDb": -0.37
     },
     {
      "file": "Codex-03-Granite-B",
@@ -4996,7 +4996,7 @@
       1,
       1
      ],
-     "gainDb": 0.19
+     "gainDb": 1.06
     }
    ],
    "maker": "Codex",
@@ -5063,7 +5063,7 @@
       1,
       1
      ],
-     "gainDb": -0.11
+     "gainDb": 1.05
     },
     {
      "file": "Opus-03-Black-Lacquer-Bowl-B",
@@ -5118,7 +5118,7 @@
       1,
       1
      ],
-     "gainDb": -0.36
+     "gainDb": 1.39
     }
    ],
    "maker": "Opus",
@@ -5185,7 +5185,7 @@
       1,
       1
      ],
-     "gainDb": 4.87
+     "gainDb": 0.79
     },
     {
      "file": "Codex-04-Black-Sun-B",
@@ -5240,7 +5240,7 @@
       1,
       1
      ],
-     "gainDb": 5.3
+     "gainDb": 2.88
     }
    ],
    "maker": "Codex",
@@ -5307,7 +5307,7 @@
       1,
       1
      ],
-     "gainDb": 4.83
+     "gainDb": 0.28
     },
     {
      "file": "Opus-04-Slow-Eclipse-B",
@@ -5362,7 +5362,7 @@
       1,
       1
      ],
-     "gainDb": 4.41
+     "gainDb": 2.03
     }
    ],
    "maker": "Opus",
@@ -5429,7 +5429,7 @@
       1,
       1
      ],
-     "gainDb": 3.23
+     "gainDb": 1.77
     },
     {
      "file": "Codex-05-Still-Water-B",
@@ -5484,7 +5484,7 @@
       1,
       1
      ],
-     "gainDb": 2.74
+     "gainDb": 1.94
     }
    ],
    "maker": "Codex",
@@ -5551,7 +5551,7 @@
       1,
       1
      ],
-     "gainDb": -2.01
+     "gainDb": -0.18
     },
     {
      "file": "Opus-05-Sinking-Moon-B",
@@ -5606,7 +5606,7 @@
       1,
       1
      ],
-     "gainDb": 0.3
+     "gainDb": 0.83
     }
    ],
    "maker": "Opus",
@@ -5673,7 +5673,7 @@
       1,
       1
      ],
-     "gainDb": -3.35
+     "gainDb": -2.22
     },
     {
      "file": "Codex-06-Mulberry-B",
@@ -5728,7 +5728,7 @@
       1,
       1
      ],
-     "gainDb": -0.79
+     "gainDb": -0.62
     }
    ],
    "maker": "Codex",
@@ -5795,7 +5795,7 @@
       1,
       1
      ],
-     "gainDb": 0.84
+     "gainDb": 1.49
     },
     {
      "file": "Opus-06-Butter-Lamp-B",
@@ -5850,7 +5850,7 @@
       1,
       1
      ],
-     "gainDb": 0.21
+     "gainDb": 1.57
     }
    ],
    "maker": "Opus",
@@ -5917,7 +5917,7 @@
       1,
       1
      ],
-     "gainDb": -0.52
+     "gainDb": 0.43
     },
     {
      "file": "Codex-07-Orbit-B",
@@ -5972,7 +5972,7 @@
       1,
       1
      ],
-     "gainDb": 0.71
+     "gainDb": 1.03
     }
    ],
    "maker": "Codex",
@@ -6039,7 +6039,7 @@
       1,
       1
      ],
-     "gainDb": -0.39
+     "gainDb": -0.31
     },
     {
      "file": "Opus-07-Thumb-on-Steel-B",
@@ -6094,7 +6094,7 @@
       1,
       1
      ],
-     "gainDb": 0.52
+     "gainDb": 0.39
     }
    ],
    "maker": "Opus",
@@ -6161,7 +6161,7 @@
       1,
       1
      ],
-     "gainDb": 0.56
+     "gainDb": -0.76
     },
     {
      "file": "Codex-08-Night-Tide-B",
@@ -6216,7 +6216,7 @@
       1,
       1
      ],
-     "gainDb": 8.28
+     "gainDb": 2.01
     }
    ],
    "maker": "Codex",
@@ -6283,7 +6283,7 @@
       1,
       1
      ],
-     "gainDb": -3.47
+     "gainDb": 0.07
     },
     {
      "file": "Opus-08-Breath-on-Brass-B",
@@ -6338,7 +6338,7 @@
       1,
       1
      ],
-     "gainDb": -2.51
+     "gainDb": 0.55
     }
    ],
    "maker": "Opus",
@@ -6405,7 +6405,7 @@
       2,
       1
      ],
-     "gainDb": -7.05
+     "gainDb": -0.98
     },
     {
      "file": "Codex-09-Vesper-B",
@@ -6460,7 +6460,7 @@
       1,
       1
      ],
-     "gainDb": -6.79
+     "gainDb": -0.49
     }
    ],
    "maker": "Codex",
@@ -6527,7 +6527,7 @@
       1,
       1
      ],
-     "gainDb": -2.36
+     "gainDb": 1.28
     },
     {
      "file": "Opus-09-Turning-Prayer-B",
@@ -6582,7 +6582,7 @@
       1,
       1
      ],
-     "gainDb": -3.2
+     "gainDb": 0.01
     }
    ],
    "maker": "Opus",
@@ -6649,7 +6649,7 @@
       1,
       1
      ],
-     "gainDb": 3.47
+     "gainDb": 2.04
     },
     {
      "file": "Codex-10-Blue-Hour-B",
@@ -6704,7 +6704,7 @@
       1,
       1
      ],
-     "gainDb": 3.95
+     "gainDb": 2.6
     }
    ],
    "maker": "Codex",
@@ -6771,7 +6771,7 @@
       1,
       1
      ],
-     "gainDb": 1.91
+     "gainDb": 2.05
     },
     {
      "file": "Opus-10-Clear-Quartz-B",
@@ -6826,7 +6826,7 @@
       1,
       1
      ],
-     "gainDb": 2.41
+     "gainDb": 2.57
     }
    ],
    "maker": "Opus",
@@ -6892,7 +6892,7 @@
       1,
       1
      ],
-     "gainDb": -9.68
+     "gainDb": -2.01
     },
     {
      "file": "Codex-New-01-Cedar-Hall-B",
@@ -6947,7 +6947,7 @@
       1,
       1
      ],
-     "gainDb": -9.24
+     "gainDb": -1.47
     }
    ],
    "number": 57,
@@ -7014,7 +7014,7 @@
       1,
       1
      ],
-     "gainDb": -5.53
+     "gainDb": 0.0
     },
     {
      "file": "Codex-New-02-Old-Bronze-B",
@@ -7069,7 +7069,7 @@
       1,
       1
      ],
-     "gainDb": -2.64
+     "gainDb": 3.04
     }
    ],
    "number": 58,
@@ -7136,7 +7136,7 @@
       1,
       1
      ],
-     "gainDb": -6.06
+     "gainDb": 1.98
     },
     {
      "file": "Codex-New-03-Sandalwood-B",
@@ -7191,7 +7191,7 @@
       1,
       1
      ],
-     "gainDb": -5.13
+     "gainDb": 3.18
     }
    ],
    "number": 59,
@@ -7258,7 +7258,7 @@
       1,
       1
      ],
-     "gainDb": -7.34
+     "gainDb": -0.71
     },
     {
      "file": "Codex-New-04-Pilgrim-B",
@@ -7313,7 +7313,7 @@
       1,
       1
      ],
-     "gainDb": -6.65
+     "gainDb": -0.06
     }
    ],
    "number": 60,
@@ -7380,7 +7380,7 @@
       1,
       1
      ],
-     "gainDb": -6.42
+     "gainDb": -0.51
     },
     {
      "file": "Codex-New-05-Copper-Rain-B",
@@ -7435,7 +7435,7 @@
       1,
       1
      ],
-     "gainDb": -6.09
+     "gainDb": -0.01
     }
    ],
    "number": 61,
@@ -7502,7 +7502,7 @@
       1,
       1
      ],
-     "gainDb": -5.55
+     "gainDb": -0.13
     },
     {
      "file": "Codex-New-06-Tea-House-B",
@@ -7557,7 +7557,7 @@
       1,
       1
      ],
-     "gainDb": -5.37
+     "gainDb": 0.31
     }
    ],
    "number": 62,
@@ -7624,7 +7624,7 @@
       1,
       1
      ],
-     "gainDb": -4.68
+     "gainDb": 0.86
     },
     {
      "file": "Codex-New-07-Red-Clay-B",
@@ -7679,7 +7679,7 @@
       1,
       1
      ],
-     "gainDb": -3.98
+     "gainDb": 1.23
     }
    ],
    "number": 63,
@@ -7746,7 +7746,7 @@
       1,
       1
      ],
-     "gainDb": -3.55
+     "gainDb": 2.03
     },
     {
      "file": "Codex-New-08-Silk-Road-B",
@@ -7801,7 +7801,7 @@
       1,
       1
      ],
-     "gainDb": -2.79
+     "gainDb": 2.53
     }
    ],
    "number": 64,
@@ -7868,7 +7868,7 @@
       1,
       1
      ],
-     "gainDb": -5.15
+     "gainDb": 1.47
     },
     {
      "file": "Codex-New-09-Dawn-Offering-B",
@@ -7923,7 +7923,7 @@
       1,
       1
      ],
-     "gainDb": -4.87
+     "gainDb": 1.63
     }
    ],
    "number": 65,
@@ -7990,7 +7990,7 @@
       1,
       1
      ],
-     "gainDb": -10.52
+     "gainDb": -1.22
     },
     {
      "file": "Codex-New-10-Cloister-B",
@@ -8045,7 +8045,7 @@
       1,
       1
      ],
-     "gainDb": -10.61
+     "gainDb": -1.04
     }
    ],
    "number": 66,
@@ -8112,7 +8112,7 @@
       1,
       1
      ],
-     "gainDb": -3.95
+     "gainDb": 0.44
     },
     {
      "file": "Codex-New-11-Moss-Garden-B",
@@ -8167,7 +8167,7 @@
       1,
       1
      ],
-     "gainDb": -1.9
+     "gainDb": 1.31
     }
    ],
    "number": 67,
@@ -8234,7 +8234,7 @@
       1,
       1
      ],
-     "gainDb": -3.62
+     "gainDb": 1.22
     },
     {
      "file": "Codex-New-12-Lampblack-B",
@@ -8289,7 +8289,7 @@
       1,
       1
      ],
-     "gainDb": -3.53
+     "gainDb": 1.35
     }
    ],
    "number": 68,

@@ -10,6 +10,7 @@ a tiny click loud. This listens for the loudest moment instead, roughly as an ea
 - Narrow pitch bands that hide their quieter neighbours, then add up. A shimmering gong
   sounds louder than a pure bowl with the same energy.
 - A tenth of a second to take a sound in, so a 70 ms tap isn't scored like a held note.
+- The loudest 400 ms in LUFS to keep a bright tap from being turned down too far.
 
 The answer is one fixed gain per strike. Nothing is squashed, and the tail keeps its shape.
 Players multiply by 10 ** (amount * gainDb / 20), where amount runs from 0 (off) to 1.
@@ -17,7 +18,7 @@ Players multiply by 10 ** (amount * gainDb / 20), where amount runs from 0 (off)
 Measurements are kept in assets/loudness.json, so an unchanged strike is never measured
 twice. It also holds the level everything is matched to. That's chosen once, so adding
 sounds later doesn't move the old ones. Delete the file to choose it again.
-— Claude Opus 5.6
+— Claude Opus 5.6, GPT-6.3 Astra
 """
 from array import array
 from concurrent.futures import ProcessPoolExecutor
@@ -33,7 +34,7 @@ import sys
 import wave
 
 ROOT = Path(__file__).resolve().parents[1]
-METHOD = 1  # Raise this if the measurement changes, so every strike is measured again.
+METHOD = 2  # Raise this if the measurement changes, so every strike is measured again.
 # No matched strike peaks above this many dB. The gap covers MP3 decoding and pitch changes,
 # which can both land a little higher than the original samples.
 CEILING = -2.0
@@ -53,9 +54,9 @@ UP, DOWN = (10 ** (-slope / 10 / STEPS) for slope in (12, 27))  # A band hides h
 def analyze(wav_bytes, target=None):
     """Measure one 48 kHz, 16-bit, mono or stereo WAV.
 
-    gainDb is safe to apply in full. loudness is in dB, where 0 is about a full-scale 1 kHz
-    tone. Without a target, this matches the library, so run this file once first.
-    — Claude Opus 5.6
+    loudness is the blended score in dB. Only momentaryLUFS is a LUFS reading.
+    Without a target, this matches the library, so run this file once first.
+    — Claude Opus 5.6, GPT-6.3 Astra
     """
     heard = measure(wav_bytes)
     if target is None:
@@ -69,6 +70,28 @@ def gain(heard, target):
 
 
 # Listening
+
+def momentary(left, right):
+    """Maximum 400 ms K-weighted loudness, sampled every 100 ms at 48 kHz. — GPT-6.3 Astra"""
+    # ITU-R BS.1770, Annex 1, tables 1 and 2. Keep the two channels independent.
+    # Pad the last block so even a tap shorter than a meter window registers.
+    step = RATE // 10
+    blocks = [0.0] * max(4, (len(left) + step - 1) // step)
+    for samples in (left, right):
+        x1 = x2 = y1 = y2 = z1 = z2 = 0.0
+        for n in range(len(blocks)):
+            total = 0.0
+            start = n * step
+            for i in range(start, start + step):
+                x = samples[i] if i < len(samples) else 0
+                y = (1.53512485958697*x - 2.69169618940638*x1 + 1.19839281085285*x2
+                     + 1.69065929318241*y1 - 0.73248077421585*y2)
+                z = y - 2*y1 + y2 + 1.99004745483398*z1 - 0.99007225036621*z2
+                x2, x1, y2, y1, z2, z1 = x1, x, y1, y, z1, z
+                total += z*z
+            blocks[n] += total
+    power = max(sum(blocks[n:n+4]) for n in range(len(blocks)-3))
+    return -0.691 + 10 * math.log10(power / (4 * step * 32768**2))
 
 def measure(wav_bytes):
     left, right = channels(wav_bytes)
@@ -87,7 +110,13 @@ def measure(wav_bytes):
             power[band] += weight * (a.real * a.real + a.imag * a.imag + b.real * b.real + b.imag * b.imag)
         held = [keep * before + (1 - keep) * now for before, now in zip(held, power)]
         loudest = max(loudest, sensation(held))
-    return {"loudness": round(10 / SOFTEN * math.log10(loudest / LONE), 2),
+    strike = 10 / SOFTEN * math.log10(loudest / LONE)
+    level = momentary(left, right)
+    # The band model alone left a 28 dB gap between momentary levels. Give
+    # the meter more weight, retaining some sensitivity to short hits and bass.
+    # One gain still applies to the whole file, including the uncompressed tail.
+    return {"loudness": round(0.6 * level + 0.4 * strike, 2),
+            "momentaryLUFS": round(level, 2), "strikeDb": round(strike, 2),
             "peakDb": round(20 * math.log10(peak / 32768), 2)}
 
 

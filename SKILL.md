@@ -59,6 +59,8 @@ The star file belongs to the user. Never commit, replace or tidy it. Compare it 
 
 **Match loudness** on the local page adjusts previews as you listen. Releasing the slider saves the amount on this Mac and rebuilds the playback files from the originals. At 0% you hear the original levels. At 100% the strikes match as closely as their peak levels allow. The public website has its own preview slider and cannot change the Mac.
 
+For louder or quieter **Codex sends** on this Mac, use the private `~/.codex/hooks/send-gongs/.send-volume.json` setting. Save one whole percentage from 1 to 100 as a JSON number. Remove the override to inherit the catalogue volume. It applies once after matching on the next send, including the fallback player. Leave previews, Agent Flow, Spotify and system output levels alone. Check `volume` in the send history (1 means 100%).
+
 ## Gongs in Agent Flow
 
 [Agent Flow](https://ethansk.github.io/AgentFlow/) includes an offline Gong Room starter set from build 644. It is on by default and works without this skill. When the skill is installed, Agent Flow uses its catalogue, stars and unpacked sounds. Open **Sound Effects** to choose recording sounds. **Use My Picks** applies the start and end choices. The gong stars control Codex sends independently.
