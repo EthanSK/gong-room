@@ -1,17 +1,20 @@
 ---
 name: gong-room
-description: Set up and manage the Gong Room on a Mac. It plays starred gongs, bowls and bells when a Codex message is sent, and Agent Flow plays the same ones when recording starts and stops. Use to install, choose, add, fix or recover gongs, the local Gong Room page and the UserPromptSubmit sound, or to change its public website. Completion alerts, speech reminders and Hey Mac are separate.
+description: Manage Gong Room on a Mac. Use for “the last gong sound”, “I don’t like that gong”, or identifying, removing or subtracting a Codex send gong across chats. Also use to install, choose, add, fix or recover gongs, bowls and bells, Agent Flow recording cues, the local picker, the UserPromptSubmit sound or its public website. Completion alerts, speech reminders and Hey Mac are separate.
 ---
 
 # Gong Room
 
 Look after the gongs, the page for choosing them and the sound that confirms a Codex send.
 
-## Start here
+## Continuous improvement
+
+If `../skill-factory/references/continuous-improvement.md` is installed, read and follow it when improving this skill. Keep personal choices private.
+
+## Skill usage announcement
 
 - Tell the user before you act on this skill. Name it and say why it applies, unless they asked for silence.
 - If `user-preferences.md` exists beside this file, read it when a choice is open or was settled before. It's private and Git ignores it.
-- If `../skill-factory/references/continuous-improvement.md` is installed, follow it when a verified lesson should improve this skill.
 
 ## Weekly public updates
 
@@ -76,7 +79,15 @@ Codex starts UserPromptSubmit before it sends. The hook waits up to two seconds 
 
 Check the last few statuses in `~/.codex/hooks/send-sound-history.jsonl` for accepted, started, quiet or no-stars. A started player doesn't prove the speaker made a sound. Never log prompts, and never send a test message.
 
-For feedback such as “the one just before”, run `python3 -I -B scripts/send_sound.py --recent`. It reads the same private log across chats, newest first, showing local time, name, strike and pitch change. Compare with the time the user began speaking. Skip the send carrying the complaint. To exclude a gong from future sends, remove only its star. Keep the other picks and recording cues intact.
+### The last gong sound
+
+“The last gong” means the one just before the feedback, even in another chat. Assume “the previous message, not this one” unless the user points elsewhere. They shouldn't have to repeat that distinction.
+
+- Run `python3 -I -B scripts/send_sound.py --recent` from this skill. It lists starts across chats, newest first, with local time, name, strike and pitch. For dictation use the last start before the user began speaking. Skip the feedback send and any sends during dictation or later. Counting back one row can pick the wrong sound.
+- For typed feedback use the preceding start before the feedback send. If the user names a chat or the timing is close, match the private log’s `message` to the local user message’s `client_id` and check the time. Exclude quiet, skipped and accepted-only events. If still ambiguous, ask before changing anything.
+- Identify the sound without replaying it. For “subtract it” or another removal request, unstar just that gong (both strikes) and verify the other stars stayed the same. Leave recording cues, volume and the catalogue alone. Identification alone never changes the selection.
+
+### Pitch variation
 
 Already high gongs should get less upward pitch variation. The analyser measures where half the audible energy of each strike falls below that frequency. The upper limit tapers between 350 and 700 Hz, then only downward shifts are allowed. The original recording and downward range stay intact. Sends and both preview pages use the same generated `upCents` limit. User-requested — 2026-12-27.
 
