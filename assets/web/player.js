@@ -1,4 +1,4 @@
-// Star a sound here to use it on Codex sends. Each preview alternates two
+// Star a sound here to use it on Codex sends. Optional preview variation alternates two
 // strikes and varies the pitch slightly. — GPT-6.3 Astra
 const q = s => document.querySelector(s);
 const stopButton=q('#stop'), variant=q('#vary'), volume=q('#volume'), filter=q('#filter');

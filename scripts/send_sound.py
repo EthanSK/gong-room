@@ -22,6 +22,7 @@ from uuid import UUID
 HERE = Path.home() / ".codex/hooks"
 BANK = Path(__file__).resolve().parents[1] / "assets"
 AUDIO = HERE / "send-gongs"
+PITCH_FILE = ".send-pitch.json"
 HISTORY = HERE / "send-sound-history.jsonl"
 DESKTOP_SENDS = {"composer", "queue", "side_chat", "queued_side_chat", "edit_user_message",
                  "notification_reply", "avatar_quick_chat", "avatar_follow_up"}
@@ -52,6 +53,16 @@ def play_for_submission(event: dict) -> None:
         record(type(error).__name__, started)
 
 
+def vary_pitch(audio: Path) -> bool:
+    """“Vary pitch” is opt-in. The A/B recordings are independent. — GPT-6.3 Astra"""
+    setting = audio / PITCH_FILE
+    try:
+        return (not setting.is_symlink() and setting.is_file() and setting.stat().st_size <= 64
+                and json.loads(setting.read_bytes()) is True)
+    except (OSError, ValueError):
+        return False
+
+
 def send_volume(audio: Path, default: float) -> float:
     """Make every matched strike audible over music without changing previews or recording cues. — GPT-6.3 Astra"""
     setting = audio / ".send-volume.json"
@@ -78,7 +89,7 @@ def play_random(started: float, message_id: str, prompt: str = "") -> None:
         raise ValueError("Invalid send volume")
     with locked_history() as (log, lines):
         # Hold the lock only through launch so concurrent sends can't repeat a gong.
-        gong, strike, cents = choose_strike(tracks, list(recent_starts(lines)))
+        gong, strike, cents = choose_strike(tracks, list(recent_starts(lines)), vary=vary_pitch(audio))
         stem = gong["strikes"][strike]["file"]
         path = audio / (stem + ".wav")
         # macOS can expose the same folder as /var and /private/var. Resolve
@@ -195,8 +206,8 @@ def recent_gongs():
         yield f'{stamp}  {key} {names.get(key, "")}  {"AB"[entry["strike"]]}  {entry["cents"]:+d} cents'
 
 
-def choose_strike(tracks: list, recent: list) -> tuple[dict, int, int]:
-    """Vary the hit and pitch each time a particular gong comes around. — GPT-6.3 Astra"""
+def choose_strike(tracks: list, recent: list, *, vary: bool = False) -> tuple[dict, int, int]:
+    """Alternate strikes and only retune when requested. — GPT-6.3 Astra"""
     if not tracks:
         raise ValueError("No send sounds")
     previous = recent[0]["gong"] if recent else None
@@ -211,6 +222,8 @@ def choose_strike(tracks: list, recent: list) -> tuple[dict, int, int]:
     upper = gong["strikes"][strike].get("upCents", limit)
     if type(upper) is not int or not 0 <= upper <= limit:
         raise ValueError("Invalid upper pitch limit")
+    if not vary:
+        return gong, strike, 0
     offsets = [c for c in range(-limit, upper + 1) if abs(c) >= 2]
     spaced = [c for c in offsets if not last or abs(c - last["cents"]) >= min(6, limit / 2)]
     return gong, strike, random.choice(spaced or offsets)

@@ -195,7 +195,19 @@ class SendSoundTests(unittest.TestCase):
         self.assertEqual(self.player.call_count, 4)
         self.assertIn("no-stars", self.history.read_text())
 
+    def test_pitch_defaults_to_original_without_disabling_recorded_strikes(self):
+        (self.bank / 'stars.json').write_text('["x"]')
+        for raw in (None, 'false', '1', 'bad'):
+            if raw is not None:
+                (self.bank / sound.PITCH_FILE).write_text(raw)
+            sound.play_random(time.monotonic(), str(uuid.uuid4()))
+            self.assertEqual(float(self.player.call_args.args[0][-2]), 1)
+        rows = [json.loads(row) for row in self.history.read_text().splitlines()]
+        self.assertEqual([r['cents'] for r in rows], [0]*4)
+        self.assertTrue(all(a['strike'] != b['strike'] for a, b in zip(rows, rows[1:])))
+
     def test_varies_gong_hit_and_pitch_even_with_concurrent_sends(self):
+        (self.bank / sound.PITCH_FILE).write_text("true")
         def launch(_):
             sound.play_random(time.monotonic(), str(uuid.uuid4()))
         with ThreadPoolExecutor(5) as workers:
@@ -239,10 +251,10 @@ class SendSoundTests(unittest.TestCase):
         with patch.object(sound.random, "choice", side_effect=lambda items: items[-1]):
             for previous, expected in [(1, (0, -2)), (0, (1, 5))]:
                 last = dict(gong="a", strike=previous, cents=-10)
-                self.assertEqual(sound.choose_strike([track], [last])[1:], expected)
+                self.assertEqual(sound.choose_strike([track], [last], vary=True)[1:], expected)
             track["cents"] = 2
             last = dict(gong="a", strike=1, cents=-2)
-            self.assertEqual(sound.choose_strike([track], [last])[1:], (0, -2))
+            self.assertEqual(sound.choose_strike([track], [last], vary=True)[1:], (0, -2))
 
     def test_alias_of_bank_works_but_strikes_must_stay_inside(self):
         alias = self.bank.parent / "alias"

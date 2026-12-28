@@ -6,13 +6,13 @@ A collection of gongs, bells, bowls and drums for your Mac. One plays when you s
 
 **[Play them all](https://ethansk.github.io/gong-room/)**
 
-Each one has two strikes, and the pitch shifts a little every time. Star the ones you like and one of them plays at random. They’re matched to sound about as loud as each other.
+Each gong has two strikes. Codex alternates between them at their original pitch by default. Star your picks in Gong Room and one plays at random. They’re matched to sound about as loud as each other.
 
 ## Gongs in Agent Flow
 
-From build 644, [Agent Flow](https://ethansk.github.io/AgentFlow/) for Mac sets up a starter library offline. Gong Room is on by default. Install this skill for the latest sounds and shared stars.
+From build 644, [Agent Flow](https://ethansk.github.io/AgentFlow/) for Mac sets up a starter library offline. Gong Room is on by default. Install this skill for the latest sounds and the shared Codex send list.
 
-Choose your sounds in **Sound Effects**. **Use My Picks** applies the sounds marked for starting and ending a recording. Gong stars choose what you hear on Codex sends. You can use the same gong for both.
+Choose your sounds in **Sound Effects**. **Use My Picks** applies the sounds marked for starting and ending a recording. From build 678, **Codex send** chooses which gongs play on sends. Choosing any use adds a favourite. You can remove the star and keep the use.
 
 ## Gongs in Codex
 
