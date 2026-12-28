@@ -6,6 +6,7 @@ item, never for a mouse click or a model reply. — GPT-6.3 Astra
 """
 from __future__ import annotations
 from contextlib import closing, contextmanager
+from importlib import import_module
 import fcntl
 import json
 import mmap
@@ -46,7 +47,7 @@ def play_for_submission(event: dict) -> None:
         if quiet_hours and quiet_hours.current_state().silences_completion_sound():
             record("quiet", started, message_id)
             return
-        play_random(started, message_id)
+        play_random(started, message_id, event["prompt"])
     except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as error:
         record(type(error).__name__, started)
 
@@ -64,7 +65,7 @@ def send_volume(audio: Path, default: float) -> float:
     return default
 
 
-def play_random(started: float, message_id: str) -> None:
+def play_random(started: float, message_id: str, prompt: str = "") -> None:
     """Start one gong and let its long tail outlive the submit hook. — GPT-6.3 Astra"""
     rotation = json.loads((BANK / "rotation.json").read_bytes())
     tracks = selected_tracks(rotation, BANK)
@@ -86,15 +87,25 @@ def play_random(started: float, message_id: str) -> None:
             raise ValueError("Invalid send sound")
         command = ["/usr/bin/afplay", "-v", str(volume), "-q", "1",
                    "-r", f"{2**(cents / 1200):.8f}", str(path)]
+        # “Long messages get long gong sounds.” Choosing the gong comes first, so a long
+        # message never narrows the starred set. — Claude Opus 5.6
+        lengths = sibling("message_length")
+        words = lengths.authored_words(prompt) if lengths else None
+        ring = lengths.ring(words, path, BANK, audio) if lengths else None
+        details = {}
+        if ring:
+            seconds, fade = (f"{n:.3f}" for n in ring)
+            details = dict(words=words, seconds=float(seconds))
+            command = [sys.executable, "-I", "-B", lengths.__file__, "--fade", seconds, fade, *command]
         launch_ms = round((time.monotonic() - started) * 1000)
         # Reuse the local player if the picker is running. Never double a
         # gong when the player accepted it but the reply got lost. — GPT-6.3 Astra
         status, player, client = "unavailable", "warm", None
-        fast_player = local_player() if audio == AUDIO else None
+        fast_player = sibling("fast_player") if audio == AUDIO else None
         if fast_player:
             try:
                 if (audio / ".player.sock").is_socket():
-                    status = fast_player.request(audio, path, cents, volume)
+                    status = fast_player.request(audio, path, cents, volume, ring=ring)
                 if status == "unavailable":
                     client = fast_player.installed_player(audio)
             except OSError:
@@ -105,28 +116,29 @@ def play_random(started: float, message_id: str) -> None:
             player = "cold" if client else "afplay"
             if client:
                 command = ["/bin/sh", "-c", COLD, "gong-room", str(client), path.name, str(cents), str(volume),
-                           *command]
+                           *((seconds, fade) if ring else ("", "")), *command]
             subprocess.Popen(command, cwd=audio, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                              stderr=subprocess.DEVNULL, close_fds=True, start_new_session=True)
             status = "started"
         append_record(log, status, started, message_id, player=player, launch_ms=launch_ms,
-                      gong=gong["id"], strike=strike, cents=cents, volume=volume)
+                      gong=gong["id"], strike=strike, cents=cents, volume=volume, **details)
+        if lengths:
+            lengths.remember(words, BANK, audio)
 
 
 # Exit 69 means the player couldn't start, 64 is an older build and 126/127
 # mean launch failed. Never retry a crash, abort or kill. Audio may already
 # have started, and “double playing” is worse than skipping the fallback.
 # — Claude Opus 5.6, GPT-6.3 Astra
-COLD = """"$1" --play "$2" "$3" "$4"
-case $? in 64|69|126|127) shift 4; exec "$@";; esac"""
+COLD = """"$1" --play "$2" "$3" "$4" ${5:+"$5" "$6"}
+case $? in 64|69|126|127) shift 6; exec "$@";; esac"""
 
 
-def local_player():
-    """The optional player's module sits beside the real file, not the hook's link. — Claude Opus 5.6"""
+def sibling(name: str):
+    """An optional module sits beside the real file, not the hook's link. — Claude Opus 5.6"""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     try:
-        import fast_player
-        return fast_player
+        return import_module(name)
     except ImportError:
         return None
     finally:

@@ -29,7 +29,8 @@ import Foundation
 // Pulls sound in 512-sample buffers, one buffer ahead, like a real 44.1 kHz speaker.
 final class Bench {
     let mode: String
-    var onset: UInt64 = 0, loudest: Float = 0, heard = 0
+    var onset: UInt64 = 0, loudest: Float = 0, heard = 0, ending: Float = 0
+    private var recent: Float = 0
     private var stopping = false
     private let done = DispatchSemaphore(value: 0), lock = NSLock()
     init(_ mode: String) { self.mode = mode }
@@ -88,6 +89,9 @@ final class Bench {
             for frame in 0..<count {
                 let level = abs(list[0].mData!.assumingMemoryBound(to: Float.self)[frame])
                 loudest = max(loudest, level)
+                // The peak over the last few milliseconds, sampled whenever it can still be heard.
+                recent = max(level, recent * 0.99)
+                if level >= GongVoice.audible { ending = recent }
                 guard level >= GongVoice.audible else { continue }
                 if heard == 0 { onset = output + UInt64(Double(frame) / 44100 * second) }
                 heard += 1
@@ -104,7 +108,9 @@ var results: [[String: Any]] = []
 let every = DispatchGroup(), lock = NSLock()
 for _ in 0..<times {
     let bench = Bench(mode)
-    guard let voice = GongVoice(Strike(file: "gong.wav", cents: 14, volume: volume), host: "host",
+    var hit = Strike(file: "gong.wav", cents: 14, volume: volume)
+    if arguments.count > 4 { hit.seconds = Double(arguments[4]); hit.fade = Double(arguments[5]) }
+    guard let voice = GongVoice(hit, host: "host",
                                 speaker: bench.speaker) else { fatalError("The gong was rejected") }
     every.enter()
     var accepted = false
@@ -112,6 +118,7 @@ for _ in 0..<times {
         lock.lock()
         let nanoseconds = Double(bench.onset) / AudioGetHostClockFrequency() * 1e9
         results.append(["finished": finished, "loudest": bench.loudest, "seconds": Double(bench.heard) / 44100,
+                        "ending": bench.ending,
                         "onset": nanoseconds])
         lock.unlock()
         every.leave()
@@ -194,9 +201,9 @@ class VoiceTests(unittest.TestCase):
         self.root=Path(temp.name)
         gong(self.root/'gong.wav')
 
-    def ring(self, mode='normal', volume=.4, times=1, host=True, **kw):
+    def ring(self, mode='normal', volume=.4, times=1, host=True, length=(), **kw):
         server=Host(self.root,**kw) if host else None
-        result=subprocess.run([str(self.build/'bench'),mode,str(volume),str(times)],cwd=self.root,timeout=30,
+        result=subprocess.run([str(self.build/'bench'),mode,str(volume),str(times),*map(str,length)],cwd=self.root,timeout=30,
                               capture_output=True,text=True)
         self.assertEqual(result.returncode,0,result.stderr)
         if server:
@@ -230,6 +237,25 @@ class VoiceTests(unittest.TestCase):
         self.assertAlmostEqual(hit["loudest"],.5,delta=.01)
         self.assertEqual(len(host.requests),1)
         self.assertAlmostEqual(host.requests[0][1]["peak"],.5,delta=.01)
+
+    def test_shorter_message_ends_the_ring_early_without_a_click(self):
+        # The length has to reach the speaker, not only the request. — Claude Opus 5.6
+        gong(self.root/'gong.wav',lead=.02,tone=1.5)
+        for mode in ('normal','mono'):
+            heard=[]
+            for length in ((.5,.3),(1,.3),()):
+                with self.subTest(mode=mode,length=length):
+                    [hit],_,host=self.ring(mode,length=length)
+                    heard.append(hit['seconds'])
+                    self.assertTrue(hit['finished'])
+                    self.assertAlmostEqual(hit['loudest'],.2,delta=.01)
+                    self.assertEqual(len(host.requests),1)
+                    if length:
+                        self.assertAlmostEqual(hit['seconds'],length[0]-.02,delta=.05)
+                        self.assertLess(hit['ending'],.02)
+                    (self.root/'host').unlink()
+            self.assertEqual(heard,sorted(heard))
+            self.assertGreater(heard[2],2.5*heard[0])
 
     def test_a_mono_headset_hears_both_sides(self):
         gong(self.root/'gong.wav',right=0)
@@ -288,7 +314,9 @@ class VoiceTests(unittest.TestCase):
         # Every one of these ends before the player opens a speaker or a socket.
         for arguments,code in [(['--afplay-started'],64),(['--play'],64),(['--play','missing.wav','5','.3'],69),
                                (['--play','../gong.wav','5','.3'],69),(['--play','gong.wav','99','.3'],69),
-                               (['--play','gong.wav','5','2'],69),(['--play','gong.wav','x','.3'],69)]:
+                               (['--play','gong.wav','5','2'],69),(['--play','gong.wav','x','.3'],69),
+                               (['--play','gong.wav','5','.3','1'],64),(['--play','gong.wav','5','.3','x','1'],69),
+                               (['--play','gong.wav','5','.3','0','0'],69),(['--play','gong.wav','5','.3','nan','1'],69)]:
             with self.subTest(arguments):
                 result=subprocess.run([str(self.build/'SendPlayer'),*arguments],cwd=self.root,timeout=10,
                                       stdin=subprocess.DEVNULL)

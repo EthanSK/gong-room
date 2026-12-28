@@ -30,8 +30,8 @@ enum Main {
             if let data = try? JSONSerialization.data(withJSONObject: ["state": state, "controls": controls]) {
                 print(String(decoding: data, as: UTF8.self))
             }
-        case "--play" where arguments.count == 4:
-            ringOnce(file: arguments[1], cents: arguments[2], volume: arguments[3])
+        case "--play" where arguments.count == 4 || arguments.count == 6:
+            ringOnce(arguments)
         case nil:
             serve()
         default: exit(64)
@@ -40,9 +40,15 @@ enum Main {
 
     // Exit 69 promises that nothing played, so the send hook's launcher can use afplay
     // without ringing twice. — Claude Opus 5.6
-    private static func ringOnce(file: String, cents: String, volume: String) {
-        guard let cents = Int(cents), let volume = Float(volume),
-              let voice = GongVoice(Strike(file: file, cents: cents, volume: volume)) else { exit(69) }
+    private static func ringOnce(_ arguments: [String]) {
+        guard let cents = Int(arguments[2]), let volume = Float(arguments[3]) else { exit(69) }
+        var hit = Strike(file: arguments[1], cents: cents, volume: volume)
+        if arguments.count == 6 {
+            guard let seconds = Double(arguments[4]), let fade = Double(arguments[5]) else { exit(69) }
+            hit.seconds = seconds
+            hit.fade = fade
+        }
+        guard let voice = GongVoice(hit) else { exit(69) }
         _ = voice.start(finished: { played in exit(played ? 0 : 69) })
         // The Mac reports a change of speakers on this loop.
         RunLoop.main.run()

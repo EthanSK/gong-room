@@ -115,3 +115,13 @@ The [website](https://ethansk.github.io/gong-room/) lets anyone play the gongs. 
 The unpacked sounds and the hook links can be rebuilt. The star file and `user-preferences.md` can't, and they aren't in the public repository, so restore them from the user's own backup. Then run `room.py --install --serve` with the Python 3 from their hook command. Look at any different file already in `~/.codex/hooks` before replacing it, and check that the UserPromptSubmit command still points to `~/.codex/hooks/send_sound.py`.
 
 Copying private choices to another Mac is a separate decision for the user.
+
+## Message-length sounds
+
+Ethan asked to use past-message telemetry so “long messages get long gong sounds”. **Ring longer for longer messages** on the local page shares one saved choice with Agent Flow's **Longer sounds for longer messages**. It is on by default; previews still play in full. User-requested — 2026-12-27.
+
+`assets/length.json` owns the ranges. Agent Flow derives its offline copy with `scripts/vendor-gong-room.py --length /path/to/gong-room`; change the original and regenerate rather than editing both. The private `assets/length-choice.json` owns the switch.
+
+`python3 -I -B scripts/message_length.py --calibrate` reads local Codex history and retains only the latest 2,000 authored word counts in the private `.send-lengths.json` beside the player. It excludes captured context and machine envelopes, and deduplicates forked messages by client ID. Count replies across chat origins. Never publish the private counts or message text.
+
+Agent Flow compares completed recordings by their audio duration because its saved word counts may include context. Start sounds can only estimate from recent recordings; never describe them as knowing the next message's length. After changing the native player, rebuild with the existing signing identity and restart the local page before verifying both warm and cold playback. Use silent fixtures or direct previews, never test Codex messages.

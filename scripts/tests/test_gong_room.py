@@ -13,6 +13,7 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from serve import make_server
+import message_length
 import send_sound
 
 
@@ -84,6 +85,30 @@ class RoomTests(unittest.TestCase):
                 else:
                     play.assert_not_called()
         self.assertEqual(send_sound.selected_tracks(self.rotation,self.bank),[])
+
+    def test_length_switch_is_shared_with_the_hook(self):
+        def turn(value,origin=self.url,body=None):
+            data=json.dumps({'match':value} if body is None else body).encode()
+            with urlopen(Request(self.url+'/api/length',data,{'Origin':origin,'Content-Type':'application/json'}),
+                         timeout=5) as response:
+                return json.load(response)['length']
+        self.assertTrue(self.select()['length'])
+        for value in (False,True):
+            self.assertIs(turn(value),value)
+            self.assertIs(self.select()['length'],value)
+            self.assertIs(message_length.is_on(self.bank),value)
+        for bad in ({'match':1},{'match':None},{'on':True},{'match':True,'id':'x'},[1]):
+            with self.assertRaises(HTTPError) as error:
+                turn(None,body=bad)
+            self.assertEqual(error.exception.code,400)
+            error.exception.close()
+        with self.assertRaises(HTTPError) as error:
+            turn(False,'https://example.com')
+        self.assertEqual(error.exception.code,403)
+        error.exception.close()
+        self.assertTrue(message_length.is_on(self.bank))
+        self.assertEqual((self.bank/'length-choice.json').stat().st_mode & 0o077,0)
+        self.assertFalse((self.bank/'stars.json').exists())
 
     def test_parallel_edits_keep_all_ids(self):
         keys=[t['id'] for t in self.rotation['tracks']]

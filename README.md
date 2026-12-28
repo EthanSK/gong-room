@@ -66,9 +66,23 @@ python3 ~/.codex/skills/gong-room/scripts/room.py --serve
 
 Each strike gets one steady gain, so nothing is squashed and long tails fade as they did before. A few deep gongs stay a little quieter, because any more gain could clip.
 
+### Ring longer for longer messages
+
+A short message gets a short ring and a long one lets the gong ring out. Each message is compared with your last 2,000, so the range fits how you write. A gong fades early and never plays past its natural ending.
+
+This is on by default. **Ring longer for longer messages** on your page turns it off, and [Agent Flow](https://ethansk.github.io/AgentFlow/) shares the switch for its start and stop sounds. Previews play in full.
+
+It starts with a general guess and learns as you send. To start from the Codex messages already on your Mac, run this once:
+
+```sh
+python3 ~/.codex/skills/gong-room/scripts/message_length.py --calibrate
+```
+
+Only the number of words in each message is saved. Text you select, files you attach and anything Codex adds aren't counted. The ranges are in [length.json](assets/length.json).
+
 ### Hear it sooner
 
-This builds a local player for sends, whether the page is open or closed. It uses the output time of the first audible sample in each gong to ask Soundpost to lower Spotify. If the player is unavailable, the Mac can still play the gong without lowering Spotify.
+This builds a local player for sends, whether the page is open or closed. It uses the output time of the first audible sample in each gong to ask Soundpost to lower Spotify. If the player is unavailable, the Mac can still play the gong without lowering Spotify. Run it again after an update that changes the player.
 
 ```sh
 python3 ~/.codex/skills/gong-room/scripts/enable_fast.py
@@ -109,7 +123,7 @@ Agent Flow goes back to its own copy.
 
 ## Privacy
 
-The installed sounds play locally. Gong Room reads your chat on your Mac to see that a message was sent, and never saves or sends its text. Your stars stay in `assets/stars.json`, which Git ignores.
+The installed sounds play locally. Gong Room reads your chat on your Mac to see that a message was sent, and never saves or sends its text. It keeps the word counts of your last 2,000 messages in `~/.codex/hooks/send-gongs/.send-lengths.json`. Your stars stay in `assets/stars.json`, which Git ignores.
 
 ## Work on it
 

@@ -11,6 +11,7 @@ let audioContext, output, active, selected, frame, request=0, bundled;
 const starPath='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.3l3.04 6.15 6.8 1-4.92 4.8 1.16 6.77L12 17.82l-6.08 3.2 1.16-6.77-4.92-4.8 6.8-1z"/></svg>';
 const playIcon='<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 2a1 1 0 0 1 1.53-.85l9.1 6a1 1 0 0 1 0 1.7l-9.1 6A1 1 0 0 1 3 14Z"/></svg>';
 const hitIcon='<svg aria-hidden="true" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M1 6v4m4-7v10M9 1v14m4-10v6"/></svg>';
+const lengthMatch=lengthSwitch();
 const stars=new Set(), pending=new Set();
 const designer=t=>t.maker;
 const shuffle=q('#shuffle'), state=q('#save-state'), retry=q('#retry');
@@ -58,9 +59,10 @@ async function refreshStars(){
   try{
     const result=await fetch('/api/stars',{cache:'no-store',signal:AbortSignal.timeout(5000)});
     if(!result.ok)throw Error();
-    const {stars:ids,defaults,amount}=await result.json();
+    const {stars:ids,defaults,amount,length}=await result.json();
     if(token!==reading)return;
     matchLevel.receive(amount);
+    lengthMatch.receive(length);
     if(ids!==null&&!Array.isArray(ids))throw Error();
     stars.clear();
     for(const id of ids||[])if(rows.has(id))stars.add(id);

@@ -25,7 +25,8 @@ def build(out=AUDIO):
         content=(root/part).read_text()
         if part=='player.js':
             variation=(BANK.parent/'site/variation.js').read_text()
-            content=variation+'\n'+(root/'match.js').read_text()+'\n'+content+'\n'+(root/'dip.js').read_text()
+            content='\n'.join([variation,(root/'match.js').read_text(),(root/'length.js').read_text(),
+                               content,(root/'dip.js').read_text()])
         html=html.replace(token,content)
     html=html.replace('<!--RIDGES-->',ridges()).replace('/*TRACKS*/',json.dumps(tracks,separators=(',',':')))
     html=html.replace('/*MP3*/',json.dumps(audio,separators=(',',':')))

@@ -12,6 +12,10 @@ struct Strike: Decodable {
     let file: String
     let cents: Int
     let volume: Float
+    // message_length.py stops a gong early for a shorter message. Without these it rings
+    // in full. — Claude Opus 5.6
+    var seconds: Double?
+    var fade: Double?
 }
 
 final class GongVoice {
@@ -42,6 +46,9 @@ final class GongVoice {
               Array(audio[16..<28]) == [16,0,0,0,1,0,2,0,128,187,0,0],
               Array(audio[32..<36]) == [4,0,16,0],
               let sound = Self.samples(in: audio) else { return nil }
+        let seconds = hit.seconds ?? .infinity, fade = hit.fade ?? 0
+        guard seconds > 0, fade >= 0 else { return nil }
+        let frames = Int(min(Double(sound.count / 4), seconds * 48000))
         var wake = semaphore_t()
         guard semaphore_create(mach_task_self_, &wake, SYNC_POLICY_FIFO, 0) == KERN_SUCCESS else { return nil }
         self.wake = wake
@@ -53,7 +60,8 @@ final class GongVoice {
         reports = .allocate(capacity: Reel.capacity)
         reports.initialize(repeating: Report(), count: Reel.capacity)
         reel = .allocate(capacity: 1)
-        reel.initialize(to: Reel(pcm: pcm, frames: sound.count / 4, gain: hit.volume, audible: Self.audible,
+        reel.initialize(to: Reel(pcm: pcm, frames: frames, fade: Int(min(Double(frames), fade * 48000)),
+                                 gain: hit.volume, audible: Self.audible,
                                  ticksPerFrame: AudioGetHostClockFrequency() / rate, wake: wake, reports: reports))
     }
 
@@ -243,6 +251,7 @@ private struct Reel {
     static let capacity = 16
     let pcm: UnsafeMutablePointer<Int16>
     let frames: Int
+    let fade: Int
     let gain: Float
     let audible: Float
     let ticksPerFrame: Double
@@ -254,10 +263,11 @@ private struct Reel {
     private var cycleStart = 0
     private var cycleTime: UInt64 = 0
 
-    init(pcm: UnsafeMutablePointer<Int16>, frames: Int, gain: Float, audible: Float, ticksPerFrame: Double,
+    init(pcm: UnsafeMutablePointer<Int16>, frames: Int, fade: Int, gain: Float, audible: Float, ticksPerFrame: Double,
          wake: semaphore_t, reports: UnsafeMutablePointer<Report>) {
         self.pcm = pcm
         self.frames = frames
+        self.fade = fade
         self.gain = gain
         self.audible = audible
         self.ticksPerFrame = ticksPerFrame
@@ -273,10 +283,17 @@ private struct Reel {
 
     mutating func fill(_ out: UnsafeMutablePointer<Float>, count: Int, mono: Bool) {
         let ready = min(count, frames - next)
-        let scale = gain / 32768
+        let full = gain / 32768
         var peak: Float = 0
         var onset = -1
         for frame in 0..<ready {
+            var scale = full
+            let remaining = frames - next - frame
+            if remaining < fade {
+                // A smooth curve, so cutting a loud ring short doesn't click.
+                let left = Float(remaining) / Float(fade)
+                scale *= left * left * (3 - 2 * left)
+            }
             var left = Float(pcm[2 * (next + frame)]) * scale
             let right = Float(pcm[2 * (next + frame) + 1]) * scale
             if mono {

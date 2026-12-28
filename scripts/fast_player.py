@@ -9,13 +9,17 @@ import subprocess
 import threading
 
 
-def request(audio, path, cents, volume):
+def request(audio, path, cents, volume, ring=None):
     """An absent listener is a normal cold start. Only retry a definite miss. — GPT-6.3 Astra"""
+    hit = dict(file=path.name, cents=cents, volume=volume)
+    if ring:
+        # A player built before lengths ignores these and rings in full. — Claude Opus 5.6
+        hit.update(seconds=round(ring[0], 3), fade=round(ring[1], 3))
     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
         client.settimeout(.5)
         try:
             client.connect(str(audio / ".player.sock"))
-            client.sendall(json.dumps(dict(file=path.name, cents=cents, volume=volume)).encode()+b"\n")
+            client.sendall(json.dumps(hit).encode()+b"\n")
         except OSError:
             return "unavailable"
         try:

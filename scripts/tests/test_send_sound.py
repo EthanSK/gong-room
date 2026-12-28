@@ -5,7 +5,9 @@ Run python3 -m unittest discover -s ~/.codex/hooks/tests -p test_send_sound.py.
 from contextlib import ExitStack
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import itertools
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -13,6 +15,7 @@ import time
 import unittest
 from unittest.mock import patch
 import uuid
+import wave
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import send_sound as sound
@@ -58,7 +61,7 @@ class SendSoundTests(unittest.TestCase):
             choice.write_text("81")
             sound.play_random(time.monotonic(), "cold")
             command = self.player.call_args.args[0]
-            self.assertEqual((command[7], command[10]), ("0.81", "0.81"))
+            self.assertEqual((command[7], command[12]), ("0.81", "0.81"))
         self.assertEqual([json.loads(x)["volume"] for x in self.history.read_text().splitlines()], [1, .81])
         for invalid in ("-1", "0", "101", "true", "75.5", "bad", "null"):
             choice.write_text(invalid)
@@ -91,8 +94,8 @@ class SendSoundTests(unittest.TestCase):
             entry = json.loads(self.history.read_text().splitlines()[-1])
             self.assertEqual((entry["status"], entry["player"]), ("started", "cold"))
             self.assertEqual(args[:5], ["/bin/sh", "-c", sound.COLD, "gong-room", str(client)])
-            self.assertEqual(args[5:8], [Path(args[-1]).name, str(entry["cents"]), "0.35"])
-            self.assertEqual(args[8:13], ["/usr/bin/afplay", "-v", "0.35", "-q", "1"])
+            self.assertEqual(args[5:10], [Path(args[-1]).name, str(entry["cents"]), "0.35", "", ""])
+            self.assertEqual(args[10:15], ["/usr/bin/afplay", "-v", "0.35", "-q", "1"])
             self.assertEqual(self.player.call_args.kwargs["cwd"], self.bank)
             self.assertTrue(self.player.call_args.kwargs["start_new_session"])
             for change in (lambda: client.chmod(0o777), client.unlink):
@@ -113,6 +116,47 @@ class SendSoundTests(unittest.TestCase):
                 self.message()
                 sound.play_for_submission(self.hook)
                 self.assertEqual(self.player.call_count, expected)
+
+    def test_message_length_reaches_whichever_player_rings(self):
+        # Ethan asked for “long messages get long gong sounds”, so every player has to
+        # follow it, and turning it off has to give back the old commands. — Claude Opus 5.6
+        shutil.copy(Path(sound.__file__).resolve().parents[1] / "assets/length.json", self.bank)
+        for path in self.bank.glob("*.wav"):
+            with wave.open(str(path), "wb") as gong:
+                gong.setparams((2, 2, 48000, 0, "NONE", ""))
+                gong.writeframes(bytes(4 * 48000 * 8))
+        (self.bank / "SendPlayer").touch(mode=0o700)
+        self.bank.chmod(0o700)
+        short, long = "private words", "private words " * 200
+        with (patch.object(sound, "AUDIO", self.bank),
+              patch.object(Path, "is_socket", return_value=True),
+              patch("fast_player.request", side_effect=["started", "started", "unavailable", "unavailable"]) as warm):
+            rings = []
+            for prompt in (short, long):
+                self.message(prompt)
+                sound.play_for_submission(dict(self.hook, prompt=prompt))
+                rings.append(warm.call_args.kwargs["ring"])
+            self.player.assert_not_called()
+            self.assertLess(rings[0][0], 2)
+            self.assertGreater(rings[1][0], 6)
+            self.message(short)
+            sound.play_for_submission(dict(self.hook, prompt=short))
+            command = self.player.call_args.args[0]
+            seconds, fade = command[8:10]
+            self.assertAlmostEqual(float(seconds), rings[0][0], delta=.2)
+            self.assertEqual(command[10:17], [sys.executable, "-I", "-B", str(Path(sound.__file__).with_name(
+                "message_length.py")), "--fade", seconds, fade])
+            self.assertEqual(command[17], "/usr/bin/afplay")
+            (self.bank / "length-choice.json").write_text('{"match": false}')
+            self.message(long)
+            sound.play_for_submission(dict(self.hook, prompt=long))
+            self.assertIsNone(warm.call_args.kwargs["ring"])
+            self.assertEqual(self.player.call_args.args[0][8:11], ["", "", "/usr/bin/afplay"])
+        self.assertEqual(self.player.call_count, 2)
+        entries = [json.loads(line) for line in self.history.read_text().splitlines()]
+        self.assertEqual([entry.get("words") for entry in entries if entry["status"] == "started"], [2, 400, 2, None])
+        self.assertEqual(json.loads((self.bank / ".send-lengths.json").read_text()), {"words": [2, 400, 2]})
+        self.assertNotIn("private", self.history.read_text())
 
     def test_accepted_desktop_message_and_followup(self):
         self.message()
@@ -348,20 +392,22 @@ class SendSoundTests(unittest.TestCase):
 class ColdLauncherTests(unittest.TestCase):
     """Run the real launcher with stand-ins for both players. Neither makes a sound. — Claude Opus 5.6"""
     def test_afplay_takes_over_only_when_nothing_played(self):
-        for ending, falls_back in [("exit 0", False), ("exit 1", False), ("kill -TERM $$", False),
-                                   ("exit 134", False), ("exit 137", False), ("kill -KILL $$", False), ("exit 64", True),
-                                   ("exit 69", True), ("not executable", True), (None, True)]:
-            with self.subTest(ending), tempfile.TemporaryDirectory(prefix="a $HOME 'b") as folder:
+        endings = [("exit 0", False), ("exit 1", False), ("kill -TERM $$", False),
+                   ("exit 134", False), ("exit 137", False), ("kill -KILL $$", False), ("exit 64", True),
+                   ("exit 69", True), ("not executable", True), (None, True)]
+        for (ending, falls_back), ring in itertools.product(endings, ([], ["1.5", "0.6"])):
+            with self.subTest(ending, ring=ring), tempfile.TemporaryDirectory(prefix="a $HOME 'b") as folder:
                 log = Path(folder) / "log"
                 client = Path(folder) / "SendPlayer"
                 if ending:
                     client.write_text('#!/bin/sh\nprintf "%s\\n" "$@" >> log\n' + ending + "\n")
                     client.chmod(0o600 if ending == "not executable" else 0o700)
                 subprocess.run(["/bin/sh", "-c", sound.COLD, "gong-room", str(client), "one gong.wav", "-7", "0.35",
+                                *(ring or ["", ""]),
                                 "/bin/sh", "-c", 'printf "%s\\n" fallback "$1" >> log', "", "a 'path'.wav"],
                                cwd=folder, stderr=subprocess.DEVNULL, timeout=10)
                 lines = log.read_text().splitlines()
-                tried = [] if ending in (None, "not executable") else ["--play", "one gong.wav", "-7", "0.35"]
+                tried = [] if ending in (None, "not executable") else ["--play", "one gong.wav", "-7", "0.35", *ring]
                 self.assertEqual(lines, tried + (["fallback", "a 'path'.wav"] if falls_back else []))
 
 

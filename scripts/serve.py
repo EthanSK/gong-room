@@ -13,6 +13,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from send_sound import BANK, read_stars, audio_directory
 import level_match
+import message_length
 from fast_player import installed_player
 
 out=audio_directory(BANK)
@@ -118,7 +119,7 @@ class Audition(BaseHTTPRequestHandler):
 
     def do_POST(self):
         # Only this page can change one known sound at a time. — GPT-6.3 Astra
-        if self.path not in ('/api/stars','/api/match','/api/dip') or self.headers.get('Host')!=self.server.host:
+        if self.path not in ('/api/stars','/api/match','/api/length','/api/dip') or self.headers.get('Host')!=self.server.host:
             self.send_error(404)
             return
         if self.headers.get('Origin')!='http://'+self.server.host or self.headers.get_content_type()!='application/json':
@@ -138,6 +139,13 @@ class Audition(BaseHTTPRequestHandler):
                 if not isinstance(data,dict) or set(data)!={'amount'}:
                     raise ValueError
                 level_match.set_strength(self.server.bank,audio_directory(self.server.bank),data['amount'])
+                self.selection(read_stars(self.server.bank))
+                return
+            if self.path=='/api/length':
+                if not isinstance(data,dict) or set(data)!={'match'}:
+                    raise ValueError
+                with self.server.lock:
+                    message_length.set_on(self.server.bank,data['match'])
                 self.selection(read_stars(self.server.bank))
                 return
             if (not isinstance(data,dict) or set(data)!={'id','starred'} or
@@ -163,7 +171,8 @@ class Audition(BaseHTTPRequestHandler):
 
     def selection(self,stars,head=False):
         data={'stars':stars,'defaults':self.server.defaults,
-              'amount':level_match.strength(audio_directory(self.server.bank))}
+              'amount':level_match.strength(audio_directory(self.server.bank)),
+              'length':message_length.is_on(self.server.bank)}
         self.respond(json.dumps(data).encode(),'application/json',head)
 
     def respond(self,raw,typ,head):
