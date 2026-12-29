@@ -30,6 +30,8 @@ class SendSoundTests(unittest.TestCase):
         patches = ExitStack()
         self.addCleanup(patches.close)
         patches.enter_context(patch.object(sound, "HISTORY", self.history))
+        self.mute = self.path.parent / ".sound-effects-muted"
+        patches.enter_context(patch.object(sound, "AGENT_FLOW_MUTE", self.mute))
         self.bank = self.path.parent / 'bank'
         self.bank.mkdir()
         tracks = [dict(id=k, cents=13, strikes=[dict(file=k+s) for s in 'AB']) for k in 'xyz']
@@ -195,6 +197,23 @@ class SendSoundTests(unittest.TestCase):
         self.assertTrue(Path(args[-1]).is_file())
         self.assertTrue(self.player.call_args.kwargs["start_new_session"])
         self.assertNotIn("private example", self.history.read_text())
+
+    def test_agent_flow_mute_skips_every_player_and_never_replays_a_muted_send(self):
+        stars = self.bank / "stars.json"
+        stars.write_text('["x"]')
+        self.mute.touch()
+        self.message()
+        with patch.object(sound, "play_random") as playback:
+            sound.play_for_submission(self.hook)
+            self.assertEqual(json.loads(self.history.read_text().splitlines()[-1])["status"], "muted")
+            self.mute.unlink()
+            sound.play_for_submission(self.hook)
+            playback.assert_not_called()
+            self.message()
+            sound.play_for_submission(self.hook)
+            playback.assert_called_once()
+        self.assertEqual(stars.read_text(), '["x"]')
+        self.player.assert_not_called()
 
     def test_sends_ring_without_the_optional_quiet_hours_skill(self):
         # A new user has no quiet hours to respect. — Claude Opus 5.6

@@ -24,6 +24,7 @@ BANK = Path(__file__).resolve().parents[1] / "assets"
 AUDIO = HERE / "send-gongs"
 PITCH_FILE = ".send-pitch.json"
 HISTORY = HERE / "send-sound-history.jsonl"
+AGENT_FLOW_MUTE = Path.home() / "Library/Application Support/AgentFlow/.sound-effects-muted"
 DESKTOP_SENDS = {"composer", "queue", "side_chat", "queued_side_chat", "edit_user_message",
                  "notification_reply", "avatar_quick_chat", "avatar_follow_up"}
 # Quiet hours come from a separate, optional skill. None means it isn't installed, so
@@ -47,6 +48,11 @@ def play_for_submission(event: dict) -> None:
             return
         if quiet_hours and quiet_hours.current_state().silences_completion_sound():
             record("quiet", started, message_id)
+            return
+        # Agent Flow’s speaker button mutes automatic effects, including the
+        # Codex send gong, without editing the starred rotation. — GPT-6.3 Astra
+        if AGENT_FLOW_MUTE.exists():
+            record("muted", started, message_id)
             return
         play_random(started, message_id, event["prompt"])
     except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as error:

@@ -68,6 +68,8 @@ For louder or quieter **Codex sends** on this Mac, use the private `~/.codex/hoo
 
 [Agent Flow](https://ethansk.github.io/AgentFlow/) includes an offline Gong Room starter set from build 644. It is on by default and works without this skill. When the skill is installed, Agent Flow uses its catalogue, stars and unpacked sounds. Open **Sound Effects** to choose recording sounds. **Use My Picks** applies the start and end choices. The gong stars control Codex sends independently.
 
+The recorder bar’s speaker button also mutes Codex sends. Agent Flow owns the marker at `~/Library/Application Support/AgentFlow/.sound-effects-muted`. When it exists, the hook logs `muted` and skips all players. Leave the stars, pitch and volume alone. Previews still work.
+
 It reads these paths, so keep them and their formats stable:
 
 - `assets/rotation.json` and `assets/stars.json` in this folder. Agent Flow changes one star at a time and takes the `assets/.stars.lock` file lock first, like the page does.
