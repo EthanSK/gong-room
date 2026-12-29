@@ -34,7 +34,7 @@ import sys
 import wave
 
 ROOT = Path(__file__).resolve().parents[1]
-METHOD = 3  # Raise this if the measurement changes, so every strike is measured again.
+METHOD = 4  # Raise this if the measurement changes, so every strike is measured again.
 # No matched strike peaks above this many dB. The gap covers MP3 decoding and pitch changes,
 # which can both land a little higher than the original samples.
 CEILING = -2.0
@@ -80,8 +80,25 @@ def up_cents(limit, ring_hz):
 
 # Listening
 
-def momentary(left, right):
-    """Maximum 400 ms K-weighted loudness, sampled every 100 ms at 48 kHz. — GPT-6.3 Astra"""
+def ring_end(blocks, peak_window, duration):
+    """Measure a useful end for sends. Keep the full recording for previews. — GPT-6.3 Astra"""
+    # A tail with "pretty much nothing happening" can last several seconds.
+    # Read backwards through the same stereo 100 ms blocks as the loudness
+    # meter. Keep later swells AND at least 99.9% of the weighted energy.
+    quiet = peak_window / 4 * 10 ** (-24 / 10)
+    budget = sum(blocks) * .001
+    for index in reversed(range(len(blocks))):
+        budget -= blocks[index]
+        if blocks[index] >= quiet or budget <= 0:
+            end = (index + 1) / 10
+            # Ignore ordinary short decays. Leave half a second beyond the
+            # last significant sound for the player's smooth release.
+            return round(end + .5, 1) if duration - end >= 2 else None
+    return None
+
+
+def momentary_and_ring(left, right):
+    """Maximum 400 ms K-weighted loudness and measured end of the ring. — GPT-6.3 Astra"""
     # ITU-R BS.1770, Annex 1, tables 1 and 2. Keep the two channels independent.
     # Pad the last block so even a tap shorter than a meter window registers.
     step = RATE // 10
@@ -100,7 +117,8 @@ def momentary(left, right):
                 total += z*z
             blocks[n] += total
     power = max(sum(blocks[n:n+4]) for n in range(len(blocks)-3))
-    return -0.691 + 10 * math.log10(power / (4 * step * 32768**2))
+    level = -0.691 + 10 * math.log10(power / (4 * step * 32768**2))
+    return level, ring_end(blocks, power, len(left) / RATE)
 
 def measure(wav_bytes):
     left, right = channels(wav_bytes)
@@ -123,7 +141,7 @@ def measure(wav_bytes):
         held = [keep * before + (1 - keep) * now for before, now in zip(held, power)]
         loudest = max(loudest, sensation(held))
     strike = 10 / SOFTEN * math.log10(loudest / LONE)
-    level = momentary(left, right)
+    level, end = momentary_and_ring(left, right)
     # The band model alone left a 28 dB gap between momentary levels. Give
     # the meter more weight, retaining some sensitivity to short hits and bass.
     # One gain still applies to the whole file, including the uncompressed tail.
@@ -135,7 +153,7 @@ def measure(wav_bytes):
         if half <= 0:
             break
     return {"loudness": round(0.6 * level + 0.4 * strike, 2),
-            "ringHz": round(k * RATE / FRAME),
+            "ringHz": round(k * RATE / FRAME), "ringSeconds": end,
             "momentaryLUFS": round(level, 2), "strikeDb": round(strike, 2),
             "peakDb": round(20 * math.log10(peak / 32768), 2)}
 
@@ -216,9 +234,11 @@ def read(root):
     saved = root / "assets/loudness.json"
     kept = json.loads(saved.read_bytes()) if saved.is_file() else {}
     if kept.get("method") != METHOD:
-        kept = {"strikes": {}}
+        # The user’s matching target survives a new measurement method.
+        kept = {"strikes": {}, "target": kept.get("target")}
     known = {name: heard for name, heard in kept["strikes"].items()
-             if name in files and heard["crc"] == files[name][1] and "ringHz" in heard}
+             if name in files and heard["crc"] == files[name][1]
+             and "ringHz" in heard and "ringSeconds" in heard}
     return rotation, files, known, kept.get("target")
 
 
@@ -227,8 +247,9 @@ def strikes(rotation):
 
 
 def settings(track, measurement, target):
-    """Derive both playback settings from the same recording. — GPT-6.3 Astra"""
+    """Derive all playback settings from the same recording. — GPT-6.3 Astra"""
     return {"gainDb": gain(measurement, target),
+            "ringSeconds": measurement["ringSeconds"],
             "upCents": up_cents(track["cents"], measurement["ringHz"])}
 
 

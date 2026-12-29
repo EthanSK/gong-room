@@ -42,6 +42,23 @@ def heard(samples, right=None):
 
 
 class ListeningTests(unittest.TestCase):
+    def test_only_a_long_quiet_tail_shortens_the_ring(self):
+        loud = [1.] * 20
+        faint = [.00001] * 40
+        self.assertEqual(loudness.ring_end(loud + faint, 4, 6), 2.5)
+        self.assertIsNone(loudness.ring_end(loud + faint[:12], 4, 3.2))
+        self.assertIsNone(loudness.ring_end(loud + faint + [0.01], 4, 6.1))
+        # A soft but sustained note still has enough energy to keep.
+        self.assertIsNone(loudness.ring_end(loud + [.003] * 40, 4, 6))
+
+    def test_late_swell_on_the_other_channel_keeps_the_original_ending(self):
+        note = tone([360], .5)
+        quiet = [0] * (3 * 48000)
+        left = note + quiet
+        cut = loudness.measure(wav(left))["ringSeconds"]
+        self.assertAlmostEqual(cut, 1, delta=.11)
+        self.assertIsNone(loudness.measure(wav(left, quiet + note))["ringSeconds"])
+
     def test_pitch_follows_the_ringing_sound_on_either_channel(self):
         for hz, cap in [(190, 14), (515, 7), (900, 0)]:
             note = tone([hz], 0.5)
@@ -73,7 +90,7 @@ class ListeningTests(unittest.TestCase):
 
     def test_a_tap_sounds_quieter_than_a_held_note(self):
         held, tap = [loudness.measure(wav(tone([1000], length))) for length in (1, 0.07)]
-        gap = {key: held[key] - tap[key] for key in held}
+        gap = {key: held[key] - tap[key] for key in ("strikeDb", "loudness", "momentaryLUFS")}
         self.assertGreater(gap["strikeDb"], 1.5)
         self.assertLess(gap["strikeDb"], 5.5)
         # The short strike model tempers the extra boost a 400 ms meter would give a click.
@@ -153,8 +170,20 @@ class LibraryTests(unittest.TestCase):
         rotation = json.loads(self.catalogue.read_bytes())
         for hit in loudness.strikes(rotation):
             del hit["gainDb"]
+            self.assertIsNone(hit.pop("ringSeconds"))
             self.assertEqual(hit.pop("upCents"), 15 if hit["file"].startswith("Low") else 0)
         self.assertEqual(rotation, original)
+
+    def test_missing_tail_is_remeasured_without_moving_the_target(self):
+        loudness.refresh(self.root)
+        saved = json.loads(self.saved.read_bytes())
+        del saved["strikes"]["Low-A"]["ringSeconds"]
+        saved["target"] = -29
+        self.saved.write_text(json.dumps(saved))
+        self.assertIn("Low-A", loudness.stale(self.root))
+        self.assertEqual(loudness.refresh(self.root), ["Low-A"])
+        self.assertEqual(json.loads(self.saved.read_bytes())["target"], -29)
+        self.assertFalse(loudness.stale(self.root))
 
     def test_stale_pitch_limit_is_fixed_without_remeasuring(self):
         loudness.refresh(self.root)

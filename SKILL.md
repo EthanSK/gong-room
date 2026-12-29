@@ -133,6 +133,8 @@ Ethan asked to use past-message telemetry so “long messages get long gong soun
 
 `assets/length.json` owns the ranges. Agent Flow derives its offline copy with `scripts/vendor-gong-room.py --length /path/to/gong-room`; change the original and regenerate rather than editing both. The private `assets/length-choice.json` owns the switch.
 
+For Codex sends, a long message can let the gong ring out without a long tail with “pretty much nothing happening”. The loudness meter checks each strike for later swells before it sets `ringSeconds` in the catalogue. With length matching on, that is the longest ring for that strike. A missing or null value keeps the original range. Previews and the recordings stay complete. User-requested — 2026-12-29.
+
 `python3 -I -B scripts/message_length.py --calibrate` reads local Codex history and retains only the latest 2,000 authored word counts in the private `.send-lengths.json` beside the player. It excludes captured context and machine envelopes, and deduplicates forked messages by client ID. Count replies across chat origins. Never publish the private counts or message text.
 
 Agent Flow compares completed recordings by their audio duration because its saved word counts may include context. Start sounds can only estimate from recent recordings; never describe them as knowing the next message's length. After changing the native player, rebuild with the existing signing identity and restart the local page before verifying both warm and cold playback. Use silent fixtures or direct previews, never test Codex messages.

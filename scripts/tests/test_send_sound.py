@@ -117,6 +117,32 @@ class SendSoundTests(unittest.TestCase):
                 sound.play_for_submission(self.hook)
                 self.assertEqual(self.player.call_count, expected)
 
+    def test_each_take_sets_its_own_maximum_on_warm_cold_and_fallback_players(self):
+        shutil.copy(Path(sound.__file__).resolve().parents[1] / "assets/length.json", self.bank)
+        track = json.loads(self.manifest.read_text())["tracks"][0]
+        for hit, end in zip(track["strikes"], (4.1, 5.3)):
+            hit["ringSeconds"] = end
+            with wave.open(str(self.bank / (hit["file"] + ".wav")), "wb") as out:
+                out.setparams((2, 2, 48000, 0, "NONE", ""))
+                out.writeframes(bytes(4 * 48000 * 9))
+        self.bank.chmod(0o700)
+        player = self.bank / "SendPlayer"
+        player.touch(mode=0o700)
+        with (patch.object(sound, "AUDIO", self.bank),
+              patch.object(sound, "choose_strike", side_effect=[(track, i, 0) for i in (0, 1, 0)]),
+              patch.object(Path, "is_socket", return_value=True),
+              patch("fast_player.request", side_effect=["started", "unavailable", "unavailable"]) as warm):
+            for i in range(3):
+                if i == 2:
+                    player.unlink()
+                prompt = "word " * (1000 + i)
+                self.message(prompt)
+                sound.play_for_submission(dict(self.hook, prompt=prompt))
+        self.assertAlmostEqual(warm.call_args_list[0].kwargs["ring"][0], 4.1)
+        cold, fallback = [call.args[0] for call in self.player.call_args_list]
+        self.assertEqual(cold[8:10], ["5.300", "0.900"])
+        self.assertEqual(fallback[4:8], ["--fade", "4.100", "0.900", "/usr/bin/afplay"])
+
     def test_message_length_reaches_whichever_player_rings(self):
         # Ethan asked for “long messages get long gong sounds”, so every player has to
         # follow it, and turning it off has to give back the old commands. — Claude Opus 5.6

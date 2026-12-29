@@ -90,7 +90,8 @@ def play_random(started: float, message_id: str, prompt: str = "") -> None:
     with locked_history() as (log, lines):
         # Hold the lock only through launch so concurrent sends can't repeat a gong.
         gong, strike, cents = choose_strike(tracks, list(recent_starts(lines)), vary=vary_pitch(audio))
-        stem = gong["strikes"][strike]["file"]
+        hit = gong["strikes"][strike]
+        stem = hit["file"]
         path = audio / (stem + ".wav")
         # macOS can expose the same folder as /var and /private/var. Resolve
         # both sides while still rejecting files outside the sound bank.
@@ -102,7 +103,7 @@ def play_random(started: float, message_id: str, prompt: str = "") -> None:
         # message never narrows the starred set. — Claude Opus 5.6
         lengths = sibling("message_length")
         words = lengths.authored_words(prompt) if lengths else None
-        ring = lengths.ring(words, path, BANK, audio) if lengths else None
+        ring = lengths.ring(words, path, BANK, audio, hit.get("ringSeconds")) if lengths else None
         details = {}
         if ring:
             seconds, fade = (f"{n:.3f}" for n in ring)

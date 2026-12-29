@@ -68,7 +68,7 @@ Each strike gets one steady gain, so nothing is squashed and long tails fade as 
 
 ### Ring longer for longer messages
 
-A short message gets a short ring and a long one lets the gong ring out. Each message is compared with your last 2,000, so the range fits how you write. A gong fades early and never plays past its natural ending.
+A short message gets a short ring and a long one lets the gong ring out. Each message is compared with your last 2,000, so the range fits how you write. For Codex sends, each strike fades out sooner if it has a long, faint tail. A quiet pause before a later swell keeps the swell in the measurement.
 
 This is on by default. **Ring longer for longer messages** on your page turns it off, and [Agent Flow](https://ethansk.github.io/AgentFlow/) shares the switch for its start and stop sounds. Previews play in full.
 

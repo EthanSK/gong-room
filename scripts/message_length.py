@@ -9,7 +9,8 @@ gong if raw word counts set the length.
 - assets/length.json holds every number. Agent Flow reads the same file, so never copy one
   into code. Agent Flow ranks recordings by their seconds, because its saved word counts
   include attached context.
-- A gong is only ever shortened. Its own ending is the longest it can ring.
+- A gong is only ever shortened. Use the end of this strike's audible decay
+  when the meter found a long faint tail. Previews still use the original.
 
 What the numbers in length.json do:
 - history: how many recent messages to compare with. recent: how many recordings Agent Flow
@@ -42,7 +43,8 @@ COUNTS = ".send-lengths.json"
 CHOICE = "length-choice.json"
 
 
-def ring(words: int | None, sound: Path, bank: Path, audio: Path) -> tuple[float, float] | None:
+def ring(words: int | None, sound: Path, bank: Path, audio: Path,
+         ring_end: float | None = None) -> tuple[float, float] | None:
     """Seconds to play and how many of those fade out. None plays the whole gong."""
     if words is None or not is_on(bank):
         return None
@@ -50,21 +52,28 @@ def ring(words: int | None, sound: Path, bank: Path, audio: Path) -> tuple[float
         with wave.open(str(sound)) as file:
             natural = file.getnframes() / file.getframerate()
         policy = load_policy(bank)
-        return gong_length(policy, rank(words, load_counts(audio), policy["starting"]["words"]), natural)
+        place = rank(words, load_counts(audio), policy["starting"]["words"])
+        return gong_length(policy, place, natural, ring_end)
     except (OSError, EOFError, ValueError, KeyError, TypeError, ArithmeticError, wave.Error):
         return None  # A damaged setting should cost you the length, not the gong. - Claude Opus 5.6
 
 
-def gong_length(policy: dict, place: float, natural: float) -> tuple[float, float] | None:
+def gong_length(policy: dict, place: float, natural: float,
+                ring_end: float | None = None) -> tuple[float, float] | None:
     """Equal steps in rank sound like equal steps in length, so multiply rather than add.
 
-    Every gong starts from the same short ring and ends at its own full one. A fixed longest
-    ring would leave a naturally short gong the same for most messages. - Claude Opus 5.6
+    Scale the whole range to the measured ending instead of capping the result.
+    Otherwise the longest messages would all get the same ring. — GPT-6.3 Astra
     """
-    shortest = min(policy["gong"]["shortest"], policy["gong"]["share"] * natural)
-    seconds = shortest * (natural / shortest) ** place
-    # A small cut needs only a small fade, because the end of a gong is nearly silent.
+    longest = ring_end if type(ring_end) in (float, int) and 0 < ring_end < natural else natural
+    shortest = min(policy["gong"]["shortest"], policy["gong"]["share"] * longest)
+    seconds = shortest * (longest / shortest) ** place
+    # At the top of the range keep the body of the strike intact. Give a
+    # trimmed ending the same gentle release as the shortest ring. Using
+    # longest - seconds alone would skip the fade and play the full WAV.
     fade = min(policy["fade"] * seconds, natural - seconds)
+    if longest < natural:
+        fade = min(fade, (longest - seconds) + policy["fade"] * shortest)
     return (seconds, fade) if fade > .02 else None
 
 

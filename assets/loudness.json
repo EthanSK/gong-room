@@ -1,11 +1,12 @@
 {
- "method": 3,
+ "method": 4,
  "target": -21.27,
  "strikes": {
   "Codex-Gong-I01-Plum-Wood-A": {
    "crc": "db70d989",
    "loudness": -19.14,
    "ringHz": 562,
+   "ringSeconds": null,
    "momentaryLUFS": -23.13,
    "strikeDb": -13.16,
    "peakDb": -10.31
@@ -14,6 +15,7 @@
    "crc": "c18086c5",
    "loudness": -19.61,
    "ringHz": 562,
+   "ringSeconds": null,
    "momentaryLUFS": -23.43,
    "strikeDb": -13.88,
    "peakDb": -10.31
@@ -22,6 +24,7 @@
    "crc": "247f38c3",
    "loudness": -20.2,
    "ringHz": 469,
+   "ringSeconds": 3.4,
    "momentaryLUFS": -22.41,
    "strikeDb": -16.87,
    "peakDb": -11.99
@@ -30,6 +33,7 @@
    "crc": "6e63b032",
    "loudness": -19.87,
    "ringHz": 469,
+   "ringSeconds": 3.8,
    "momentaryLUFS": -21.96,
    "strikeDb": -16.72,
    "peakDb": -12.74
@@ -38,6 +42,7 @@
    "crc": "c8920aea",
    "loudness": -18.8,
    "ringHz": 961,
+   "ringSeconds": null,
    "momentaryLUFS": -22.06,
    "strikeDb": -13.91,
    "peakDb": -12.08
@@ -46,6 +51,7 @@
    "crc": "29d3094c",
    "loudness": -17.77,
    "ringHz": 961,
+   "ringSeconds": null,
    "momentaryLUFS": -20.82,
    "strikeDb": -13.19,
    "peakDb": -11.5
@@ -54,6 +60,7 @@
    "crc": "f5972444",
    "loudness": -18.92,
    "ringHz": 516,
+   "ringSeconds": null,
    "momentaryLUFS": -22.91,
    "strikeDb": -12.93,
    "peakDb": -10.49
@@ -62,6 +69,7 @@
    "crc": "70f7bb06",
    "loudness": -18.73,
    "ringHz": 516,
+   "ringSeconds": null,
    "momentaryLUFS": -23.0,
    "strikeDb": -12.33,
    "peakDb": -10.31
@@ -70,6 +78,7 @@
    "crc": "30cfa03a",
    "loudness": -21.14,
    "ringHz": 398,
+   "ringSeconds": null,
    "momentaryLUFS": -22.88,
    "strikeDb": -18.52,
    "peakDb": -12.11
@@ -78,6 +87,7 @@
    "crc": "ae7d1a32",
    "loudness": -20.65,
    "ringHz": 422,
+   "ringSeconds": null,
    "momentaryLUFS": -22.94,
    "strikeDb": -17.21,
    "peakDb": -11.56
@@ -86,6 +96,7 @@
    "crc": "353f7f07",
    "loudness": -19.07,
    "ringHz": 375,
+   "ringSeconds": 3.2,
    "momentaryLUFS": -21.62,
    "strikeDb": -15.24,
    "peakDb": -12.83
@@ -94,6 +105,7 @@
    "crc": "fb8134ba",
    "loudness": -18.34,
    "ringHz": 375,
+   "ringSeconds": 3.7,
    "momentaryLUFS": -20.46,
    "strikeDb": -15.17,
    "peakDb": -12.03
@@ -102,6 +114,7 @@
    "crc": "4018d50e",
    "loudness": -18.95,
    "ringHz": 773,
+   "ringSeconds": null,
    "momentaryLUFS": -21.51,
    "strikeDb": -15.11,
    "peakDb": -12.65
@@ -110,6 +123,7 @@
    "crc": "237045d8",
    "loudness": -19.05,
    "ringHz": 422,
+   "ringSeconds": null,
    "momentaryLUFS": -21.34,
    "strikeDb": -15.63,
    "peakDb": -12.24
@@ -118,6 +132,7 @@
    "crc": "4acdbdef",
    "loudness": -19.75,
    "ringHz": 398,
+   "ringSeconds": 4.9,
    "momentaryLUFS": -20.42,
    "strikeDb": -18.74,
    "peakDb": -13.21
@@ -126,6 +141,7 @@
    "crc": "f83aa36a",
    "loudness": -19.84,
    "ringHz": 398,
+   "ringSeconds": 5.3,
    "momentaryLUFS": -20.85,
    "strikeDb": -18.32,
    "peakDb": -13.04
@@ -134,6 +150,7 @@
    "crc": "f6fd6bd0",
    "loudness": -19.47,
    "ringHz": 1148,
+   "ringSeconds": null,
    "momentaryLUFS": -23.23,
    "strikeDb": -13.82,
    "peakDb": -10.31
@@ -142,6 +159,7 @@
    "crc": "b01e3d65",
    "loudness": -19.65,
    "ringHz": 1172,
+   "ringSeconds": null,
    "momentaryLUFS": -23.71,
    "strikeDb": -13.56,
    "peakDb": -10.31
@@ -150,6 +168,7 @@
    "crc": "2b466499",
    "loudness": -20.52,
    "ringHz": 398,
+   "ringSeconds": null,
    "momentaryLUFS": -22.84,
    "strikeDb": -17.03,
    "peakDb": -10.7
@@ -158,6 +177,7 @@
    "crc": "d4f0ba8c",
    "loudness": -21.21,
    "ringHz": 305,
+   "ringSeconds": null,
    "momentaryLUFS": -23.14,
    "strikeDb": -18.31,
    "peakDb": -11.83
@@ -166,6 +186,7 @@
    "crc": "308f26cf",
    "loudness": -18.58,
    "ringHz": 750,
+   "ringSeconds": 2.9,
    "momentaryLUFS": -21.82,
    "strikeDb": -13.71,
    "peakDb": -12.6
@@ -174,6 +195,7 @@
    "crc": "3973810f",
    "loudness": -18.08,
    "ringHz": 750,
+   "ringSeconds": 3.0,
    "momentaryLUFS": -21.32,
    "strikeDb": -13.2,
    "peakDb": -12.49
@@ -182,6 +204,7 @@
    "crc": "881d62ea",
    "loudness": -20.66,
    "ringHz": 258,
+   "ringSeconds": 5.4,
    "momentaryLUFS": -20.31,
    "strikeDb": -21.19,
    "peakDb": -11.62
@@ -190,6 +213,7 @@
    "crc": "dd02fe16",
    "loudness": -21.89,
    "ringHz": 211,
+   "ringSeconds": 6.2,
    "momentaryLUFS": -21.32,
    "strikeDb": -22.74,
    "peakDb": -13.92
@@ -198,6 +222,7 @@
    "crc": "581bca28",
    "loudness": -21.54,
    "ringHz": 375,
+   "ringSeconds": 6.2,
    "momentaryLUFS": -21.11,
    "strikeDb": -22.19,
    "peakDb": -15.9
@@ -206,6 +231,7 @@
    "crc": "e0305140",
    "loudness": -22.06,
    "ringHz": 375,
+   "ringSeconds": 6.2,
    "momentaryLUFS": -21.57,
    "strikeDb": -22.8,
    "peakDb": -15.78
@@ -214,6 +240,7 @@
    "crc": "b56f30b0",
    "loudness": -20.61,
    "ringHz": 445,
+   "ringSeconds": 3.4,
    "momentaryLUFS": -22.49,
    "strikeDb": -17.8,
    "peakDb": -13.09
@@ -222,6 +249,7 @@
    "crc": "ed7a460a",
    "loudness": -21.69,
    "ringHz": 422,
+   "ringSeconds": 3.5,
    "momentaryLUFS": -23.17,
    "strikeDb": -19.47,
    "peakDb": -13.07
@@ -230,6 +258,7 @@
    "crc": "6d8d13ac",
    "loudness": -17.93,
    "ringHz": 375,
+   "ringSeconds": 7.5,
    "momentaryLUFS": -20.68,
    "strikeDb": -13.81,
    "peakDb": -14.36
@@ -238,6 +267,7 @@
    "crc": "4f25d32f",
    "loudness": -17.89,
    "ringHz": 375,
+   "ringSeconds": 7.5,
    "momentaryLUFS": -20.47,
    "strikeDb": -14.02,
    "peakDb": -13.43
@@ -246,6 +276,7 @@
    "crc": "08a7865b",
    "loudness": -20.84,
    "ringHz": 281,
+   "ringSeconds": 3.7,
    "momentaryLUFS": -21.27,
    "strikeDb": -20.19,
    "peakDb": -12.95
@@ -254,6 +285,7 @@
    "crc": "b708d524",
    "loudness": -20.89,
    "ringHz": 281,
+   "ringSeconds": 3.8,
    "momentaryLUFS": -21.53,
    "strikeDb": -19.92,
    "peakDb": -12.99
@@ -262,6 +294,7 @@
    "crc": "3c16db2a",
    "loudness": -21.02,
    "ringHz": 258,
+   "ringSeconds": 3.8,
    "momentaryLUFS": -20.26,
    "strikeDb": -22.17,
    "peakDb": -13.92
@@ -270,6 +303,7 @@
    "crc": "4ed8b1d9",
    "loudness": -21.6,
    "ringHz": 258,
+   "ringSeconds": 3.8,
    "momentaryLUFS": -20.53,
    "strikeDb": -23.19,
    "peakDb": -13.58
@@ -278,6 +312,7 @@
    "crc": "f72a7c8d",
    "loudness": -20.42,
    "ringHz": 375,
+   "ringSeconds": 5.6,
    "momentaryLUFS": -20.65,
    "strikeDb": -20.07,
    "peakDb": -14.21
@@ -286,6 +321,7 @@
    "crc": "4ae6419a",
    "loudness": -20.48,
    "ringHz": 375,
+   "ringSeconds": 4.1,
    "momentaryLUFS": -20.54,
    "strikeDb": -20.4,
    "peakDb": -13.11
@@ -294,6 +330,7 @@
    "crc": "a86582c3",
    "loudness": -20.62,
    "ringHz": 234,
+   "ringSeconds": 4.2,
    "momentaryLUFS": -21.86,
    "strikeDb": -18.77,
    "peakDb": -13.06
@@ -302,6 +339,7 @@
    "crc": "f8785899",
    "loudness": -21.89,
    "ringHz": 234,
+   "ringSeconds": 4.1,
    "momentaryLUFS": -23.28,
    "strikeDb": -19.82,
    "peakDb": -13.06
@@ -310,6 +348,7 @@
    "crc": "f595c710",
    "loudness": -21.19,
    "ringHz": 234,
+   "ringSeconds": 4.5,
    "momentaryLUFS": -20.83,
    "strikeDb": -21.73,
    "peakDb": -13.09
@@ -318,6 +357,7 @@
    "crc": "eb63d636",
    "loudness": -20.96,
    "ringHz": 234,
+   "ringSeconds": 4.0,
    "momentaryLUFS": -20.68,
    "strikeDb": -21.38,
    "peakDb": -13.46
@@ -326,6 +366,7 @@
    "crc": "23818f95",
    "loudness": -21.01,
    "ringHz": 352,
+   "ringSeconds": null,
    "momentaryLUFS": -21.1,
    "strikeDb": -20.88,
    "peakDb": -13.0
@@ -334,6 +375,7 @@
    "crc": "9f3b6b59",
    "loudness": -20.82,
    "ringHz": 281,
+   "ringSeconds": null,
    "momentaryLUFS": -20.73,
    "strikeDb": -20.95,
    "peakDb": -13.09
@@ -342,6 +384,7 @@
    "crc": "6e1a48b0",
    "loudness": -19.92,
    "ringHz": 492,
+   "ringSeconds": null,
    "momentaryLUFS": -22.16,
    "strikeDb": -16.55,
    "peakDb": -12.97
@@ -350,6 +393,7 @@
    "crc": "030b8235",
    "loudness": -19.8,
    "ringHz": 492,
+   "ringSeconds": null,
    "momentaryLUFS": -22.66,
    "strikeDb": -15.51,
    "peakDb": -13.06
@@ -358,6 +402,7 @@
    "crc": "9ca92211",
    "loudness": -21.1,
    "ringHz": 352,
+   "ringSeconds": 4.6,
    "momentaryLUFS": -21.33,
    "strikeDb": -20.75,
    "peakDb": -13.84
@@ -366,6 +411,7 @@
    "crc": "80a5f921",
    "loudness": -21.23,
    "ringHz": 352,
+   "ringSeconds": 4.6,
    "momentaryLUFS": -21.8,
    "strikeDb": -20.38,
    "peakDb": -13.94
@@ -374,6 +420,7 @@
    "crc": "49834edb",
    "loudness": -21.83,
    "ringHz": 281,
+   "ringSeconds": 4.3,
    "momentaryLUFS": -21.57,
    "strikeDb": -22.21,
    "peakDb": -13.08
@@ -382,6 +429,7 @@
    "crc": "c9a7cf3e",
    "loudness": -21.46,
    "ringHz": 281,
+   "ringSeconds": 4.9,
    "momentaryLUFS": -21.12,
    "strikeDb": -21.98,
    "peakDb": -13.35
@@ -390,6 +438,7 @@
    "crc": "5b592bfa",
    "loudness": -20.75,
    "ringHz": 492,
+   "ringSeconds": 3.6,
    "momentaryLUFS": -20.45,
    "strikeDb": -21.22,
    "peakDb": -13.09
@@ -398,6 +447,7 @@
    "crc": "23c2662e",
    "loudness": -21.3,
    "ringHz": 445,
+   "ringSeconds": null,
    "momentaryLUFS": -20.9,
    "strikeDb": -21.89,
    "peakDb": -13.1
@@ -406,6 +456,7 @@
    "crc": "232fc0f7",
    "loudness": -21.05,
    "ringHz": 398,
+   "ringSeconds": 3.9,
    "momentaryLUFS": -21.48,
    "strikeDb": -20.39,
    "peakDb": -15.79
@@ -414,6 +465,7 @@
    "crc": "82412389",
    "loudness": -21.84,
    "ringHz": 398,
+   "ringSeconds": 3.7,
    "momentaryLUFS": -22.12,
    "strikeDb": -21.41,
    "peakDb": -16.88
@@ -422,6 +474,7 @@
    "crc": "e123caba",
    "loudness": -21.45,
    "ringHz": 234,
+   "ringSeconds": null,
    "momentaryLUFS": -20.07,
    "strikeDb": -23.53,
    "peakDb": -13.1
@@ -430,6 +483,7 @@
    "crc": "692b2887",
    "loudness": -21.42,
    "ringHz": 234,
+   "ringSeconds": null,
    "momentaryLUFS": -20.42,
    "strikeDb": -22.91,
    "peakDb": -13.11
@@ -438,6 +492,7 @@
    "crc": "294c4ade",
    "loudness": -21.1,
    "ringHz": 281,
+   "ringSeconds": null,
    "momentaryLUFS": -20.86,
    "strikeDb": -21.45,
    "peakDb": -13.09
@@ -446,6 +501,7 @@
    "crc": "08d57d2e",
    "loudness": -21.54,
    "ringHz": 281,
+   "ringSeconds": null,
    "momentaryLUFS": -21.38,
    "strikeDb": -21.78,
    "peakDb": -13.1
@@ -454,6 +510,7 @@
    "crc": "06ba0f8e",
    "loudness": -21.68,
    "ringHz": 305,
+   "ringSeconds": 7.5,
    "momentaryLUFS": -21.47,
    "strikeDb": -21.99,
    "peakDb": -15.37
@@ -462,6 +519,7 @@
    "crc": "6167964e",
    "loudness": -21.66,
    "ringHz": 305,
+   "ringSeconds": 7.2,
    "momentaryLUFS": -21.67,
    "strikeDb": -21.66,
    "peakDb": -14.5
@@ -470,6 +528,7 @@
    "crc": "3a4698d4",
    "loudness": -20.56,
    "ringHz": 305,
+   "ringSeconds": null,
    "momentaryLUFS": -21.1,
    "strikeDb": -19.74,
    "peakDb": -12.76
@@ -478,6 +537,7 @@
    "crc": "556a0af5",
    "loudness": -20.85,
    "ringHz": 305,
+   "ringSeconds": null,
    "momentaryLUFS": -21.59,
    "strikeDb": -19.75,
    "peakDb": -12.97
@@ -486,6 +546,7 @@
    "crc": "5adeb23a",
    "loudness": -22.6,
    "ringHz": 445,
+   "ringSeconds": 4.7,
    "momentaryLUFS": -24.37,
    "strikeDb": -19.95,
    "peakDb": -12.95
@@ -494,6 +555,7 @@
    "crc": "7e491cba",
    "loudness": -23.49,
    "ringHz": 445,
+   "ringSeconds": 4.2,
    "momentaryLUFS": -25.43,
    "strikeDb": -20.58,
    "peakDb": -13.01
@@ -502,6 +564,7 @@
    "crc": "41a8f59f",
    "loudness": -21.27,
    "ringHz": 469,
+   "ringSeconds": 4.5,
    "momentaryLUFS": -21.36,
    "strikeDb": -21.15,
    "peakDb": -14.67
@@ -510,6 +573,7 @@
    "crc": "1aeb7ac1",
    "loudness": -21.83,
    "ringHz": 469,
+   "ringSeconds": 4.5,
    "momentaryLUFS": -21.88,
    "strikeDb": -21.75,
    "peakDb": -15.21
@@ -518,6 +582,7 @@
    "crc": "7559d3b7",
    "loudness": -21.04,
    "ringHz": 422,
+   "ringSeconds": 6.2,
    "momentaryLUFS": -20.79,
    "strikeDb": -21.43,
    "peakDb": -12.99
@@ -526,6 +591,7 @@
    "crc": "48d2513d",
    "loudness": -20.98,
    "ringHz": 422,
+   "ringSeconds": 6.2,
    "momentaryLUFS": -20.74,
    "strikeDb": -21.33,
    "peakDb": -13.89
@@ -534,6 +600,7 @@
    "crc": "ca4e2d42",
    "loudness": -22.18,
    "ringHz": 328,
+   "ringSeconds": 4.3,
    "momentaryLUFS": -21.39,
    "strikeDb": -23.36,
    "peakDb": -12.63
@@ -542,6 +609,7 @@
    "crc": "5492e528",
    "loudness": -22.17,
    "ringHz": 352,
+   "ringSeconds": 3.4,
    "momentaryLUFS": -21.56,
    "strikeDb": -23.08,
    "peakDb": -12.84
@@ -550,6 +618,7 @@
    "crc": "9c7d1bf2",
    "loudness": -20.25,
    "ringHz": 562,
+   "ringSeconds": 5.2,
    "momentaryLUFS": -21.55,
    "strikeDb": -18.3,
    "peakDb": -14.82
@@ -558,6 +627,7 @@
    "crc": "c084edb9",
    "loudness": -20.75,
    "ringHz": 562,
+   "ringSeconds": 5.5,
    "momentaryLUFS": -22.26,
    "strikeDb": -18.49,
    "peakDb": -14.68
@@ -566,6 +636,7 @@
    "crc": "db029094",
    "loudness": -22.67,
    "ringHz": 305,
+   "ringSeconds": 3.2,
    "momentaryLUFS": -22.38,
    "strikeDb": -23.1,
    "peakDb": -13.06
@@ -574,6 +645,7 @@
    "crc": "b0e95c65",
    "loudness": -22.39,
    "ringHz": 305,
+   "ringSeconds": 4.4,
    "momentaryLUFS": -22.06,
    "strikeDb": -22.88,
    "peakDb": -13.09
@@ -582,6 +654,7 @@
    "crc": "b0e2153b",
    "loudness": -21.79,
    "ringHz": 211,
+   "ringSeconds": 5.4,
    "momentaryLUFS": -18.07,
    "strikeDb": -27.36,
    "peakDb": -12.1
@@ -590,6 +663,7 @@
    "crc": "4ea4a4f4",
    "loudness": -22.63,
    "ringHz": 117,
+   "ringSeconds": null,
    "momentaryLUFS": -18.16,
    "strikeDb": -29.33,
    "peakDb": -13.59
@@ -598,6 +672,7 @@
    "crc": "b112e11d",
    "loudness": -21.56,
    "ringHz": 422,
+   "ringSeconds": 6.0,
    "momentaryLUFS": -21.52,
    "strikeDb": -21.63,
    "peakDb": -15.99
@@ -606,6 +681,7 @@
    "crc": "341aa4c3",
    "loudness": -21.98,
    "ringHz": 422,
+   "ringSeconds": 5.9,
    "momentaryLUFS": -21.89,
    "strikeDb": -22.13,
    "peakDb": -15.2
@@ -614,6 +690,7 @@
    "crc": "703909b3",
    "loudness": -22.02,
    "ringHz": 188,
+   "ringSeconds": null,
    "momentaryLUFS": -17.78,
    "strikeDb": -28.39,
    "peakDb": -11.92
@@ -622,6 +699,7 @@
    "crc": "0117b3bf",
    "loudness": -22.74,
    "ringHz": 117,
+   "ringSeconds": 4.9,
    "momentaryLUFS": -17.9,
    "strikeDb": -30.0,
    "peakDb": -12.63
@@ -630,6 +708,7 @@
    "crc": "1637179c",
    "loudness": -21.74,
    "ringHz": 94,
+   "ringSeconds": null,
    "momentaryLUFS": -16.37,
    "strikeDb": -29.79,
    "peakDb": -10.33
@@ -638,6 +717,7 @@
    "crc": "a89c6e70",
    "loudness": -22.85,
    "ringHz": 94,
+   "ringSeconds": null,
    "momentaryLUFS": -16.51,
    "strikeDb": -32.36,
    "peakDb": -10.71
@@ -646,6 +726,7 @@
    "crc": "aa500427",
    "loudness": -20.9,
    "ringHz": 188,
+   "ringSeconds": 6.3,
    "momentaryLUFS": -19.79,
    "strikeDb": -22.55,
    "peakDb": -14.54
@@ -654,6 +735,7 @@
    "crc": "90ca78be",
    "loudness": -22.33,
    "ringHz": 188,
+   "ringSeconds": 5.6,
    "momentaryLUFS": -20.17,
    "strikeDb": -25.58,
    "peakDb": -15.11
@@ -662,6 +744,7 @@
    "crc": "737c25a7",
    "loudness": -22.32,
    "ringHz": 258,
+   "ringSeconds": 5.2,
    "momentaryLUFS": -20.35,
    "strikeDb": -25.28,
    "peakDb": -14.82
@@ -670,6 +753,7 @@
    "crc": "fb6115b8",
    "loudness": -22.66,
    "ringHz": 258,
+   "ringSeconds": 4.7,
    "momentaryLUFS": -21.09,
    "strikeDb": -25.03,
    "peakDb": -14.26
@@ -678,6 +762,7 @@
    "crc": "e6a2cf75",
    "loudness": -22.06,
    "ringHz": 94,
+   "ringSeconds": 6.5,
    "momentaryLUFS": -15.66,
    "strikeDb": -31.67,
    "peakDb": -6.87
@@ -686,6 +771,7 @@
    "crc": "87ca283b",
    "loudness": -24.15,
    "ringHz": 94,
+   "ringSeconds": 5.0,
    "momentaryLUFS": -17.0,
    "strikeDb": -34.86,
    "peakDb": -7.3
@@ -694,6 +780,7 @@
    "crc": "2429dcaf",
    "loudness": -21.55,
    "ringHz": 94,
+   "ringSeconds": 3.6,
    "momentaryLUFS": -15.77,
    "strikeDb": -30.22,
    "peakDb": -7.55
@@ -702,6 +789,7 @@
    "crc": "01b6f92c",
    "loudness": -23.3,
    "ringHz": 70,
+   "ringSeconds": 5.3,
    "momentaryLUFS": -16.71,
    "strikeDb": -33.18,
    "peakDb": -6.41
@@ -710,6 +798,7 @@
    "crc": "87bfebf5",
    "loudness": -23.04,
    "ringHz": 188,
+   "ringSeconds": 7.6,
    "momentaryLUFS": -19.32,
    "strikeDb": -28.62,
    "peakDb": -17.67
@@ -718,6 +807,7 @@
    "crc": "c5dfa082",
    "loudness": -23.21,
    "ringHz": 188,
+   "ringSeconds": null,
    "momentaryLUFS": -19.94,
    "strikeDb": -28.13,
    "peakDb": -17.4
@@ -726,6 +816,7 @@
    "crc": "4572a834",
    "loudness": -21.09,
    "ringHz": 305,
+   "ringSeconds": null,
    "momentaryLUFS": -19.57,
    "strikeDb": -23.38,
    "peakDb": -13.86
@@ -734,6 +825,7 @@
    "crc": "8278e5f2",
    "loudness": -22.1,
    "ringHz": 234,
+   "ringSeconds": 6.0,
    "momentaryLUFS": -19.71,
    "strikeDb": -25.69,
    "peakDb": -12.97
@@ -742,6 +834,7 @@
    "crc": "a199ebc4",
    "loudness": -19.05,
    "ringHz": 188,
+   "ringSeconds": 3.1,
    "momentaryLUFS": -17.06,
    "strikeDb": -22.04,
    "peakDb": -7.22
@@ -750,6 +843,7 @@
    "crc": "3501b1e3",
    "loudness": -20.65,
    "ringHz": 164,
+   "ringSeconds": 3.6,
    "momentaryLUFS": -18.02,
    "strikeDb": -24.6,
    "peakDb": -7.09
@@ -758,6 +852,7 @@
    "crc": "2c6417a2",
    "loudness": -22.76,
    "ringHz": 234,
+   "ringSeconds": 6.1,
    "momentaryLUFS": -20.44,
    "strikeDb": -26.23,
    "peakDb": -17.45
@@ -766,6 +861,7 @@
    "crc": "054c76f2",
    "loudness": -22.84,
    "ringHz": 234,
+   "ringSeconds": 5.8,
    "momentaryLUFS": -21.01,
    "strikeDb": -25.6,
    "peakDb": -14.55
@@ -774,6 +870,7 @@
    "crc": "25b6db22",
    "loudness": -21.7,
    "ringHz": 234,
+   "ringSeconds": 3.9,
    "momentaryLUFS": -19.58,
    "strikeDb": -24.87,
    "peakDb": -12.37
@@ -782,6 +879,7 @@
    "crc": "75b12037",
    "loudness": -22.3,
    "ringHz": 164,
+   "ringSeconds": 3.8,
    "momentaryLUFS": -19.78,
    "strikeDb": -26.1,
    "peakDb": -13.46
@@ -790,6 +888,7 @@
    "crc": "a9b29dd1",
    "loudness": -20.96,
    "ringHz": 258,
+   "ringSeconds": 3.4,
    "momentaryLUFS": -18.26,
    "strikeDb": -25.0,
    "peakDb": -13.45
@@ -798,6 +897,7 @@
    "crc": "0af15283",
    "loudness": -21.66,
    "ringHz": 258,
+   "ringSeconds": 3.4,
    "momentaryLUFS": -18.83,
    "strikeDb": -25.91,
    "peakDb": -10.11
@@ -806,6 +906,7 @@
    "crc": "bdada976",
    "loudness": -20.51,
    "ringHz": 305,
+   "ringSeconds": 6.0,
    "momentaryLUFS": -16.88,
    "strikeDb": -25.95,
    "peakDb": -8.81
@@ -814,6 +915,7 @@
    "crc": "3aa9bb1a",
    "loudness": -23.28,
    "ringHz": 70,
+   "ringSeconds": 3.7,
    "momentaryLUFS": -16.36,
    "strikeDb": -33.67,
    "peakDb": -10.88
@@ -822,6 +924,7 @@
    "crc": "39923c69",
    "loudness": -21.34,
    "ringHz": 422,
+   "ringSeconds": 3.6,
    "momentaryLUFS": -20.95,
    "strikeDb": -21.92,
    "peakDb": -10.74
@@ -830,6 +933,7 @@
    "crc": "40dd786b",
    "loudness": -21.82,
    "ringHz": 352,
+   "ringSeconds": 3.0,
    "momentaryLUFS": -21.11,
    "strikeDb": -22.88,
    "peakDb": -11.78
@@ -838,6 +942,7 @@
    "crc": "8484798e",
    "loudness": -20.29,
    "ringHz": 375,
+   "ringSeconds": null,
    "momentaryLUFS": -21.6,
    "strikeDb": -18.34,
    "peakDb": -13.9
@@ -846,6 +951,7 @@
    "crc": "fda55909",
    "loudness": -20.78,
    "ringHz": 375,
+   "ringSeconds": 7.4,
    "momentaryLUFS": -22.23,
    "strikeDb": -18.6,
    "peakDb": -14.83
@@ -854,6 +960,7 @@
    "crc": "4ba32238",
    "loudness": -22.55,
    "ringHz": 492,
+   "ringSeconds": 7.5,
    "momentaryLUFS": -22.23,
    "strikeDb": -23.03,
    "peakDb": -18.78
@@ -862,6 +969,7 @@
    "crc": "ae05ee1f",
    "loudness": -21.28,
    "ringHz": 492,
+   "ringSeconds": 6.7,
    "momentaryLUFS": -20.68,
    "strikeDb": -22.19,
    "peakDb": -11.86
@@ -870,6 +978,7 @@
    "crc": "e23187e1",
    "loudness": -23.31,
    "ringHz": 188,
+   "ringSeconds": 6.3,
    "momentaryLUFS": -19.6,
    "strikeDb": -28.86,
    "peakDb": -16.81
@@ -878,6 +987,7 @@
    "crc": "5b86aeff",
    "loudness": -23.87,
    "ringHz": 188,
+   "ringSeconds": 6.4,
    "momentaryLUFS": -20.22,
    "strikeDb": -29.34,
    "peakDb": -17.9
@@ -886,6 +996,7 @@
    "crc": "25e7a18f",
    "loudness": -23.32,
    "ringHz": 258,
+   "ringSeconds": 5.3,
    "momentaryLUFS": -20.66,
    "strikeDb": -27.3,
    "peakDb": -18.87
@@ -894,6 +1005,7 @@
    "crc": "53ab9160",
    "loudness": -23.84,
    "ringHz": 258,
+   "ringSeconds": 4.7,
    "momentaryLUFS": -21.2,
    "strikeDb": -27.8,
    "peakDb": -18.38
@@ -902,6 +1014,7 @@
    "crc": "48b9e49e",
    "loudness": -19.26,
    "ringHz": 398,
+   "ringSeconds": 4.6,
    "momentaryLUFS": -21.62,
    "strikeDb": -15.71,
    "peakDb": -13.38
@@ -910,6 +1023,7 @@
    "crc": "264a0969",
    "loudness": -19.8,
    "ringHz": 398,
+   "ringSeconds": 4.0,
    "momentaryLUFS": -22.24,
    "strikeDb": -16.15,
    "peakDb": -13.9
@@ -918,6 +1032,7 @@
    "crc": "1fa0a133",
    "loudness": -21.27,
    "ringHz": 516,
+   "ringSeconds": 4.9,
    "momentaryLUFS": -22.21,
    "strikeDb": -19.86,
    "peakDb": -14.91
@@ -926,6 +1041,7 @@
    "crc": "bdd0f88a",
    "loudness": -24.31,
    "ringHz": 516,
+   "ringSeconds": null,
    "momentaryLUFS": -25.35,
    "strikeDb": -22.75,
    "peakDb": -13.07
@@ -934,6 +1050,7 @@
    "crc": "78304986",
    "loudness": -23.25,
    "ringHz": 914,
+   "ringSeconds": null,
    "momentaryLUFS": -25.86,
    "strikeDb": -19.33,
    "peakDb": -13.01
@@ -942,6 +1059,7 @@
    "crc": "f8a56491",
    "loudness": -24.45,
    "ringHz": 914,
+   "ringSeconds": null,
    "momentaryLUFS": -27.24,
    "strikeDb": -20.26,
    "peakDb": -13.05
@@ -950,6 +1068,7 @@
    "crc": "7d2779e6",
    "loudness": -20.56,
    "ringHz": 820,
+   "ringSeconds": 6.6,
    "momentaryLUFS": -22.24,
    "strikeDb": -18.05,
    "peakDb": -13.72
@@ -958,6 +1077,7 @@
    "crc": "7ad98224",
    "loudness": -21.21,
    "ringHz": 820,
+   "ringSeconds": 6.6,
    "momentaryLUFS": -22.85,
    "strikeDb": -18.74,
    "peakDb": -13.97
@@ -966,6 +1086,7 @@
    "crc": "0ae77a86",
    "loudness": -20.76,
    "ringHz": 422,
+   "ringSeconds": 6.5,
    "momentaryLUFS": -21.96,
    "strikeDb": -18.97,
    "peakDb": -13.1
@@ -974,6 +1095,7 @@
    "crc": "21c0a9b8",
    "loudness": -21.26,
    "ringHz": 422,
+   "ringSeconds": 6.7,
    "momentaryLUFS": -22.56,
    "strikeDb": -19.3,
    "peakDb": -13.1
@@ -982,6 +1104,7 @@
    "crc": "806e4d5a",
    "loudness": -21.14,
    "ringHz": 422,
+   "ringSeconds": 7.7,
    "momentaryLUFS": -22.02,
    "strikeDb": -19.84,
    "peakDb": -14.52
@@ -990,6 +1113,7 @@
    "crc": "cfc38b98",
    "loudness": -21.58,
    "ringHz": 422,
+   "ringSeconds": 7.7,
    "momentaryLUFS": -22.62,
    "strikeDb": -20.02,
    "peakDb": -14.76
@@ -998,6 +1122,7 @@
    "crc": "4b2c2b55",
    "loudness": -22.13,
    "ringHz": 305,
+   "ringSeconds": null,
    "momentaryLUFS": -23.09,
    "strikeDb": -20.71,
    "peakDb": -13.08
@@ -1006,6 +1131,7 @@
    "crc": "071038aa",
    "loudness": -22.5,
    "ringHz": 305,
+   "ringSeconds": null,
    "momentaryLUFS": -23.23,
    "strikeDb": -21.41,
    "peakDb": -13.08
@@ -1014,6 +1140,7 @@
    "crc": "43d0ebc1",
    "loudness": -23.3,
    "ringHz": 305,
+   "ringSeconds": null,
    "momentaryLUFS": -24.27,
    "strikeDb": -21.84,
    "peakDb": -13.01
@@ -1022,6 +1149,7 @@
    "crc": "79477260",
    "loudness": -23.8,
    "ringHz": 469,
+   "ringSeconds": null,
    "momentaryLUFS": -24.6,
    "strikeDb": -22.6,
    "peakDb": -13.03
@@ -1030,6 +1158,7 @@
    "crc": "788987e6",
    "loudness": -22.74,
    "ringHz": 258,
+   "ringSeconds": 7.5,
    "momentaryLUFS": -24.4,
    "strikeDb": -20.24,
    "peakDb": -13.02
@@ -1038,6 +1167,7 @@
    "crc": "77312df2",
    "loudness": -22.9,
    "ringHz": 234,
+   "ringSeconds": 7.6,
    "momentaryLUFS": -24.48,
    "strikeDb": -20.52,
    "peakDb": -13.0
@@ -1046,6 +1176,7 @@
    "crc": "ac09b79a",
    "loudness": -20.05,
    "ringHz": 1102,
+   "ringSeconds": 5.5,
    "momentaryLUFS": -23.51,
    "strikeDb": -14.87,
    "peakDb": -13.04
@@ -1054,6 +1185,7 @@
    "crc": "4a0488c0",
    "loudness": -20.23,
    "ringHz": 1078,
+   "ringSeconds": 5.4,
    "momentaryLUFS": -23.86,
    "strikeDb": -14.78,
    "peakDb": -13.05
@@ -1062,6 +1194,7 @@
    "crc": "8e5fc673",
    "loudness": -21.71,
    "ringHz": 352,
+   "ringSeconds": null,
    "momentaryLUFS": -21.89,
    "strikeDb": -21.44,
    "peakDb": -13.09
@@ -1070,6 +1203,7 @@
    "crc": "22b0787d",
    "loudness": -22.58,
    "ringHz": 352,
+   "ringSeconds": null,
    "momentaryLUFS": -21.97,
    "strikeDb": -23.49,
    "peakDb": -14.65
@@ -1078,6 +1212,7 @@
    "crc": "3061e2c7",
    "loudness": -22.49,
    "ringHz": 281,
+   "ringSeconds": 7.2,
    "momentaryLUFS": -22.96,
    "strikeDb": -21.77,
    "peakDb": -13.04
@@ -1086,6 +1221,7 @@
    "crc": "fd278045",
    "loudness": -22.62,
    "ringHz": 281,
+   "ringSeconds": 7.2,
    "momentaryLUFS": -23.12,
    "strikeDb": -21.86,
    "peakDb": -13.06

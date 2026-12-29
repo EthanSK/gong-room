@@ -67,6 +67,15 @@ class LengthTests(unittest.TestCase):
                     self.assertLessEqual(seconds, natural)
                     self.assertGreater(fade, .02)
 
+    def test_measured_ring_still_scales_and_fades_even_at_top_rank(self):
+        rings = [lengths.gong_length(self.policy, i / 100, 9.68, 5.4) for i in range(101)]
+        self.assertTrue(all(a[0] < b[0] for a, b in zip(rings, rings[1:])))
+        self.assertTrue(all(.02 < fade < seconds for seconds, fade in rings))
+        self.assertAlmostEqual(rings[-1][0], 5.4)
+        self.assertLess(rings[-1][1], 1)
+        for invalid in (None, 0, -1, "5.4", True, float("nan"), 60):
+            self.assertIsNone(lengths.gong_length(self.policy, 1, 9.68, invalid))
+
     def test_only_words_the_person_wrote_count(self):
         for prompt, words in [
             ("Fix the gong please", 4),
