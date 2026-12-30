@@ -66,7 +66,9 @@ For louder or quieter **Codex sends** on this Mac, use the private `~/.codex/hoo
 
 ## Gongs in Agent Flow
 
-[Agent Flow](https://ethansk.github.io/AgentFlow/) includes an offline Gong Room starter set from build 644. It is on by default and works without this skill. When the skill is installed, Agent Flow uses its catalogue, stars and unpacked sounds. Open **Sound Effects** to choose recording sounds. **Use My Picks** applies the start and end choices. The gong stars control Codex sends independently.
+[Agent Flow](https://ethansk.github.io/AgentFlow/) includes an offline Gong Room starter set from build 644. It is on by default and works without this skill. When the skill is installed, Agent Flow uses its catalogue, stars and unpacked sounds. Open **Sound Effects** to choose recording sounds. **Use My Picks** applies the start and end choices. **Codex send** chooses the gongs for sends.
+
+**Use picks and gongs** in Agent Flow’s **Sound Effects** or **Audio Settings** also controls the send gong. Turning it off keeps the usual Start and Stop sounds, saves all choices and silences Codex sends. After claiming a send, the hook reads Agent Flow’s preference directly and logs `gongs-off` before any player or Spotify dip. Never replay a skipped send. If the preference is missing, the hook uses the existing rotation. User-requested — 2026-12-30.
 
 The recorder bar’s speaker button also mutes Codex sends. Agent Flow owns the marker at `~/Library/Application Support/AgentFlow/.sound-effects-muted`. When it exists, the hook logs `muted` and skips all players. Leave the stars, pitch and volume alone. Previews still work.
 
@@ -77,9 +79,9 @@ It reads these paths, so keep them and their formats stable:
 
 ## How a send plays
 
-Codex starts UserPromptSubmit before it sends. The hook waits up to two seconds for a matching new message in the local chat, then plays once for that message ID. It can't confirm that a server received the message. It ignores automated turns, background agents and Voice. If quiet hours are set up on the Mac, it respects them. Without them, every send rings.
+Codex starts UserPromptSubmit before it sends. The hook waits up to two seconds for a matching new message in the local chat, then plays once for that message ID. It can't confirm that a server received the message. It ignores automated turns, background agents and Voice. If quiet hours are set up on the Mac, it respects them. The speaker mute and **Use picks and gongs** still apply without quiet hours.
 
-Check the last few statuses in `~/.codex/hooks/send-sound-history.jsonl` for accepted, started, quiet or no-stars. A started player doesn't prove the speaker made a sound. Never log prompts, and never send a test message.
+Check the last few statuses in `~/.codex/hooks/send-sound-history.jsonl` for accepted, started, quiet, muted, gongs-off or no-stars. A started player doesn't prove the speaker made a sound. Never log prompts, and never send a test message.
 
 ### The last gong sound
 

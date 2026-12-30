@@ -27,8 +27,7 @@ HISTORY = HERE / "send-sound-history.jsonl"
 AGENT_FLOW_MUTE = Path.home() / "Library/Application Support/AgentFlow/.sound-effects-muted"
 DESKTOP_SENDS = {"composer", "queue", "side_chat", "queued_side_chat", "edit_user_message",
                  "notification_reply", "avatar_quick_chat", "avatar_follow_up"}
-# Quiet hours come from a separate, optional skill. None means it isn't installed, so
-# every send rings. — Claude Opus 5.6
+# Quiet hours are optional. Agent Flow's sound choices apply either way. — GPT-6.3 Astra
 QUIET_HOURS = HERE.parent / "skills/speak-action-reminder/scripts"
 quiet_hours = None
 
@@ -54,9 +53,29 @@ def play_for_submission(event: dict) -> None:
         if AGENT_FLOW_MUTE.exists():
             record("muted", started, message_id)
             return
+        # Claim first so switching gongs back on never replays a silent send.
+        # This also skips every player and its optional Spotify dip. — GPT-6.3 Astra
+        if not agent_flow_gongs_enabled():
+            record("gongs-off", started, message_id)
+            return
         play_random(started, message_id, event["prompt"])
     except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as error:
         record(type(error).__name__, started)
+
+
+def agent_flow_gongs_enabled() -> bool:
+    """Read Agent Flow’s “Use picks and gongs” each send, even when the app is closed. — GPT-6.3 Astra"""
+    # Use macOS preferences directly, never a second switch or a stale plist.
+    # An absent key (including standalone Gong Room) defaults to on, like Agent Flow.
+    result = subprocess.run(
+        ["/usr/bin/defaults", "read", "com.ethansk.VoiceInkPlusPlus", "AgentFlowUsePicksAndGongs"],
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=0.5,
+    )
+    if result.returncode == 1:
+        return True
+    if result.returncode != 0 or result.stdout.strip() not in (b"0", b"1"):
+        raise ValueError("Unreadable Agent Flow sound preference")
+    return result.stdout.strip() == b"1"
 
 
 def vary_pitch(audio: Path) -> bool:

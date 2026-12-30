@@ -30,6 +30,7 @@ class SendSoundTests(unittest.TestCase):
         patches = ExitStack()
         self.addCleanup(patches.close)
         patches.enter_context(patch.object(sound, "HISTORY", self.history))
+        self.gongs = patches.enter_context(patch.object(sound, "agent_flow_gongs_enabled", return_value=True))
         self.mute = self.path.parent / ".sound-effects-muted"
         patches.enter_context(patch.object(sound, "AGENT_FLOW_MUTE", self.mute))
         self.bank = self.path.parent / 'bank'
@@ -214,6 +215,49 @@ class SendSoundTests(unittest.TestCase):
             playback.assert_called_once()
         self.assertEqual(stars.read_text(), '["x"]')
         self.player.assert_not_called()
+
+    def test_agent_flow_picks_switch_silences_sends_without_muting_the_recorder(self):
+        stars = self.bank / "stars.json"
+        stars.write_text('["x"]')
+        self.assertFalse(self.mute.exists())
+        self.gongs.return_value = False
+        self.message()
+        with patch.object(sound, "play_random") as playback:
+            sound.play_for_submission(self.hook)
+            playback.assert_not_called()
+            self.assertEqual([json.loads(line)["status"] for line in self.history.read_text().splitlines()],
+                             ["accepted", "gongs-off"])
+            self.gongs.return_value = True
+            sound.play_for_submission(self.hook)  # Same send stays silent.
+            playback.assert_not_called()
+            self.message()
+            sound.play_for_submission(self.hook)
+            playback.assert_called_once()
+        self.assertEqual(stars.read_text(), '["x"]')
+        self.assertFalse(self.mute.exists())
+        self.assertNotIn(self.prompt, self.history.read_text())
+        self.player.assert_not_called()
+
+    def test_quiet_and_speaker_mute_win_before_the_picks_switch(self):
+        self.mute.touch()
+        self.message()
+        sound.play_for_submission(self.hook)
+        self.schedule.current_state.return_value.silences_completion_sound.return_value = True
+        self.message()
+        sound.play_for_submission(self.hook)
+        self.gongs.assert_not_called()
+        self.assertEqual([json.loads(line)["status"] for line in self.history.read_text().splitlines()],
+                         ["accepted", "muted", "accepted", "quiet"])
+        self.player.assert_not_called()
+
+    def test_preference_timeout_stays_silent_and_does_not_retry_the_message(self):
+        self.message()
+        self.gongs.side_effect = subprocess.TimeoutExpired("defaults", 0.5)
+        sound.play_for_submission(self.hook)
+        self.gongs.side_effect = None
+        sound.play_for_submission(self.hook)
+        self.player.assert_not_called()
+        self.assertIn('"TimeoutExpired"', self.history.read_text())
 
     def test_sends_ring_without_the_optional_quiet_hours_skill(self):
         # A new user has no quiet hours to respect. — Claude Opus 5.6
@@ -466,6 +510,23 @@ class ColdLauncherTests(unittest.TestCase):
                 lines = log.read_text().splitlines()
                 tried = [] if ending in (None, "not executable") else ["--play", "one gong.wav", "-7", "0.35", *ring]
                 self.assertEqual(lines, tried + (["fallback", "a 'path'.wav"] if falls_back else []))
+
+
+class AgentFlowPreferenceTests(unittest.TestCase):
+    def test_uses_only_the_shared_boolean_and_defaults_to_on_without_agent_flow(self):
+        with patch.object(sound.subprocess, "run") as read:
+            for code, value, enabled in [(0, b"0\n", False), (0, b"1\n", True), (1, b"", True)]:
+                read.return_value = subprocess.CompletedProcess([], code, stdout=value)
+                self.assertIs(sound.agent_flow_gongs_enabled(), enabled)
+            self.assertEqual(read.call_args.args[0], ["/usr/bin/defaults", "read",
+                             "com.ethansk.VoiceInkPlusPlus", "AgentFlowUsePicksAndGongs"])
+            self.assertLessEqual(read.call_args.kwargs["timeout"], 1)
+
+    def test_malformed_result_does_not_authorise_a_gong(self):
+        for code, value in [(0, b"unexpected"), (-9, b"1")]:
+            with patch.object(sound.subprocess, "run", return_value=subprocess.CompletedProcess([], code, stdout=value)):
+                with self.assertRaises(ValueError):
+                    sound.agent_flow_gongs_enabled()
 
 
 class HookEntryTests(unittest.TestCase):
