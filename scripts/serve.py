@@ -11,7 +11,7 @@ import subprocess
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from send_sound import BANK, read_stars, audio_directory
+from send_sound import BANK, SEND_MODE_FILE, SEND_MODES, read_stars, audio_directory, send_mode
 import level_match
 import message_length
 from fast_player import installed_player
@@ -119,7 +119,7 @@ class Audition(BaseHTTPRequestHandler):
 
     def do_POST(self):
         # Only this page can change one known sound at a time. — GPT-6.3 Astra
-        if self.path not in ('/api/stars','/api/match','/api/length','/api/dip') or self.headers.get('Host')!=self.server.host:
+        if self.path not in ('/api/stars','/api/match','/api/length','/api/dip','/api/send-mode') or self.headers.get('Host')!=self.server.host:
             self.send_error(404)
             return
         if self.headers.get('Origin')!='http://'+self.server.host or self.headers.get_content_type()!='application/json':
@@ -130,6 +130,15 @@ class Audition(BaseHTTPRequestHandler):
             if not 0<size<=256 or self.headers.get('Transfer-Encoding'):
                 raise ValueError
             data=json.loads(self.rfile.read(size))
+            if self.path=='/api/send-mode':
+                if not isinstance(data,dict) or set(data)!={'mode'} or data['mode'] not in SEND_MODES:
+                    raise ValueError
+                audio=audio_directory(self.server.bank)
+                with self.server.lock:
+                    level_match.private_file(audio/SEND_MODE_FILE,json.dumps(data['mode']).encode())
+                    saved=send_mode(audio)
+                self.respond(json.dumps({'sendMode':saved}).encode(),'application/json',False)
+                return
             if self.path=='/api/dip':
                 with self.server.dip_lock:
                     settings=dip_settings(audio_directory(self.server.bank),data)
@@ -171,6 +180,7 @@ class Audition(BaseHTTPRequestHandler):
 
     def selection(self,stars,head=False):
         data={'stars':stars,'defaults':self.server.defaults,
+              'sendMode':send_mode(audio_directory(self.server.bank)),
               'amount':level_match.strength(audio_directory(self.server.bank)),
               'length':message_length.is_on(self.server.bank)}
         self.respond(json.dumps(data).encode(),'application/json',head)

@@ -68,7 +68,9 @@ For louder or quieter **Codex sends** on this Mac, use the private `~/.codex/hoo
 
 [Agent Flow](https://ethansk.github.io/AgentFlow/) includes an offline Gong Room starter set from build 644. It is on by default and works without this skill. When the skill is installed, Agent Flow uses its catalogue, stars and unpacked sounds. Open **Sound Effects** to choose recording sounds. **Use My Picks** applies the start and end choices. **Codex send** chooses the gongs for sends.
 
-**Use picks and gongs** in Agent Flow’s **Sound Effects** or **Audio Settings** also controls the send gong. Turning it off keeps the usual Start and Stop sounds, saves all choices and silences Codex sends. After claiming a send, the hook reads Agent Flow’s preference directly and logs `gongs-off` before any player or Spotify dip. Never replay a skipped send. If the preference is missing, the hook uses the existing rotation. User-requested — 2026-12-30.
+For **gong mode** on Codex sends only, first check **Codex send gong** on the [local page](http://127.0.0.1:49968/Gong-Room.html). Choose **On** and leave **Use picks and gongs** off in Agent Flow’s **Sound Effects** or **Audio Settings** to keep normal Start and Stop sounds. **Off** silences just Codex. Preserve the picks and stars. Reload and check `sendMode` in `GET /api/stars` against the hook’s `send_gong_enabled(AUDIO)`. User-requested — 2026-12-31.
+
+**Use Agent Flow setting** is the default. Only this choice follows **Use picks and gongs** on each send. If Agent Flow has no preference, the existing rotation plays. The page and hook share one private `~/.codex/hooks/send-gongs/.send-mode.json` choice (`"follow"`, `"on"`, `"off"`). An absent file means follow. An invalid choice stays silent. The hook claims the send first and logs `gongs-off` before any player or Spotify dip when disabled. Never replay a skipped send.
 
 The recorder bar’s speaker button also mutes Codex sends. Agent Flow owns the marker at `~/Library/Application Support/AgentFlow/.sound-effects-muted`. When it exists, the hook logs `muted` and skips all players. Leave the stars, pitch and volume alone. Previews still work.
 
@@ -79,7 +81,7 @@ It reads these paths, so keep them and their formats stable:
 
 ## How a send plays
 
-Codex starts UserPromptSubmit before it sends. The hook waits up to two seconds for a matching new message in the local chat, then plays once for that message ID. It can't confirm that a server received the message. It ignores automated turns, background agents and Voice. If quiet hours are set up on the Mac, it respects them. The speaker mute and **Use picks and gongs** still apply without quiet hours.
+Codex starts UserPromptSubmit before it sends. The hook waits up to two seconds for a matching new message in the local chat, then plays once for that message ID. It can't confirm that a server received the message. It ignores automated turns, background agents and Voice. Quiet hours and the recorder’s speaker mute take priority over every send choice.
 
 Check the last few statuses in `~/.codex/hooks/send-sound-history.jsonl` for accepted, started, quiet, muted, gongs-off or no-stars. A started player doesn't prove the speaker made a sound. Never log prompts, and never send a test message.
 

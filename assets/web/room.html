@@ -41,6 +41,16 @@
   </label>
   <button id="filter" aria-pressed="false" title="Show only starred sounds"><span class="star-icon"></span>Starred <span id="count">0</span></button>
 </section>
+<div class="match-control" id="send-mode" role="radiogroup" aria-labelledby="send-label" aria-describedby="send-help" hidden>
+  <span id="send-label">Codex send gong</span>
+  <div class="modes">
+    <label><input type="radio" name="send-mode" value="follow">Use Agent Flow setting</label>
+    <label><input type="radio" name="send-mode" value="on">On</label>
+    <label><input type="radio" name="send-mode" value="off">Off</label>
+  </div>
+  <span id="send-state" role="status"></span>
+  <small id="send-help">On and Off only affect Codex. Quiet hours and the recorder mute still apply.</small>
+</div>
 <div class="match-control">
   <label for="match">Match loudness</label>
   <input id="match" type="range" min="0" max="100" value="100" aria-describedby="match-help">

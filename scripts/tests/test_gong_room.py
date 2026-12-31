@@ -110,6 +110,35 @@ class RoomTests(unittest.TestCase):
         self.assertEqual((self.bank/'length-choice.json').stat().st_mode & 0o077,0)
         self.assertFalse((self.bank/'stars.json').exists())
 
+    def test_only_codex_uses_the_local_send_mode(self):
+        def choose(data,origin=self.url):
+            req=Request(self.url+'/api/send-mode',json.dumps(data).encode(),
+                        {'Origin':origin,'Content-Type':'application/json'})
+            with urlopen(req,timeout=5) as response:
+                return json.load(response)['sendMode']
+        self.assertEqual(self.select()['sendMode'],'follow')
+        self.select('O03')
+        with patch.object(send_sound,'agent_flow_gongs_enabled',return_value=False) as recording:
+            for mode,enabled in [('on',True),('off',False),('follow',False)]:
+                self.assertEqual(choose({'mode':mode}),mode)
+                self.assertEqual(self.select()['sendMode'],mode)
+                self.assertIs(send_sound.send_gong_enabled(self.bank),enabled)
+            recording.assert_called_once()
+            recording.return_value=True
+            self.assertTrue(send_sound.send_gong_enabled(self.bank))
+        for bad in ({'mode':True},{'mode':'yes'},{'mode':['on']},{'mode':'on','id':'x'},None):
+            with self.assertRaises(HTTPError) as err:
+                choose(bad)
+            self.assertEqual(err.exception.code,400)
+            err.exception.close()
+        with self.assertRaises(HTTPError) as err:
+            choose({'mode':'on'},'https://example.com')
+        self.assertEqual(err.exception.code,403)
+        err.exception.close()
+        self.assertEqual(self.select()['sendMode'],'follow')
+        self.assertEqual((self.bank/send_sound.SEND_MODE_FILE).stat().st_mode&0o077,0)
+        self.assertEqual(self.select()['stars'],['O03'])
+
     def test_parallel_edits_keep_all_ids(self):
         keys=[t['id'] for t in self.rotation['tracks']]
         with ThreadPoolExecutor(4) as pool:

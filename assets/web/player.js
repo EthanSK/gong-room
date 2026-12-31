@@ -17,6 +17,39 @@ const designer=t=>t.maker;
 const shuffle=q('#shuffle'), state=q('#save-state'), retry=q('#retry');
 const updates=offline||!window.BroadcastChannel ? null : new BroadcastChannel('gong-room-stars');
 let reading=0, ready=false;
+const sendModes=q('#send-mode'), sendState=q('#send-state');
+let savingMode=false;
+
+// The local hook reads this choice on the next send, even with this page closed. — GPT-6.3 Astra
+function showSendMode(mode){
+  if(savingMode||mode===undefined)return;
+  sendModes.hidden=false;
+  for(const input of sendModes.querySelectorAll('input'))input.checked=input.value===mode;
+  sendState.textContent=mode===null?'Couldn’t read your setting. Choose again.':'';
+}
+
+sendModes.addEventListener('change',async event=>{
+  const mode=event.target.value;
+  ++reading;
+  savingMode=true;
+  sendState.textContent='Saving…';
+  const inputs=sendModes.querySelectorAll('input');
+  for(const input of inputs)input.disabled=input!==event.target;
+  try{
+    const result=await fetch('/api/send-mode',{method:'POST',cache:'no-store',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify({mode}),
+      signal:AbortSignal.timeout(5000)});
+    if(!result.ok||(await result.json()).sendMode!==mode)throw Error();
+    sendState.textContent='Saved on this Mac';
+    updates?.postMessage('changed');
+  }catch{
+    event.target.checked=false;
+    sendState.textContent='Couldn’t confirm. Reload to check.';
+  }finally{
+    savingMode=false;
+    for(const input of inputs)input.disabled=false;
+  }
+});
 
 async function changeStar(track){
   if(!ready || pending.has(track.id))return;
@@ -59,8 +92,9 @@ async function refreshStars(){
   try{
     const result=await fetch('/api/stars',{cache:'no-store',signal:AbortSignal.timeout(5000)});
     if(!result.ok)throw Error();
-    const {stars:ids,defaults,amount,length}=await result.json();
+    const {stars:ids,defaults,amount,length,sendMode}=await result.json();
     if(token!==reading)return;
+    showSendMode(sendMode);
     matchLevel.receive(amount);
     lengthMatch.receive(length);
     if(ids!==null&&!Array.isArray(ids))throw Error();
@@ -277,6 +311,7 @@ function setVolume(){
 function shortcuts(e){
   if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
   if(e.key==='Escape'){stopPreview();return;}
+  if(sendModes.contains(e.target))return;
   if(e.target instanceof HTMLInputElement&&e.target.type==='range'&&e.key.startsWith('Arrow'))return;
   const visible=tracks.filter(t=>!rows.get(t.id).hidden);
   const current=visible.includes(selected)?selected:visible[0];

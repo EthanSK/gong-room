@@ -23,6 +23,8 @@ HERE = Path.home() / ".codex/hooks"
 BANK = Path(__file__).resolve().parents[1] / "assets"
 AUDIO = HERE / "send-gongs"
 PITCH_FILE = ".send-pitch.json"
+SEND_MODE_FILE = ".send-mode.json"
+SEND_MODES = ("follow", "on", "off")
 HISTORY = HERE / "send-sound-history.jsonl"
 AGENT_FLOW_MUTE = Path.home() / "Library/Application Support/AgentFlow/.sound-effects-muted"
 DESKTOP_SENDS = {"composer", "queue", "side_chat", "queued_side_chat", "edit_user_message",
@@ -55,7 +57,7 @@ def play_for_submission(event: dict) -> None:
             return
         # Claim first so switching gongs back on never replays a silent send.
         # This also skips every player and its optional Spotify dip. — GPT-6.3 Astra
-        if not agent_flow_gongs_enabled():
+        if not send_gong_enabled(audio_directory(BANK)):
             record("gongs-off", started, message_id)
             return
         play_random(started, message_id, event["prompt"])
@@ -63,9 +65,29 @@ def play_for_submission(event: dict) -> None:
         record(type(error).__name__, started)
 
 
+def send_gong_enabled(audio: Path) -> bool:
+    """“Gong mode” can be on for Codex while Agent Flow keeps normal recording cues. — GPT-6.3 Astra"""
+    mode = send_mode(audio)
+    return agent_flow_gongs_enabled() if mode == "follow" else mode == "on"
+
+
+def send_mode(audio: Path) -> str | None:
+    """Keep the old shared switch until a choice is made. An unreadable choice stays silent. — GPT-6.3 Astra"""
+    path = audio / SEND_MODE_FILE
+    try:
+        if path.is_symlink() or path.stat().st_size > 64 or not path.is_file():
+            return None
+        mode = json.loads(path.read_bytes())
+        return mode if mode in SEND_MODES else None
+    except FileNotFoundError:
+        return "follow"
+    except (ValueError, OSError):
+        return None
+
+
 def agent_flow_gongs_enabled() -> bool:
     """Read Agent Flow’s “Use picks and gongs” each send, even when the app is closed. — GPT-6.3 Astra"""
-    # Use macOS preferences directly, never a second switch or a stale plist.
+    # Follow the current macOS preference directly, never a cached copy.
     # An absent key (including standalone Gong Room) defaults to on, like Agent Flow.
     result = subprocess.run(
         ["/usr/bin/defaults", "read", "com.ethansk.VoiceInkPlusPlus", "AgentFlowUsePicksAndGongs"],

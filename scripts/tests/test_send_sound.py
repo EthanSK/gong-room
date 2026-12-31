@@ -238,7 +238,42 @@ class SendSoundTests(unittest.TestCase):
         self.assertNotIn(self.prompt, self.history.read_text())
         self.player.assert_not_called()
 
+    def test_independent_gong_never_replays_or_changes_recording_picks(self):
+        mode = self.bank / sound.SEND_MODE_FILE
+        self.gongs.return_value = False
+        self.message()
+        sound.play_for_submission(self.hook)
+        mode.write_text('"on"')
+        sound.play_for_submission(self.hook)
+        self.player.assert_not_called()
+        self.message()
+        sound.play_for_submission(self.hook)
+        self.player.assert_called_once()
+        self.gongs.return_value = True
+        mode.write_text('"off"')
+        self.message()
+        sound.play_for_submission(self.hook)
+        self.player.assert_called_once()
+        self.gongs.assert_called_once()
+        mode.write_text('"follow"')
+        self.message()
+        sound.play_for_submission(self.hook)
+        self.assertEqual(self.player.call_count, 2)
+        self.assertEqual(self.gongs.call_count, 2)
+
+    def test_unreadable_send_mode_never_enables_a_gong(self):
+        mode = self.bank / sound.SEND_MODE_FILE
+        for data in ('', 'true', '"ON"', '[]', '"on"' + ' ' * 80):
+            mode.write_text(data)
+            self.assertIsNone(sound.send_mode(self.bank))
+            self.assertFalse(sound.send_gong_enabled(self.bank))
+        mode.unlink()
+        mode.symlink_to(self.bank / "missing")
+        self.assertFalse(sound.send_gong_enabled(self.bank))
+        self.gongs.assert_not_called()
+
     def test_quiet_and_speaker_mute_win_before_the_picks_switch(self):
+        (self.bank / sound.SEND_MODE_FILE).write_text('"on"')
         self.mute.touch()
         self.message()
         sound.play_for_submission(self.hook)
