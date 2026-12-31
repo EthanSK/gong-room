@@ -14,7 +14,7 @@ In [Agent Flow](https://ethansk.github.io/AgentFlow/) 2.0.696 or later, open **A
 
 Install this skill and its hook to use Codex send. Each version of a gong has its own play button and can be chosen separately. Short sounds in your Agent Flow library work for sends too. Pick another row to hear it immediately. The star keeps a favourite handy.
 
-In Agent Flow 2.0.697 or later, **Match gong pitch** is on by default. It brings the ringing note of each gong to 110 Hz and keeps the original strike and length. Turn it off for the original pitches. **Vary pitch** still works for short sounds and for gongs when matching is off. Sends use the same choice even when Agent Flow is closed. If a matched recording isn’t ready yet, the original plays.
+In Agent Flow 2.0.697 or later, **Match gong pitch** is on by default. It brings the ringing note of each gong to the median pitch of the collection and keeps the original strike and length. Turn it off for the original pitches. **Vary pitch** still works for short sounds and for gongs when matching is off. Sends use the same choice even when Agent Flow is closed. If a matched recording isn’t ready yet, the original plays.
 
 Older versions can still use the local Gong Room page to select whole gongs. The saved send setting is shared with Agent Flow.
 
