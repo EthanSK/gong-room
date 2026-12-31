@@ -50,6 +50,60 @@ class SendSoundTests(unittest.TestCase):
                          turn_id="t", transcript_path=str(self.path), prompt=self.prompt)
         self.start()
 
+    def test_gong_pitch_switch_and_fallback_preserve_variation_and_original(self):
+        original = self.bank / "xB.wav"
+        with wave.open(str(original), "wb") as wav:
+            wav.setparams((2, 2, 48000, 0, "NONE", ""))
+            wav.writeframes(bytes(19200))
+        before = original.read_bytes()
+        tuned = original.with_suffix(sound.MATCHED_SUFFIX)
+        tuned.write_bytes(before[:-1] + b"1")
+        flag = self.bank / sound.MATCH_GONG_PITCH
+        (self.bank / sound.PITCH_FILE).write_text("true")
+        (self.bank / "stars.json").write_text('["x:B"]')
+        for value in (None, "false", "true", "broken"):
+            if value is not None:
+                flag.write_text(value)
+            sound.play_random(time.monotonic(), str(value))
+            command = self.player.call_args.args[0]
+            matched = value in (None, "true")
+            self.assertEqual(command[-1], str(tuned if matched else original))
+            self.assertEqual(float(command[-2]) == 1., matched)
+        flag.write_text("true")
+        self.assertEqual(original.read_bytes(), before)
+        import os
+        os.utime(tuned, (0, 0))
+        self.assertEqual(sound.matched_gong(original), original)
+        tuned.write_bytes(bytes(len(before)))
+        self.assertEqual(sound.matched_gong(original), original)
+        tuned.unlink()
+        tuned.symlink_to(original)
+        self.assertEqual(sound.matched_gong(original), original)
+        tuned.unlink()
+        self.assertEqual(sound.matched_gong(original), original)
+
+    def test_warm_and_cold_send_players_use_the_exact_pitch_matched_take(self):
+        original = self.bank / "xA.wav"
+        with wave.open(str(original), "wb") as wav:
+            wav.setparams((2, 2, 48000, 0, "NONE", ""))
+            wav.writeframes(bytes(19200))
+        tuned = original.with_suffix(sound.MATCHED_SUFFIX)
+        tuned.write_bytes(original.read_bytes())
+        (self.bank / sound.PITCH_FILE).write_text("true")
+        (self.bank / "stars.json").write_text('["x:A"]')
+        self.bank.chmod(0o700)
+        (self.bank / "SendPlayer").touch(mode=0o700)
+        with (patch.object(sound, "AUDIO", self.bank),
+              patch.object(Path, "is_socket", return_value=True),
+              patch("fast_player.request", side_effect=["started", "unavailable"]) as request):
+            sound.play_random(time.monotonic(), "warm")
+            self.assertEqual(request.call_args.args[1:3], (tuned, 0))
+            self.player.assert_not_called()
+            sound.play_random(time.monotonic(), "cold")
+            command = self.player.call_args.args[0]
+            self.assertEqual(command[5:7], [tuned.name, "0"])
+            self.assertEqual(command[-1], str(tuned))
+
     def test_one_recording_never_plays_its_partner(self):
         stars = self.bank / "stars.json"
         for index, suffix in enumerate(("A", "B")):

@@ -23,6 +23,8 @@ HERE = Path.home() / ".codex/hooks"
 BANK = Path(__file__).resolve().parents[1] / "assets"
 AUDIO = HERE / "send-gongs"
 PITCH_FILE = ".send-pitch.json"
+MATCH_GONG_PITCH = ".match-gong-pitch.json"
+MATCHED_SUFFIX = ".pitch-v1.wav"
 SEND_MODE_FILE = ".send-mode.json"
 SEND_MODES = ("follow", "on", "off")
 HISTORY = HERE / "send-sound-history.jsonl"
@@ -111,6 +113,30 @@ def vary_pitch(audio: Path) -> bool:
         return False
 
 
+def matched_gong(original: Path) -> Path:
+    """Agent Flow prepares the measured version. A missing switch defaults to on.
+    Never reuse a render from before a loudness change, or follow a link.
+    """
+    setting = original.parent / MATCH_GONG_PITCH
+    tuned = original.with_suffix(MATCHED_SUFFIX)
+    try:
+        if not tuned.is_file() or tuned.is_symlink() or original.is_symlink() or setting.is_symlink():
+            return original
+        if setting.exists() and (not setting.is_file() or setting.stat().st_size > 64
+                                 or json.loads(setting.read_bytes()) is not True):
+            return original
+        source, result = original.stat(), tuned.stat()
+        if (44 < source.st_size == result.st_size and result.st_mtime_ns >= source.st_mtime_ns):
+            with tuned.open("rb") as stream:
+                header = stream.read(44)
+            if (header[:4] == b"RIFF" and header[8:16] == b"WAVEfmt " and header[36:40] == b"data"
+                    and int.from_bytes(header[40:44], "little") == source.st_size - 44):
+                return tuned
+    except (OSError, ValueError):
+        pass
+    return original
+
+
 def send_volume(audio: Path, default: float) -> float:
     """Make every matched strike audible over music without changing previews or recording cues. — GPT-6.3 Astra"""
     setting = audio / ".send-volume.json"
@@ -147,6 +173,10 @@ def play_random(started: float, message_id: str, prompt: str = "") -> None:
         # both sides while still rejecting files outside the sound bank.
         if path.resolve().parent != source.resolve() or not path.is_file() or (cue and path.is_symlink()):
             raise ValueError("Invalid send sound")
+        if not cue:
+            matched = matched_gong(path)
+            if matched != path:
+                path, cents = matched, 0
         command = ["/usr/bin/afplay", "-v", str(volume), "-q", "1",
                    "-r", f"{2**(cents / 1200):.8f}", str(path)]
         # “Long messages get long gong sounds.” Choosing the gong comes first, so a long

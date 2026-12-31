@@ -8,6 +8,8 @@ import socket
 import subprocess
 import threading
 
+from send_sound import MATCHED_SUFFIX
+
 
 def request(audio, path, cents, volume, ring=None):
     """An absent listener is a normal cold start. Only retry a definite miss. — GPT-6.3 Astra"""
@@ -44,7 +46,8 @@ def start(audio, rotation):
     addr = audio / ".player.sock"
     if not executable or len(os.fsencode(addr)) >= 104:
         return
-    allowed = {h["file"]+".wav" for t in rotation["tracks"] for h in t["strikes"]}
+    allowed = {h["file"]+suffix for t in rotation["tracks"] for h in t["strikes"]
+               for suffix in (".wav", MATCHED_SUFFIX)}
     def serve():
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as server:
             if addr.is_socket():
@@ -65,7 +68,8 @@ def start(audio, rotation):
                                 with conn.makefile('rb') as data:
                                     line = data.readline(512)
                                 request = json.loads(line)
-                                if not line.endswith(b"\n") or request["file"] not in allowed:
+                                if (not line.endswith(b"\n") or request["file"] not in allowed
+                                        or (audio / request["file"]).is_symlink()):
                                     conn.sendall(b"0")
                                     continue
                                 child.stdin.write(line)

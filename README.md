@@ -6,13 +6,15 @@ A collection of gongs, bells, bowls and drums for your Mac. One plays when you s
 
 **[Play them all](https://ethansk.github.io/gong-room/)**
 
-Each gong has two strikes. Codex alternates between them at their original pitch by default. Star your picks in Gong Room and one plays at random. They’re matched to sound about as loud as each other.
+Each gong has two strikes. Codex alternates between the strikes you’ve chosen. Star your picks in Gong Room and one plays at random. They’re matched to sound about as loud as each other.
 
 ## Gongs in Agent Flow
 
 In [Agent Flow](https://ethansk.github.io/AgentFlow/) 2.0.696 or later, open **Agent Flow → Sound Effects**. The switches at the top control recording starts, recording stops and Codex sends independently. Switching one off keeps your choices for next time. Quiet hours and the recorder’s mute button still apply to sends.
 
 Install this skill and its hook to use Codex send. Each version of a gong has its own play button and can be chosen separately. Short sounds in your Agent Flow library work for sends too. Pick another row to hear it immediately. The star keeps a favourite handy.
+
+In Agent Flow 2.0.697 or later, **Match gong pitch** is on by default. It brings the ringing note of each gong to 110 Hz and keeps the original strike and length. Turn it off for the original pitches. **Vary pitch** still works for short sounds and for gongs when matching is off. Sends use the same choice even when Agent Flow is closed. If a matched recording isn’t ready yet, the original plays.
 
 Older versions can still use the local Gong Room page to select whole gongs. The saved send setting is shared with Agent Flow.
 
