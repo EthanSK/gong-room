@@ -10,13 +10,11 @@ Each gong has two strikes. Codex alternates between them at their original pitch
 
 ## Gongs in Agent Flow
 
-From build 644, [Agent Flow](https://ethansk.github.io/AgentFlow/) for Mac sets up a starter library offline. Gong Room is on by default. Install this skill for the latest sounds and the shared Codex send list.
+In [Agent Flow](https://ethansk.github.io/AgentFlow/) 2.0.696 or later, open **Agent Flow → Sound Effects**. The switches at the top control recording starts, recording stops and Codex sends independently. Switching one off keeps your choices for next time. Quiet hours and the recorder’s mute button still apply to sends.
 
-Choose your sounds in **Sound Effects**. **Use My Picks** applies the sounds marked for starting and ending a recording. From build 678, **Codex send** chooses which gongs play on sends. Choosing any use adds a favourite. You can remove the star and keep the use.
+Install this skill and its hook to use Codex send. Each version of a gong has its own play button and can be chosen separately. Short sounds in your Agent Flow library work for sends too. Pick another row to hear it immediately. The star keeps a favourite handy.
 
-On the local Gong Room page, **Codex send gong** defaults to **Use Agent Flow setting**. This follows **Use picks and gongs** in Agent Flow’s **Sound Effects** or **Audio Settings** (build 694 or later). Without Agent Flow, the gong is on by default.
-
-For a gong only when you send a message in Codex, choose **On** in Gong Room and turn off **Use picks and gongs** in Agent Flow. You’ll hear your usual Start and Stop sounds. Choose **Off** in Gong Room to silence only Codex. Your picks and stars stay saved. Quiet hours and the recorder’s mute button still apply.
+Older versions can still use the local Gong Room page to select whole gongs. The saved send setting is shared with Agent Flow.
 
 ## Gongs in Codex
 

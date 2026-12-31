@@ -149,6 +149,12 @@ class RoomTests(unittest.TestCase):
         self.assertEqual({t['maker'] for t in self.rotation['tracks']},{'Codex','Opus'})
         self.assertTrue(all(t['cents'] in range(2,31) for t in self.rotation['tracks']))
 
+    def test_older_pair_edits_preserve_native_selections(self):
+        (self.bank/'stars.json').write_text('["C01:B","cue:click"]')
+        self.assertEqual(set(self.select("C02")["stars"]), {"C01:B","C02","cue:click"})
+        self.assertEqual(set(self.select("C01")["stars"]), {"C01","C02","cue:click"})
+        self.assertEqual(set(self.select("C01",False)["stars"]), {"C02","cue:click"})
+
     def test_rejects_other_sites_unknown_sounds_and_bad_types(self):
         for change,code in [({'key':'BOGUS'},400),({'starred':1},400),
                             ({'origin':'https://example.com'},403),({'host':'example.com'},404)]:

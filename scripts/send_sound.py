@@ -27,6 +27,7 @@ SEND_MODE_FILE = ".send-mode.json"
 SEND_MODES = ("follow", "on", "off")
 HISTORY = HERE / "send-sound-history.jsonl"
 AGENT_FLOW_MUTE = Path.home() / "Library/Application Support/AgentFlow/.sound-effects-muted"
+CUES = AGENT_FLOW_MUTE.parent / "Recording Sounds"
 DESKTOP_SENDS = {"composer", "queue", "side_chat", "queued_side_chat", "edit_user_message",
                  "notification_reply", "avatar_quick_chat", "avatar_follow_up"}
 # Quiet hours are optional. Agent Flow's sound choices apply either way. — GPT-6.3 Astra
@@ -139,10 +140,12 @@ def play_random(started: float, message_id: str, prompt: str = "") -> None:
         gong, strike, cents = choose_strike(tracks, list(recent_starts(lines)), vary=vary_pitch(audio))
         hit = gong["strikes"][strike]
         stem = hit["file"]
-        path = audio / (stem + ".wav")
+        cue = gong["id"].startswith("cue:")
+        source = CUES if cue else audio
+        path = source / (stem + ".wav")
         # macOS can expose the same folder as /var and /private/var. Resolve
         # both sides while still rejecting files outside the sound bank.
-        if path.resolve().parent != audio.resolve() or not path.is_file():
+        if path.resolve().parent != source.resolve() or not path.is_file() or (cue and path.is_symlink()):
             raise ValueError("Invalid send sound")
         command = ["/usr/bin/afplay", "-v", str(volume), "-q", "1",
                    "-r", f"{2**(cents / 1200):.8f}", str(path)]
@@ -150,7 +153,7 @@ def play_random(started: float, message_id: str, prompt: str = "") -> None:
         # message never narrows the starred set. — Claude Opus 5.6
         lengths = sibling("message_length")
         words = lengths.authored_words(prompt) if lengths else None
-        ring = lengths.ring(words, path, BANK, audio, hit.get("ringSeconds")) if lengths else None
+        ring = lengths.ring(words, path, BANK, audio, hit.get("ringSeconds")) if lengths and not cue else None
         details = {}
         if ring:
             seconds, fade = (f"{n:.3f}" for n in ring)
@@ -160,7 +163,7 @@ def play_random(started: float, message_id: str, prompt: str = "") -> None:
         # Reuse the local player if the picker is running. Never double a
         # gong when the player accepted it but the reply got lost. — GPT-6.3 Astra
         status, player, client = "unavailable", "warm", None
-        fast_player = sibling("fast_player") if audio == AUDIO else None
+        fast_player = sibling("fast_player") if audio == AUDIO and not cue else None
         if fast_player:
             try:
                 if (audio / ".player.sock").is_socket():
@@ -213,7 +216,52 @@ def selected_tracks(rotation: dict, bank: Path) -> list:
     """Use the existing set until the first star. Clearing the last star silences sends. — GPT-6.3 Astra"""
     stars = read_stars(bank)
     allowed = rotation.get("defaults") if stars is None else stars
-    return [track for track in rotation["tracks"] if allowed is None or track["id"] in allowed]
+    if allowed is None:
+        return rotation["tracks"]
+    keys = set(allowed)
+    tracks = []
+    for track in rotation["tracks"]:
+        key = track["id"]
+        hits = [i for i, suffix in enumerate((":A", ":B")) if key + suffix in keys]
+        if key in keys or len(hits) == 2:
+            tracks.append(track)
+        elif hits:
+            tracks.append(dict(track, selectedStrike=hits[0]))
+    if any(key.startswith("cue:") for key in keys):
+        tracks.extend(recording_cues(keys))
+    return tracks
+
+
+def recording_cues(keys: set[str]):
+    """Use only installed Agent Flow sounds. A missing cue must not silence other picks. — GPT-6.3 Astra"""
+    catalog = CUES / "library.json"
+    try:
+        if catalog.is_symlink() or not catalog.is_file() or catalog.stat().st_size > 4_194_304:
+            return
+        clips = json.loads(catalog.read_bytes())
+    except (ValueError, OSError):
+        return
+    if not isinstance(clips, list):
+        return
+    seen = set()
+    for clip in clips:
+        if not isinstance(clip, dict):
+            continue
+        key, duration = clip.get("id"), clip.get("milliseconds")
+        if (not isinstance(key, str) or "cue:" + key not in keys or key in seen
+                or not 1 <= len(key) <= 96 or key.startswith("gong_") or not key.isascii()
+                or not all(c.isalnum() or c in "-_" for c in key)
+                or type(duration) is not int or not 1 <= duration <= 3000):
+            continue
+        path = CUES / (key + ".wav")
+        try:
+            if path.is_symlink() or not path.is_file() or not 44 <= path.stat().st_size <= 4_194_304:
+                continue
+        except OSError:
+            continue
+        seen.add(key)
+        yield dict(id="cue:" + key, name=clip.get("name", key), cents=25,
+                   selectedStrike=0, strikes=[dict(file=key)])
 
 
 def read_stars(bank: Path) -> list[str] | None:
@@ -248,10 +296,16 @@ def recent_gongs():
     with HISTORY.open() as log:
         fcntl.flock(log, fcntl.LOCK_SH)
         lines = log.readlines()
+    cues = None
     for entry in recent_starts(lines):
         key = entry["gong"]
         stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(entry["at"]))
-        yield f'{stamp}  {key} {names.get(key, "")}  {"AB"[entry["strike"]]}  {entry["cents"]:+d} cents'
+        if key.startswith("cue:") and cues is None:
+            keys = {item["gong"] for item in recent_starts(lines)}
+            cues = {t["id"]: t["name"] for t in recording_cues(keys)}
+            names.update(cues)
+        take = "" if key.startswith("cue:") else "  " + "AB"[entry["strike"]]
+        yield f'{stamp}  {key} {names.get(key, "")}{take}  {entry["cents"]:+d} cents'
 
 
 def choose_strike(tracks: list, recent: list, *, vary: bool = False) -> tuple[dict, int, int]:
@@ -261,9 +315,12 @@ def choose_strike(tracks: list, recent: list, *, vary: bool = False) -> tuple[di
     previous = recent[0]["gong"] if recent else None
     gong = random.choice([t for t in tracks if t["id"] != previous] or tracks)
     last = next((r for r in recent if r["gong"] == gong["id"]), None)
-    strike = 1 - last["strike"] if last else random.randrange(2)
+    strike = gong.get("selectedStrike")
+    if strike is None:
+        strike = 1 - last["strike"] if last else random.randrange(2)
     limit = gong["cents"]
-    if not 2 <= limit <= 30 or len(gong["strikes"]) != 2:
+    count = 1 if gong["id"].startswith("cue:") else 2
+    if not 2 <= limit <= 30 or len(gong["strikes"]) != count or strike not in range(count):
         raise ValueError("Invalid send variations")
     # Preserve the measured ceiling even when the other strike just used a
     # nearby pitch. Relax the spacing first, never raise a high ring. — GPT-6.3 Astra

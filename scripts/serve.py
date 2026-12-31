@@ -171,8 +171,13 @@ class Audition(BaseHTTPRequestHandler):
                     opener=lambda path,flags:os.open(path,flags|os.O_NOFOLLOW,0o600)) as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)
                 ids=set(read_stars(self.server.bank) or [])
+                # The older page only edits whole gongs. Preserve individual strikes
+                # and recording sounds selected in Agent Flow. — GPT-6.3 Astra
+                ids.difference_update({data['id']+':A', data['id']+':B'})
                 (ids.add if data['starred'] else ids.discard)(data['id'])
                 chosen=[key for key in self.server.keys if key in ids]
+                chosen.extend(sorted(key for key in ids if key.startswith('cue:') or
+                                     (key.endswith((':A',':B')) and key[:-2] in self.server.keys)))
                 save_stars(self.server.bank,chosen)
             self.selection(chosen)
         except (OSError,ValueError):

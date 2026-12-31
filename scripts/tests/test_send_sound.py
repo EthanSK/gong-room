@@ -50,6 +50,39 @@ class SendSoundTests(unittest.TestCase):
                          turn_id="t", transcript_path=str(self.path), prompt=self.prompt)
         self.start()
 
+    def test_one_recording_never_plays_its_partner(self):
+        stars = self.bank / "stars.json"
+        for index, suffix in enumerate(("A", "B")):
+            stars.write_text(json.dumps(["x:" + suffix]))
+            for i in range(4):
+                sound.play_random(time.monotonic(), str(i))
+                self.assertEqual(self.player.call_args.args[0][-1], str(self.bank / ("x" + suffix + ".wav")))
+                self.assertEqual(json.loads(self.history.read_text().splitlines()[-1])["strike"], index)
+
+    def test_short_cue_uses_its_own_file_and_ignores_unsafe_or_missing_choices(self):
+        cues = self.bank.parent / "Recording Sounds"
+        cues.mkdir()
+        with patch.object(sound, "CUES", cues):
+            (cues / "library.json").write_text(json.dumps([dict(id=k, name="Tap", milliseconds=210)
+                for k in ("click", "alias", "missing", "../wrong", "gong_x")]))
+            choice = cues / "click.wav"
+            choice.write_bytes(bytes(500))
+            (cues / "alias.wav").symlink_to(choice)
+            (cues / "gong_x.wav").write_bytes(bytes(500))
+            (cues.parent / "wrong.wav").write_bytes(bytes(500))
+            stars = self.bank / "stars.json"
+            stars.write_text('["cue:click","cue:missing","cue:alias","cue:../wrong","cue:gong_x"]')
+            for i in range(3):
+                sound.play_random(time.monotonic(), str(i))
+                command = self.player.call_args.args[0]
+                self.assertEqual(command[0], "/usr/bin/afplay")
+                self.assertEqual(command[-1], str(choice))
+            self.assertIn("cue:click Tap", next(sound.recent_gongs()))
+            stars.write_text('["cue:click","z:B"]')
+            choice.unlink()
+            sound.play_random(time.monotonic(), "last")
+            self.assertEqual(self.player.call_args.args[0][-1], str(self.bank / "zB.wav"))
+
     def test_send_volume_applies_once_to_every_player_and_can_be_reset(self):
         choice = self.bank / ".send-volume.json"
         choice.write_text("100")

@@ -54,9 +54,9 @@ An existing install may use a different Python 3. Leave a working command alone.
 
 ## Choose gongs
 
-Open the [Gong Room page](http://127.0.0.1:49968/Gong-Room.html). Leave other tabs and any playing sound alone. Check the page and the star count before handing it over.
+On a Mac with Agent Flow 2.0.696 or later, use **Agent Flow → Sound Effects** for normal sound choices. No browser is needed. For a standalone installation or an explicit request for the page, open the [local picker](http://127.0.0.1:49968/Gong-Room.html). Leave other tabs and any playing sound alone.
 
-The page, the [send hook](scripts/send_sound.py) and Agent Flow share `assets/stars.json`. Each click adds or removes one ID. An empty list means silence. A missing file means the starting set in the [catalogue](assets/rotation.json). The hook works with the browser closed.
+The page, the [send hook](scripts/send_sound.py) and Agent Flow share `assets/stars.json`. A bare ID selects both strikes. An ID ending in `:A` or `:B` selects just that recording. `cue:<id>` selects a short sound from the installed Agent Flow library. Preserve all unrelated choices, including unknown ones. An empty list means silence. A missing file means the starting set in the [catalogue](assets/rotation.json). The hook works with the browser closed.
 
 The star file belongs to the user. Never commit, replace or tidy it. Compare it with the catalogue and `GET /api/stars` after any library change. A new sound is only for listening until they star it.
 
@@ -66,11 +66,9 @@ For louder or quieter **Codex sends** on this Mac, use the private `~/.codex/hoo
 
 ## Gongs in Agent Flow
 
-[Agent Flow](https://ethansk.github.io/AgentFlow/) includes an offline Gong Room starter set from build 644. It is on by default and works without this skill. When the skill is installed, Agent Flow uses its catalogue, stars and unpacked sounds. Open **Sound Effects** to choose recording sounds. **Use My Picks** applies the start and end choices. **Codex send** chooses the gongs for sends.
+[Agent Flow](https://ethansk.github.io/AgentFlow/) includes recording sounds offline. The installed hook adds the Codex send controls. In **Agent Flow → Sound Effects**, switch Codex sends, recording starts and recording stops on or off independently at the top. Keep the user's picks when switching any of them off. Choosing a sound for an event adds a favourite. Removing a favourite leaves its uses alone. User-requested — 2026-12-31.
 
-For **gong mode** on Codex sends only, first check **Codex send gong** on the [local page](http://127.0.0.1:49968/Gong-Room.html). Choose **On** and leave **Use picks and gongs** off in Agent Flow’s **Sound Effects** or **Audio Settings** to keep normal Start and Stop sounds. **Off** silences just Codex. Preserve the picks and stars. Reload and check `sendMode` in `GET /api/stars` against the hook’s `send_gong_enabled(AUDIO)`. User-requested — 2026-12-31.
-
-**Use Agent Flow setting** is the default. Only this choice follows **Use picks and gongs** on each send. If Agent Flow has no preference, the existing rotation plays. The page and hook share one private `~/.codex/hooks/send-gongs/.send-mode.json` choice (`"follow"`, `"on"`, `"off"`). An absent file means follow. An invalid choice stays silent. The hook claims the send first and logs `gongs-off` before any player or Spotify dip when disabled. Never replay a skipped send.
+The app, the hook and the optional local page share one private `~/.codex/hooks/send-gongs/.send-mode.json` choice (`"on"`, `"off"`, or legacy `"follow"`). On older installations only, **Use picks and gongs** controlled sends alongside recordings. A missing file or `"follow"` still honours that saved preference until a send choice is made. An invalid choice stays silent. The hook claims each send before checking the switch so skipped sends never replay. Verify against `send_gong_enabled(AUDIO)`. The website is unnecessary.
 
 The recorder bar’s speaker button also mutes Codex sends. Agent Flow owns the marker at `~/Library/Application Support/AgentFlow/.sound-effects-muted`. When it exists, the hook logs `muted` and skips all players. Leave the stars, pitch and volume alone. Previews still work.
 
@@ -91,7 +89,7 @@ Check the last few statuses in `~/.codex/hooks/send-sound-history.jsonl` for acc
 
 - Run `python3 -I -B scripts/send_sound.py --recent` from this skill. It lists starts across chats, newest first, with local time, name, strike and pitch. For dictation use the last start before the user began speaking. Skip the feedback send and any sends during dictation or later. Counting back one row can pick the wrong sound.
 - For typed feedback use the preceding start before the feedback send. If the user names a chat or the timing is close, match the private log’s `message` to the local user message’s `client_id` and check the time. Exclude quiet, skipped and accepted-only events. If still ambiguous, ask before changing anything.
-- Identify the sound without replaying it. For “subtract it” or another removal request, unstar just that gong (both strikes) and verify the other stars stayed the same. Leave recording cues, volume and the catalogue alone. Identification alone never changes the selection.
+- Identify the sound without replaying it. For “subtract it” or another removal request, remove only the sound heard and verify the other selections stayed the same. Keep the other strike selected if it was selected and the user only rejected this version. Remove both for an explicit whole-gong request. Leave recording cues, volume and the catalogue alone. Identification alone never changes the selection.
 
 ### Pitch variation
 
@@ -99,7 +97,7 @@ Already high gongs should get less upward pitch variation. The analyser measures
 
 ### Lower Spotify on send
 
-This optional control uses [Soundpost](https://ethansk.github.io/soundpost/), a standalone Mac menu bar app. Its version 1 connection also works with older hosts during migration. The service owns access, limits, defaults and recovery. The local player asks for a dip once, at the output time of its first audible sample. A process launch is too early. In App Access, it appears as Sound Player. The internal SendPlayer path stays the same. It never changes the Spotify slider or asks for audio. Previews never send a dip.
+This optional control uses [Soundpost](https://ethansk.github.io/soundpost/), a standalone Mac menu bar app. Its version 1 connection also works with older hosts during migration. The service owns access, limits, defaults and recovery. The local player asks for a dip once, at the output time of its first audible sample. A process launch is too early. In App Access, it appears as Sound Player. The internal SendPlayer path stays the same. It never changes the Spotify slider or asks for audio. Previews never send a dip. Short Agent Flow sounds use the Mac’s own `afplay` player at send volume and do not request a dip.
 
 Run `~/.codex/hooks/send-gongs/SendPlayer --status` for a silent check. If missing or out of date, rebuild with `python3 scripts/enable_fast.py`. The default local signature identifies this exact build. Use `--identity` only with a configured signing identity. A rebuild can require fresh permission. Respect any existing denial. If the host is off or unavailable, sends still play. Don't change output devices, start Spotify or begin a call to test it.
 
