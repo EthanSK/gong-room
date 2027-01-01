@@ -101,6 +101,8 @@ This optional control uses [Soundpost](https://ethansk.github.io/soundpost/), a 
 
 Run `~/.codex/hooks/send-gongs/SendPlayer --status` for a silent check. If missing or out of date, rebuild with `python3 scripts/enable_fast.py`. The default local signature identifies this exact build. Use `--identity` only with a configured signing identity. A rebuild can require fresh permission. Respect any existing denial. If the host is off or unavailable, sends still play. Don't change output devices, start Spotify or begin a call to test it.
 
+If the dip is unavailable, use the same player’s `--settings` to read the host’s reason without playing anything. `unstable` means Soundpost stopped switching playback to protect the music. Check send mode separately. A disabled gong never asks for a dip, and a ready connection alone does not prove a dip occurred.
+
 Under **Lower Spotify on send** on the local page, **Check again** reads the host's settings. **Reset** clears only the player's overrides. When **Set in Soundpost** is on, its Volume and timing controls take over until switched off. Keep the private `.dip.json` and `.match.json` beside the installed player when rebuilding the sound cache.
 
 ## Add sounds

@@ -25,9 +25,13 @@ enum Main {
         case "--status" where arguments.count == 1:
             print(GongDip.status())
         case "--settings" where arguments.count == 1:
-            var controls: [String: [String: Int]] = [:]
-            let state = GongDip.status(describe: { controls = $0 })
-            if let data = try? JSONSerialization.data(withJSONObject: ["state": state, "controls": controls]) {
+            var settings: [String: Any] = ["controls": [String: [String: Int]]()]
+            let state = GongDip.status { controls, reason in
+                settings["controls"] = controls
+                settings["reason"] = reason
+            }
+            settings["state"] = state
+            if let data = try? JSONSerialization.data(withJSONObject: settings) {
                 print(String(decoding: data, as: UTF8.self))
             }
         case "--play" where arguments.count == 4 || arguments.count == 6:

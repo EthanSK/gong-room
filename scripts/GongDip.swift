@@ -45,7 +45,7 @@ enum GongDip {
     }
 
     static func status(at path: String = endpoint.path,
-                       describe: (([String: [String: Int]]) -> Void)? = nil) -> String {
+                       describe: (([String: [String: Int]], String?) -> Void)? = nil) -> String {
         let started = DispatchTime.now().uptimeNanoseconds
         guard let fd = connection(to: path) else { return "unavailable" }
         defer { close(fd) }
@@ -88,7 +88,7 @@ enum GongDip {
     // socket. Never disclose the selected sound, path, message, conversation, or even the
     // application text.
     private static func ask(_ fd: Int32, _ fields: [String: Any], by deadline: UInt64,
-                            describe: (([String: [String: Int]]) -> Void)? = nil) -> String {
+                            describe: (([String: [String: Int]], String?) -> Void)? = nil) -> String {
         guard var line = try? JSONSerialization.data(withJSONObject: fields) else { return "unavailable" }
         line.append(10)
         guard line.withUnsafeBytes({ send(fd, $0.baseAddress, $0.count, 0) }) == line.count
@@ -106,12 +106,19 @@ enum GongDip {
             guard count > 0 else { break }
             used += count
             if let end = buffer[..<used].firstIndex(of: 10) {
-                struct Reply: Decodable { let v: Int; let state: String; let controls: [String: [String: Int]]? }
+                struct Reply: Decodable {
+                    let v: Int
+                    let state: String
+                    let reason: String?
+                    let controls: [String: [String: Int]]?
+                }
                 guard let reply = try? JSONDecoder().decode(Reply.self, from: Data(buffer[..<end])),
                       reply.v == 1, ["off","ready","busy","dipping","idle","denied","approval",
                                       "connecting","unavailable","invalid"].contains(reply.state)
                 else { break }
-                if let controls = reply.controls { describe?(controls) }
+                // Keep the host's diagnostic for a silent check, even if the
+                // caller cannot change timing. A failed dip never retries the gong.
+                describe?(reply.controls ?? [:], reply.reason)
                 return reply.state
             }
         }

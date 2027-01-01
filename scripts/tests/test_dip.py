@@ -27,7 +27,11 @@ if CommandLine.arguments[1] == "dip" {
     // The second call proves that one gong can never ask twice.
     results = [cue?.send(peak: 0.25) ?? "unavailable", cue?.send(peak: 0.5) ?? "unavailable"]
 } else {
-    results = [GongDip.status(at: path), "unavailable"]
+    var suffix = ""
+    let state = GongDip.status(at: path) { _, reason in
+        if let reason { suffix = "-" + reason }
+    }
+    results = [state + suffix, "unavailable"]
 }
 print(results[0], results[1], DispatchTime.now().uptimeNanoseconds - started)
 ''')
@@ -46,7 +50,8 @@ print(results[0], results[1], DispatchTime.now().uptimeNanoseconds - started)
                     ('dip',b'{"v":1,"state":"dipping","ok":true}\n','dipping'),
                     ('dip',b'{"v":1,"state":"off","ok":false}\n','off'),
                     ('dip',b'bad\n','unavailable'),('dip',None,'unavailable'),
-                    ('dip',b'{"v":1,"state":"dipping","ok":true}\n','dipping')]):
+                    ('dip',b'{"v":1,"state":"dipping","ok":true}\n','dipping'),
+                    ('status',b'{"v":1,"state":"unavailable","reason":"route"}\n','unavailable-route')]):
                 if index==5:
                     (root/'.dip.json').write_text('{"holdMs":200,"db":4,"v":2,"fake":7}')
                 with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as server:
